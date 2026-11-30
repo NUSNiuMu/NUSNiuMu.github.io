@@ -89,9 +89,9 @@
             </figure>
             <figure class="data-table"><table><caption><strong>表 1　支持的设备组合</strong>连续两轮扫描识别到唯一一套完整组合才切换；准备、录制、保存、合包和回放期间不切换。</caption><thead><tr><th>组合</th><th>头部</th><th>腕部</th><th>录制方式</th></tr></thead><tbody>
               <tr><td>Insight9 + 双 Insight3</td><td>双目红外 + RGB、IMU、设备端 VIO</td><td>双目、IMU、设备端 VIO</td><td>Jetson 统一录制</td></tr>
-              <tr><td>EgoHalo + 双 Insight3</td><td rowspan="3">四路鱼眼 H.264、IMU、VIO，写入头部设备自己的 TF 卡</td><td>双目、IMU、设备端 VIO</td><td rowspan="3">两端分别录制，按 session_id 回传合包</td></tr>
-              <tr><td>EgoHalo + 双 Insight1</td><td>Insight1 双目</td></tr>
-              <tr><td>EgoHalo + 双 UVC 鱼眼</td><td>单目鱼眼 1920×1200 MJPEG @ 90 fps、原始 IMU、V4L2 帧时序</td></tr>
+              <tr><td>EgoHalo + 双 Insight3</td><td>四路鱼眼 H.264、IMU、VIO，存头部 TF 卡</td><td>双目、IMU、设备端 VIO</td><td>两端分别录制，按 session_id 合包</td></tr>
+              <tr><td>EgoHalo + 双 Insight1</td><td>四路鱼眼 H.264、IMU、VIO，存头部 TF 卡</td><td>Insight1 双目</td><td>两端分别录制，按 session_id 合包</td></tr>
+              <tr><td>EgoHalo + 双 UVC 鱼眼</td><td>四路鱼眼 H.264、IMU、VIO，存头部 TF 卡</td><td>单目鱼眼 1920×1200 MJPEG @ 90 fps、原始 IMU、V4L2 帧时序</td><td>两端分别录制，按 session_id 合包</td></tr>
             </tbody></table></figure>
             <figure class="case-media">
               <a class="screenshot-link" href="../../assets/insight-v1/wearable-kit.png" aria-label="打开原图：头部采集设备与两套腕部相机组件">

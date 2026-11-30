@@ -334,6 +334,8 @@ def check() -> None:
             referenced.add(target.resolve())
             if frag and target.suffix == ".html" and frag not in ids.get(target, set()) and frag != "top":
                 errors.append(f"{rel}: missing anchor -> {url}")
+        if 'rowspan=' in text:
+            errors.append(f"{rel}: table uses rowspan (merged rows break the row rules; write each row out)")
         for img in re.findall(r"<img\b[^>]*>", text):
             for need in ("alt=", "width=", "height="):
                 if need not in img:
