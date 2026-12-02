@@ -37,8 +37,8 @@
       <header class="insight-hero">
         <div class="case-title">
           <h1 lang="en">Ego Data Pipeline</h1>
-          <p class="lead">我把第一视角录制自动处理成带动作标注和手部三维关键点的数据集。Qwen 先给动作候选，审理按整条记录核对，证据不足时才回看疑点附近的图像；每个结果都能追回源帧。</p>
-          <div class="actions"><a class="button primary" href="#review">看动作分段与复核</a><a class="button" href="#hand">看手部处理</a></div>
+          <p class="lead">NAS 上积着 3,480 条第一视角录制、1,038 小时原始数据，没有任何标注。我搭了一条无人值守的流水线，把它们变成带动作标注和双手三维关键点的数据集：从 NAS 取数到 Viewer 发布由三个常驻服务接力完成，目前已发布 207.8 小时。每个结果都能追回源帧。</p>
+          <div class="actions"><a class="button primary" href="#automation">跟一条录制走完全流程</a><a class="button" href="#review">看动作分段与复核</a><a class="button" href="#hand">看手部处理</a></div>
         </div>
         <figure class="case-media">
           <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/ego-action-review.webp" width="800" height="800" aria-label="录制画面与动作候选">
@@ -50,15 +50,15 @@
       </header>
 
 <!-- build:metrics -->
-      <dl class="key-metrics" aria-label="关键指标"><div><dt>已发布 184.5 小时第一视角数据</dt><dd>20.8K 个 episode</dd></div><div><dt>GPT 审理每分钟视频的用量</dt><dd>约 2.9 万 token / 分钟</dd></div><div><dt>33 条录制的处理前后</dt><dd>119 分钟 → 207 个 episode</dd></div></dl>
+      <dl class="key-metrics" aria-label="关键指标"><div><dt>已发布 207.8 小时第一视角数据</dt><dd>22.4K 个 episode</dd></div><div><dt>一条 31 分钟录制从 NAS 到 Viewer</dt><dd>15.3 小时，无人值守</dd></div><div><dt>GPT 审理每分钟视频的用量</dt><dd>约 2.9 万 token / 分钟</dd></div></dl>
 <!-- /build:metrics -->
       <dl class="case-summary" aria-label="项目摘要">
         <div><dt>做什么</dt><dd>多相机第一视角录制 → 动作区间、手部三维关键点、导出包和 Viewer 回放</dd></div>
         <div><dt>我做的</dt><dd>采样与分窗、Qwen 动作分段与审理规则、双目手部三角化、导出发布，以及按阶段回执续跑</dd></div>
         <div><dt>技术栈</dt><dd>MCAP · Qwen3.5-9B · WiLoR/MANO · 双目三角化 · Python 常驻服务 · 多 GPU 调度</dd></div>
-        <div><dt>规模</dt><dd>11 月 27 日 Viewer 已发布 1.4K 条采集、20.8K 个 episode、184.5 小时数据；GPT 审理每分钟视频约 2.9 万 token</dd></div>
-        <div class="summary-key"><dt>难点与解决</dt><dd>模型分段随措辞摆动。我让文本审理把相邻窗口拼回整条记录核对，只在证据不足的疑点请求额外图像，并保留父候选 ID 以便追溯。</dd></div>
-        <div><dt>目前进展</dt><dd>叠衣服持续自动运行；叠杯子 1,643 条录制已登记，首批 2 条录制、11 个 episode 已发布。</dd></div>
+        <div><dt>规模</dt><dd>12 月 2 日 Viewer 已发布 1.6K 条采集、22.4K 个 episode、207.8 小时数据；GPT 审理每分钟视频约 2.9 万 token</dd></div>
+        <div class="summary-key"><dt>难点与解决</dt><dd>让整条线无人值守还不出错。每一步都写带哈希的回执，下一步按回执接着跑，已完成的不重算。曾经有一条录制的时钟跳了 56 年，把整条线拖停；现在分窗前先核对时间跨度，坏数据隔离后队列照常继续。</dd></div>
+        <div><dt>目前进展</dt><dd>计算服务器上三个常驻服务全自动运行。叠衣服已发布 1,207 条录制、18,743 个 episode；叠杯子已发布 271 条、3,039 个 episode，另有 1,389 条已登记待处理。</dd></div>
       </dl>
 
       <div class="case-layout">
@@ -66,10 +66,12 @@
           <ul>
             <li><a href="#methods">方法一览</a></li>
             <li><a href="#before-after">处理前后</a></li>
+            <li><a href="#automation">自动化链路</a></li>
             <li><a href="#input">按源时间戳采样</a></li>
             <li><a href="#review">动作分段与证据复核</a></li>
             <li><a href="#hand">多视角手部</a></li>
             <li><a href="#deliver">交付与吞吐</a></li>
+            <li><a href="#challenges">难点与解决</a></li>
             <li><a href="#next">局限与下一步</a></li>
           </ul>
         </nav>
@@ -93,7 +95,7 @@
 
           <section class="chapter" id="before-after" tabindex="-1">
             <h2>处理前后</h2>
-            <p>处理前，一条录制就是一个连续的 MCAP：三路相机画面、IMU 和时间戳，没有任何标注，也不知道哪段是有效操作。处理后，它被切成若干个 episode，每个 episode 带任务描述、按时间排好的原子动作、每帧的双手 21 关节关键点（双目三维、单目二维分别标明），以及被剔除区间的理由，导出为 LeRobot 格式。截至 11 月 27 日，Viewer 上已发布 1.4K 条采集、20.8K 个 episode、184.5 小时数据。</p>
+            <p>处理前，一条录制就是一个连续的 MCAP：三路相机画面、IMU 和时间戳，没有任何标注，也不知道哪段是有效操作。处理后，它被切成若干个 episode，每个 episode 带任务描述、按时间排好的原子动作、每帧的双手 21 关节关键点（双目三维、单目二维分别标明），以及被剔除区间的理由，导出为 LeRobot 格式。截至 12 月 2 日，Viewer 上已发布 1.6K 条采集、22.4K 个 episode、207.8 小时数据。</p>
             <figure class="case-media">
               <a class="screenshot-link" href="../../assets/project-media/egp-viewer-frame.webp" aria-label="打开原图：Viewer 中的一帧"><img src="../../assets/project-media/egp-viewer-frame.webp" width="900" height="265" loading="lazy" decoding="async" alt="Viewer 并排显示同一时刻的三路画面：头部 RGB、左目、右目，桌上一件花衬衫，双手按在衣服上，蓝色左手、橙色右手的关键点骨架叠加在画面上并标注为 stereo。右侧任务信息：任务名“Smooth the garment with both hands.”，时间 00:08–00:11，动作标签 smooth_garment。"></a>
               <figcaption><strong class="insight-media-title">处理后：一帧画面上的标注</strong>同一 episode 第 290 帧的三路画面，叠加双手关键点（stereo 为双目三维、monocular 为单目二维）；右侧是这一时刻所在的原子动作及其时间范围。</figcaption>
@@ -109,6 +111,45 @@
               <tr class="is-best"><td>审理后的 episode</td><td class="num">207</td><td>另有 2 个待复核</td></tr>
               <tr><td>剔除的区间</td><td class="num">492</td><td>每个都写明理由，例如“完成后把叠好的衣服拿走”“无手的静止”</td></tr>
             </tbody></table></figure>
+          </section>
+
+          <section class="chapter" id="automation" tabindex="-1">
+            <h2>自动化链路</h2>
+            <p>录制每天都在增加，一条半小时的录制走完全部阶段要十几个小时，靠人盯着跑脚本不现实。所以我给这条线定了四条要求：无人值守；崩溃后从断点接着跑；已完成的不重算；一条坏数据不拖住整条线。下面的服务划分、回执和调度规则都是围绕这四条设计的。</p>
+            <p>整条线跑在一台计算服务器上，由三个常驻服务接力完成，不依赖人或聊天 agent 在场。每一步结束都写一份带哈希的回执，下一步只认回执。服务重启后按回执接着跑，已经完成的 Qwen 窗口和手部帧不会重算。按源内容哈希查重，已发布的录制直接跳过。</p>
+            <figure class="data-table"><table><caption><strong>三个常驻服务</strong>由一个 systemd target 统一启停；只有大模型审理这一步调用 agent，领取、分卡、传输、推理、上传和清理都是程序。</caption><thead><tr><th>服务</th><th>负责</th><th>交给下一步的凭据</th></tr></thead><tbody>
+              <tr><td>生产者</td><td>扫描 NAS、查重、下载并逐文件核验、CPU 预采样、Qwen 推理</td><td>READY：结果哈希、配置指纹和执行指纹</td></tr>
+              <tr><td>审理消费者</td><td>整条文本审理、按需图像复核、结构和时间约束校验</td><td>审理完成回执：接纳、待复核、剔除三份清单</td></tr>
+              <tr><td>下游</td><td>手部 2D/3D、导出、对象存储上传、Viewer 登记、清理缓存</td><td>发布回执：每个对象的大小、SHA-256、CRC64；整源释放回执</td></tr>
+            </tbody></table></figure>
+            <h3>跟一条录制走一遍</h3>
+            <p>12 月 2 日，我在服务器上只读调出刚发布的一条叠杯子录制：take 0427，31.1 分钟，34 个 MCAP 分包，共 2.75 GB。我把它在各阶段的回执按时间排了出来：</p>
+            <figure class="case-media">
+              <a class="screenshot-link" href="../../assets/project-media/egp-pipeline-trace.webp" aria-label="打开原图：一条录制从 NAS 到 Viewer 的时间线"><img src="../../assets/project-media/egp-pipeline-trace.webp" width="2250" height="735" loading="lazy" decoding="async" alt="(a) 甘特图，横轴是从 NAS 取走后的小时数，0 到 16。七行依次是 NAS 下载核验 71 秒、CPU 预采样 13.3 分钟、Qwen 2.54 小时（之前灰色排队约 1.4 小时）、审理 57.5 分钟（开头一段红色是首次调用超时）、手部 6.21 小时（之前排队约 3.1 小时）、导出 23.0 分钟、上传与 Viewer 18.6 分钟，最后一段在约 15.3 小时结束。(b) 每个阶段处理与排队的小时数堆叠柱：手部 9.3、Qwen 3.9、审理 1.2，其余都在 0.4 以下。"></a>
+              <figcaption><strong class="insight-media-title">一条 31.1 分钟的录制从 NAS 到 Viewer</strong>(a) 各阶段的处理（蓝）和等位置的排队（灰斜线），红色是第一次文本审理调用超时。(b) 每个阶段处理与排队的合计。数据来自该录制的阶段回执。</figcaption>
+            </figure>
+            <figure class="data-table"><table><caption><strong>take 0427 各阶段的工作量与耗时</strong>排队指上一步完成后等空闲位置的时间。</caption><thead><tr><th>阶段</th><th>工作量</th><th class="num">排队</th><th class="num">处理</th></tr></thead><tbody>
+              <tr><td>NAS 查重、复制、核验</td><td>34 个分包、2.75 GB，逐文件 SHA-256</td><td class="num">—</td><td class="num">71 s</td></tr>
+              <tr><td>CPU 预采样</td><td>先查时间戳跨度，再解码 56,041 帧，存 4,359 张 JPEG、623 个窗口</td><td class="num">42 s</td><td class="num">13.3 min</td></tr>
+              <tr><td>Qwen 动作候选</td><td>623 窗，得到 579 个动作段；借来的一张空闲卡，同卡两条录制</td><td class="num">1.40 h</td><td class="num">2.54 h</td></tr>
+              <tr><td>审理</td><td>文本审理 + 23 个疑点看图复核；接纳 21 个 episode、0 个待复核、剔除 25 段</td><td class="num">11.7 min</td><td class="num">57.5 min</td></tr>
+              <tr class="is-best"><td>手部 2D/3D</td><td>只处理接纳区间：三路各 45,375 帧</td><td class="num">3.07 h</td><td class="num">6.21 h</td></tr>
+              <tr><td>导出</td><td>21 集 LeRobot 包、三路预览、标定附件</td><td class="num">—</td><td class="num">23.0 min</td></tr>
+              <tr><td>上传、Viewer 登记、清理</td><td>149 个对象、2.32 GB 逐个核验；释放 2.75 GB 原始缓存，删除 3.06 GB 中间产物</td><td class="num">—</td><td class="num">18.6 min</td></tr>
+              <tr><td>合计</td><td>31.1 分钟录制 → 21 个 episode、25.2 分钟、141 个原子动作</td><td class="num">4.68 h</td><td class="num">10.64 h</td></tr>
+            </tbody></table></figure>
+            <p>从 NAS 取走到 Viewer 上线共 15.3 小时，其中处理 10.6 小时，排队 4.7 小时。时间主要花在两张 GPU 上。手部最多：处理 6.21 小时，只算被接纳的 25.2 分钟，三路共 13.6 万帧，约 6.1 帧/秒；另有 3.07 小时在等手部位置。其次是 Qwen：处理 2.54 小时，等卡 1.40 小时。图中红色那段是第一次文本审理调用超时，到 900 秒被判失败，服务按“稍后重试”退避，约 19 分钟后重试一次通过，其余阶段不受影响。审理后，录制有 81% 的时长被接纳为 episode，没有待复核的。发布后，这条录制出现在 Viewer 的叠杯子集合里，21 个 episode 都能回放。</p>
+            <p>同一天的服务器快照：Qwen 有 4 条录制在推理、5 条已预取排队；手部 4 条在跑、23 条在等。和这条录制一样，排队主要堆在手部前面。所以后面几章按阶段展开：先讲采样和审理怎么保证动作标注的质量，再讲手部这个瓶颈怎么提速。</p>
+            <h3>调度与容量</h3>
+            <figure class="data-table"><table><caption><strong>调度规则</strong>额度都按账本里的真实状态计，不按估算。</caption><thead><tr><th>规则</th><th>设定</th><th>原因</th></tr></thead><tbody>
+              <tr><td>Qwen 位置</td><td>一张卡常驻一份模型，同时处理两条录制；手部没有积压时，最多再借两张空闲卡</td><td>24 GiB 卡只放得下一份模型；双输入吞吐 +28%</td></tr>
+              <tr><td>借卡归还</td><td>手部待启动达到 30 条就停止补位，卡上的录制做完、核实是自己的模型进程后才释放</td><td>不和手部抢卡，也不中断推理</td></tr>
+              <tr><td>手部位置</td><td>每卡最多两个独立容器；只和身份、镜像、挂载都核实过的本流程容器共卡</td><td>同卡双进程吞吐 1.53 倍；不碰未知进程</td></tr>
+              <tr><td>来源额度</td><td>Qwen 位置数 + 5 条预取，等待中的原始数据 ≤ 20 GB</td><td>CPU 预采样提前做好，GPU 不空等</td></tr>
+              <tr><td>暂存与释放</td><td>300 GB 共享卷；原始 MCAP 只在整条发布或 NAS 归档核验之后才删，NAS 上始终保留原件</td><td>不用一个已发布 episode 冒充整条完成</td></tr>
+              <tr><td>失败</td><td>单条录制失败时登记原因并归档，队列继续；进程没留回执就退出的，不自动重启</td><td>一条坏数据不拖住整条线</td></tr>
+            </tbody></table></figure>
+            <p>执行权由门禁控制：服务器是唯一的执行端，本机入口就算手动启动也会被拒绝。执行端从本机迁到服务器时，先停止新领取，等在途调用归零后冻结，逐个核对 14,540 个状态文件的 SHA-256 后再接着跑。新领取一共暂停 8 分 17 秒，在途结果一条都没有重算。运行状态由一个独立的只读采集服务每 5–15 秒汇总一次，桌面托盘和手机私有网页共用一套页面：总览，加上 Qwen、审理、手部、导出、OSS、Viewer 六个阶段页。这个服务不控制生产。</p>
           </section>
 
           <section class="chapter" id="input" tabindex="-1">
@@ -222,23 +263,7 @@
 
           <section class="chapter" id="deliver" tabindex="-1">
             <h2>交付与吞吐</h2>
-            <p>导出包保留分集 MCAP、源帧映射、关键点、有效性掩码、审理依据和三路预览。Viewer 并排回放各相机，在同一时间线查看手部叠加和动作。</p>
-            <figure class="case-media">
-              <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/ego-action-review.webp" width="800" height="800" aria-label="录制画面与动作候选">
-                <source src="../../assets/project-media/ego-action-review.mp4" type="video/mp4">
-                <a href="../../assets/project-media/ego-action-review.mp4">打开视频 · 录制画面与动作候选</a>
-              </video>
-              <figcaption><strong class="insight-media-title">录制画面与动作候选</strong>本地交付演示的 13 秒片段，标识已遮挡。左侧是录制画面，右侧是模型的初步分段。</figcaption>
-            </figure>
-            <figure class="data-table"><table><caption><strong>一条录制走完 NAS → Viewer 的分段耗时</strong>33.53 秒的 episode，三路各 1,006 帧；这是首次单样本验收，之后上线的双进程等优化不在其中。</caption><thead><tr><th>阶段</th><th>工作量</th><th class="num">耗时</th></tr></thead><tbody>
-              <tr><td>Qwen 生成</td><td>13 窗、88 张图</td><td class="num">103.6 s</td></tr>
-              <tr><td>文本审理</td><td>整条候选</td><td class="num">80.3 s</td></tr>
-              <tr><td>按需图像复核</td><td>2 个疑点、14 张图</td><td class="num">95.5 s</td></tr>
-              <tr class="is-best"><td>手部</td><td>三路共 3,018 帧</td><td class="num">775.4 s</td></tr>
-              <tr><td>导出</td><td>分集 MCAP、映射、手部数据、三路预览</td><td class="num">44.2 s</td></tr>
-              <tr><td>上传与发布</td><td>9 个对象，100.6 MB</td><td class="num">—</td></tr>
-            </tbody></table></figure>
-            <p>回读验收：三路视频可播放，播放到约 18 秒时手部叠加和动作随画面推进；935 个参考帧至少有一个有效 2D 点，867 个帧有有效双目 3D 点，无效点全部为零值且掩码为 0，没有插值补齐。</p>
+            <p>最后一段是把结果交出去。导出包里保留分集 MCAP、源帧映射、关键点、有效性掩码、审理依据和三路预览。Viewer 把各相机并排回放，在同一条时间线上看手部叠加和动作。持续运行时，看的不再是单条录制，而是每个阶段每小时能消化多少数据：</p>
             <h3>持续运行的吞吐</h3>
             <figure class="data-table"><table><caption><strong>各阶段每小时完成多少数据（分钟/小时）</strong>数据时长 ÷ 墙钟时长；各阶段处理的是不同录制，数值不能相加或相减。基线含 9 条 Viewer 故障积压，不是完全受控的对照。</caption><thead><tr><th>阶段</th><th class="num">基线 5 小时 44 分</th><th class="num">双进程上线前后的完整一小时</th></tr></thead><tbody>
               <tr><td>Qwen 完成（原始录制）</td><td class="num">11.66</td><td class="num">14.09</td></tr>
@@ -254,6 +279,41 @@
               <tr><td>上传双并发（同一组 6 个对象，各两轮）</td><td class="num">单并发平均 151.4 s</td><td class="num">102.4 s（−32.4%）</td></tr>
               <tr class="is-best"><td>Viewer 目录按数据库版本缓存、缩略图按可见区域渲染</td><td class="num">首页容器内 20.88 s，公网约 25 s 无首字节</td><td class="num">公网 0.41–1.18 s</td></tr>
             </tbody></table></figure>
+          </section>
+
+          <section class="chapter" id="challenges" tabindex="-1">
+            <h2>难点与解决</h2>
+            <h3>一条录制的时间戳跳了 56 年，整条线断供</h3>
+            <ul class="plain-list">
+              <li><strong>现象：</strong>服务都在运行，Qwen 两张卡却只剩模型驻留，手部、导出也没有任务，9 条录制卡在队列里。监控显示一切正常。</li>
+              <li><strong>排查：</strong>队首 take 439 的 CPU 预采样进程常驻内存从 152 GiB 涨到 175 GiB，内核日志里至少有 26 次 OOM，每次被杀后都从头再跑。这条录制 MCAP 的消息日志只跨 908 秒，相机 header 时间却跨了约 56.7 年：第 21,698 帧到第 21,699 帧之间，header 跳了 17.9 亿秒，对应的日志时间只隔 0.056 秒，是相机时钟从启动计时切到了 Unix 时间。</li>
+              <li><strong>根因：</strong>三处叠加。采样只检查时间戳是否递增，按首末 header 每 3 秒建一个窗口，算下来约 5.97 亿个窗口，GPU 还没开始就把内存耗尽；被 OOM 杀掉的进程来不及写失败状态，控制器把它当作“中断”反复重启，systemd 又清掉了失败的 unit，防重启检查形同虚设；预采样是串行的，队首卡住，后面全部断供。</li>
+              <li><strong>解决：</strong>分窗之前先流式读一遍消息头，核对相机时间跨度和 MCAP 日志跨度是否一致（允许常量偏移，容差取 3 秒和录制跨度 1% 中较大的一个），窗口数也不能超过帧数；预采样 unit 限制 4 GiB 内存、禁用 swap、不自动重启；进程没留完成回执就退出时，持久登记失败并归档，让出队首。take 439 单独隔离，原始文件保留，不改写时间戳。</li>
+              <li><strong>验证：</strong>原故障输入 4.32 秒被拒绝，峰值内存约 50 MiB；正常录制 23,649 / 30,231 帧照常通过，已有采样缓存逐字节不变；另起一个 64 MiB 的测试 unit 分配 192 MiB，触发 OOM 后不重启、失败记录保留。监控也补上了预采样进度、内存和退出原因，连续 10 分钟没有新图就提示。</li>
+            </ul>
+            <h3>NAS 上传到一半的临时目录挡住队首</h3>
+            <ul class="plain-list">
+              <li><strong>现象：</strong>生产者每轮扫描都在同一条来源上报下载错误，后面的下载和 Qwen 供给都停了。</li>
+              <li><strong>排查：</strong>NAS 挂载和 SSH 都正常：同一连接和全新连接看到的是同一主机、同一 boot ID 和挂载命名空间，单独跑扫描脚本也能列出 1,507 条正式目录。真正失败的是单条来源的哈希分支，读的路径已经不存在。</li>
+              <li><strong>根因：</strong>扫描没有排除上传中的隐藏 .partial 目录，从目录名里提取 take 编号的函数又能从临时名里取出编号，于是临时目录被登记成了正式来源。改名完成后，114 条临时记录仍留在账本里，其中 take 1384 的 3 条排在正式目录之前，每轮都失败，挡住队列。</li>
+              <li><strong>解决：</strong>扫描排除隐藏目录和 .partial 目录，枚举中途消失的目录只跳过它本身，根路径、权限等真实 I/O 错误照常报错；登记入口也拒绝临时目录；历史上没有绑定结果的临时项标为跳过，有绑定的要求人工检查，避免破坏内容查重。</li>
+              <li><strong>验证：</strong>新扫描在 NAS 上 6.22 秒列出 1,507 条正式目录，没有临时项；只重载生产者，门禁等待 18.06 秒，其余服务、两张 Qwen 卡的模型进程和在途手部容器都没动；之后下载、核验、预采样恢复，两张 Qwen 卡重新出窗。</li>
+            </ul>
+            <h3>共享 SSH 连接双向互锁，进度停了两小时</h3>
+            <ul class="plain-list">
+              <li><strong>现象：</strong>23:23 之后各阶段进度全部停住，连很小的控制命令也完成不了；另开一条到计算服务器的连接却是正常的。</li>
+              <li><strong>排查：</strong>计算服务器和 NAS 各有一条共享的 SSH 主连接，相反方向的大文件传输和控制命令都复用它们。现场多个相关管道都积压到 65,536 字节，正好是管道缓冲的上限。</li>
+              <li><strong>根因：</strong>双向大流量和小控制请求挤在同一组连接里，两端互相等对方读，形成背压互锁。短对照没能复现，所以我只把它当作有现场证据支持的判断，没有说成已完整复现。</li>
+              <li><strong>解决：</strong>大文件传输改为每次独立连接、不复用；小控制请求继续复用，加 600 秒超时。恢复时只终止本流程的两条旧主连接，审理服务、GPU 上的模型进程和在途手部容器都保留原身份，NAS 不重挂、Qwen 结果不重算。</li>
+              <li><strong>验证：</strong>两个方向各 16 MiB 传输，大小和 SHA-256 都一致；同一条录制的 CPU 预采样在新路径下 1,196 张 JPEG 和 3 个索引逐字节相同。新连接比共享连接慢（26.54 s 对 1.45 s），多出来的是 NAS 端约 25 秒的会话建立延迟，这个代价换来了不再互锁。</li>
+            </ul>
+            <h3>执行端从本机迁到服务器，不停线、不重算</h3>
+            <ul class="plain-list">
+              <li><strong>现象：</strong>原来本机和服务器都能运行控制器，迁移时任何一边多领一条任务，都会出现重复推理或重复发布。</li>
+              <li><strong>解决：</strong>加了一层执行权门禁，带 epoch 编号。迁移前先停止新领取，等三个角色在途调用归零后冻结；复制账本后逐个核对文件，再把执行权交给服务器（epoch 2），本机的同名服务全部屏蔽，手动启动也会被拒绝；服务器的系统 unit 启动前都要先检查执行权。</li>
+              <li><strong>迁移中发现的问题：</strong>一份历史发布回执漏在复制范围外，进度统计引用不到它。我原样补齐、核对哈希，迁移工具也改成按实际引用收集。另一个问题是独立运行发布命令时，同一个模块被加载成了两个实例，信任登记用到了没配置的那一个，专用 SSH 身份没有带上，8 次发布在上传前失败。改为显式传入发布进程实际使用的那个传输对象，不留默认的备用调用。</li>
+              <li><strong>验证：</strong>暂停新领取共 8 分 17 秒；14,540 个文件、1.28 GB 的 SHA-256 全部一致，216 条 READY 与结果索引都能解析；GPU 上的模型进程和 6 个手部、导出容器保持原身份；观察 30 分钟内，服务器独立完成审理、手部、上传和 Viewer 接纳，发布数从 196 条录制、1,529 个 episode 增加到 202 条、1,573 个。</li>
+            </ul>
           </section>
 
           <section class="chapter" id="next" tabindex="-1">
