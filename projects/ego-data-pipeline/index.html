@@ -50,7 +50,7 @@
       </header>
 
 <!-- build:metrics -->
-      <dl class="key-metrics" aria-label="关键指标"><div><dt>已发布 207.8 小时第一视角数据</dt><dd>22.4K 个 episode</dd></div><div><dt>一条 31 分钟录制从 NAS 到 Viewer</dt><dd>15.3 小时，无人值守</dd></div><div><dt>GPT 审理每分钟视频的用量</dt><dd>约 2.9 万 token / 分钟</dd></div></dl>
+      <dl class="key-metrics" aria-label="关键指标"><div><dt>已发布 207.8 小时第一视角数据</dt><dd>22.4K 个 episode</dd></div><div><dt>近 3 天平均发布 6.0 小时 episode / 天</dt><dd>每天约 32 条录制</dd></div><div><dt>GPT 审理每分钟视频的用量</dt><dd>约 2.9 万 token / 分钟</dd></div></dl>
 <!-- /build:metrics -->
       <dl class="case-summary" aria-label="项目摘要">
         <div><dt>做什么</dt><dd>多相机第一视角录制 → 动作区间、手部三维关键点、导出包和 Viewer 回放</dd></div>
@@ -72,25 +72,14 @@
             <li><a href="#hand">多视角手部</a></li>
             <li><a href="#deliver">交付与吞吐</a></li>
             <li><a href="#challenges">难点与解决</a></li>
-            <li><a href="#next">局限与下一步</a></li>
+            <li><a href="#appendix">附录</a></li>
           </ul>
         </nav>
         <div class="case-text">
           <section class="chapter" id="methods" tabindex="-1">
             <h2>方法一览</h2>
             <ol class="insight-flow" role="list"><li><strong>前段</strong><span>NAS 下载 → CPU 解码采样 → Qwen 给动作候选</span></li><li><strong>审理</strong><span>整条文本审理 → 疑点按需看图 → 接纳 episode</span></li><li><strong>下游</strong><span>手部 2D/3D → 导出 → 对象存储 → Viewer 发布</span></li></ol>
-            <figure class="data-table"><table><caption><strong>流水线里用到的模型和方法</strong>模型均为现成权重，未做训练或微调。</caption><thead><tr><th>方法</th><th>怎么工作</th><th>输入 / 条件</th><th>出处</th></tr></thead><tbody>
-              <tr><td>Qwen3.5-9B</td><td>开源视觉语言模型：看一组图像，按提示词输出结构化 JSON（动作名、起止帧、证据帧、疑点）</td><td>每 3 秒窗口约 7 张 544×960 JPEG；FP16，单张 24 GiB 显卡放一份模型（参数约 17.5 GiB）</td><td>Qwen 开源模型</td></tr>
-              <tr><td>文本审理</td><td>固定版本的大语言模型按规则文档（skill）读整条录制的全部候选，检查任务边界、动作顺序和完成条件，输出接纳 / 待复核</td><td>只读 Qwen 的文字输出，不看图</td><td>自写规则</td></tr>
-              <tr><td>按需图像复核</td><td>同一模型只看疑点半开区间内的真实采样图，可拆分、合并候选或标为待审理</td><td>疑点范围；没有提示帧时确定性取首、中、末三张</td><td>自写规则</td></tr>
-              <tr><td>WiLoR</td><td>Transformer 手部重建模型，从手部裁图回归 MANO 参数，得到 21 个关键点的 2D 和局部 3D</td><td>扩大 2 倍的手框，仿射裁成 256×256；FP32</td><td>Potamias 等，CVPR 2025</td></tr>
-              <tr><td>MANO</td><td>参数化手部网格模型：少量姿态 / 形状参数生成整只手的网格和关节</td><td>WiLoR 输出的参数</td><td>Romero 等，2017</td></tr>
-              <tr><td>MediaPipe HandLandmarker</td><td>轻量手部关键点模型，这里只当独立的左右手参照</td><td>每相机每 10 帧调用一次</td><td>MediaPipe 开源</td></tr>
-              <tr><td>双目三角化</td><td>同一时刻左右目的 2D 关键点去畸变后，用标定外参求三维点</td><td>两路采集时间差 ≤ 1 ms；真实内外参</td><td>—</td></tr>
-              <tr><td>动态规划手性平滑</td><td>在半秒窗口里综合检测、几何和独立参照的证据，求左右手标签序列的最优解，抑制左右来回翻</td><td>单佩戴者、同时可见的两只手应异侧；证据不足保留 unknown</td><td>—</td></tr>
-              <tr><td>One Euro 滤波</td><td>截止频率随速度自适应的低通：慢时去抖，快时少滞后；正反向各跑一遍</td><td>连续的 2D 轨迹；帧间隔超过 1.5 倍时断开，不补造</td><td>Casiez 等，2012</td></tr>
-            </tbody></table></figure>
-            <p>本页的 episode 指一次完整任务循环（例如叠好一件衣服），是数据集的基本单元；Take 指一次录制，一条 Take 通常含多个 episode。MCAP 是带索引的多话题日志格式，录制的原始数据就是 MCAP。</p>
+            <p>各模型和方法的说明见附录表 A1。本页的 episode 指一次完整任务循环（例如叠好一件衣服），是数据集的基本单元；Take 指一次录制，一条 Take 通常含多个 episode。MCAP 是带索引的多话题日志格式，录制的原始数据就是 MCAP。</p>
           </section>
 
           <section class="chapter" id="before-after" tabindex="-1">
@@ -126,7 +115,7 @@
             <p>12 月 2 日，我在服务器上只读调出刚发布的一条叠杯子录制：take 0427，31.1 分钟，34 个 MCAP 分包，共 2.75 GB。我把它在各阶段的回执按时间排了出来：</p>
             <figure class="case-media">
               <a class="screenshot-link" href="../../assets/project-media/egp-pipeline-trace.webp" aria-label="打开原图：一条录制从 NAS 到 Viewer 的时间线"><img src="../../assets/project-media/egp-pipeline-trace.webp" width="2250" height="735" loading="lazy" decoding="async" alt="(a) 甘特图，横轴是从 NAS 取走后的小时数，0 到 16。七行依次是 NAS 下载核验 71 秒、CPU 预采样 13.3 分钟、Qwen 2.54 小时（之前灰色排队约 1.4 小时）、审理 57.5 分钟（开头一段红色是首次调用超时）、手部 6.21 小时（之前排队约 3.1 小时）、导出 23.0 分钟、上传与 Viewer 18.6 分钟，最后一段在约 15.3 小时结束。(b) 每个阶段处理与排队的小时数堆叠柱：手部 9.3、Qwen 3.9、审理 1.2，其余都在 0.4 以下。"></a>
-              <figcaption><strong class="insight-media-title">一条 31.1 分钟的录制从 NAS 到 Viewer</strong>(a) 各阶段的处理（蓝）和等位置的排队（灰斜线），红色是第一次文本审理调用超时。(b) 每个阶段处理与排队的合计。数据来自该录制的阶段回执。</figcaption>
+              <figcaption><strong class="insight-media-title">一条 31.1 分钟的录制从 NAS 到 Viewer</strong>(a) 单条录制的时延：各阶段的处理（蓝）和等位置的排队（灰斜线），红色是第一次文本审理调用超时；同一时间还有其他录制在线上并行处理。(b) 每个阶段处理与排队的合计。数据来自该录制的阶段回执。</figcaption>
             </figure>
             <figure class="data-table"><table><caption><strong>take 0427 各阶段的工作量与耗时</strong>排队指上一步完成后等空闲位置的时间。</caption><thead><tr><th>阶段</th><th>工作量</th><th class="num">排队</th><th class="num">处理</th></tr></thead><tbody>
               <tr><td>NAS 查重、复制、核验</td><td>34 个分包、2.75 GB，逐文件 SHA-256</td><td class="num">—</td><td class="num">71 s</td></tr>
@@ -138,7 +127,7 @@
               <tr><td>上传、Viewer 登记、清理</td><td>149 个对象、2.32 GB 逐个核验；释放 2.75 GB 原始缓存，删除 3.06 GB 中间产物</td><td class="num">—</td><td class="num">18.6 min</td></tr>
               <tr><td>合计</td><td>31.1 分钟录制 → 21 个 episode、25.2 分钟、141 个原子动作</td><td class="num">4.68 h</td><td class="num">10.64 h</td></tr>
             </tbody></table></figure>
-            <p>从 NAS 取走到 Viewer 上线共 15.3 小时，其中处理 10.6 小时，排队 4.7 小时。时间主要花在两张 GPU 上。手部最多：处理 6.21 小时，只算被接纳的 25.2 分钟，三路共 13.6 万帧，约 6.1 帧/秒；另有 3.07 小时在等手部位置。其次是 Qwen：处理 2.54 小时，等卡 1.40 小时。图中红色那段是第一次文本审理调用超时，到 900 秒被判失败，服务按“稍后重试”退避，约 19 分钟后重试一次通过，其余阶段不受影响。审理后，录制有 81% 的时长被接纳为 episode，没有待复核的。发布后，这条录制出现在 Viewer 的叠杯子集合里，21 个 episode 都能回放。</p>
+            <p>从 NAS 取走到 Viewer 上线共 15.3 小时。这是这一条录制的端到端时延，不代表整条线的速度：其中 4.7 小时只是在等前一条录制让出位置，处理中的 Qwen 和手部也和别的录制共用同一张卡。线上同时有几十条录制分布在不同阶段，近 3 天平均每天发布 32 条录制、6.0 小时的 episode。单看这条录制，时间主要花在 GPU 上。手部最多：处理 6.21 小时，只算被接纳的 25.2 分钟，三路共 13.6 万帧，约 6.1 帧/秒；另有 3.07 小时在等手部位置。其次是 Qwen：处理 2.54 小时，等卡 1.40 小时。图中红色那段是第一次文本审理调用超时，到 900 秒被判失败，服务按“稍后重试”退避，约 19 分钟后重试一次通过，其余阶段不受影响。审理后，录制有 81% 的时长被接纳为 episode，没有待复核的。发布后，这条录制出现在 Viewer 的叠杯子集合里，21 个 episode 都能回放。</p>
             <p>同一天的服务器快照：Qwen 有 4 条录制在推理、5 条已预取排队；手部 4 条在跑、23 条在等。和这条录制一样，排队主要堆在手部前面。所以后面几章按阶段展开：先讲采样和审理怎么保证动作标注的质量，再讲手部这个瓶颈怎么提速。</p>
             <h3>调度与容量</h3>
             <figure class="data-table"><table><caption><strong>调度规则</strong>额度都按账本里的真实状态计，不按估算。</caption><thead><tr><th>规则</th><th>设定</th><th>原因</th></tr></thead><tbody>
@@ -316,13 +305,19 @@
             </ul>
           </section>
 
-          <section class="chapter" id="next" tabindex="-1">
-            <h2>局限与下一步</h2>
-            <ul class="plain-list">
-              <li><strong>手部轨迹断点多。</strong>按左右手重连身份的原型能把每路 24–27 个 ID 降到 2–3 个，还没进生产；画内真实漏检集中在抓布、手指被遮挡时，调阈值没用，需要更强的检测器或跨相机补充。</li>
-              <li><strong>模型输出随措辞摆动。</strong>叠杯子继续改提示词的收益已经递减；首批 7 条生产录制接纳 97 个 episode，留白仍占 23.2%，上塔类指令也偏笼统（Qwen 原文缺层数和杯数）。</li>
-              <li><strong>手部是瓶颈。</strong>姿态模型占一半以上时间，长录制单条要 8 小时以上；双进程之后的端到端提速还没有足够的完整发布样本来量化。</li>
-            </ul>
+          <section class="chapter" id="appendix" tabindex="-1">
+            <h2>附录</h2>
+            <figure class="data-table"><table><caption><strong>表 A1　流水线里用到的模型和方法</strong>模型均为现成权重，未做训练或微调。</caption><thead><tr><th>方法</th><th>怎么工作</th><th>输入 / 条件</th><th>出处</th></tr></thead><tbody>
+              <tr><td>Qwen3.5-9B</td><td>开源视觉语言模型：看一组图像，按提示词输出结构化 JSON（动作名、起止帧、证据帧、疑点）</td><td>每 3 秒窗口约 7 张 544×960 JPEG；FP16，单张 24 GiB 显卡放一份模型（参数约 17.5 GiB）</td><td>Qwen 开源模型</td></tr>
+              <tr><td>文本审理</td><td>固定版本的大语言模型按规则文档（skill）读整条录制的全部候选，检查任务边界、动作顺序和完成条件，输出接纳 / 待复核</td><td>只读 Qwen 的文字输出，不看图</td><td>自写规则</td></tr>
+              <tr><td>按需图像复核</td><td>同一模型只看疑点半开区间内的真实采样图，可拆分、合并候选或标为待审理</td><td>疑点范围；没有提示帧时确定性取首、中、末三张</td><td>自写规则</td></tr>
+              <tr><td>WiLoR</td><td>Transformer 手部重建模型，从手部裁图回归 MANO 参数，得到 21 个关键点的 2D 和局部 3D</td><td>扩大 2 倍的手框，仿射裁成 256×256；FP32</td><td>Potamias 等，CVPR 2025</td></tr>
+              <tr><td>MANO</td><td>参数化手部网格模型：少量姿态 / 形状参数生成整只手的网格和关节</td><td>WiLoR 输出的参数</td><td>Romero 等，2017</td></tr>
+              <tr><td>MediaPipe HandLandmarker</td><td>轻量手部关键点模型，这里只当独立的左右手参照</td><td>每相机每 10 帧调用一次</td><td>MediaPipe 开源</td></tr>
+              <tr><td>双目三角化</td><td>同一时刻左右目的 2D 关键点去畸变后，用标定外参求三维点</td><td>两路采集时间差 ≤ 1 ms；真实内外参</td><td>—</td></tr>
+              <tr><td>动态规划手性平滑</td><td>在半秒窗口里综合检测、几何和独立参照的证据，求左右手标签序列的最优解，抑制左右来回翻</td><td>单佩戴者、同时可见的两只手应异侧；证据不足保留 unknown</td><td>—</td></tr>
+              <tr><td>One Euro 滤波</td><td>截止频率随速度自适应的低通：慢时去抖，快时少滞后；正反向各跑一遍</td><td>连续的 2D 轨迹；帧间隔超过 1.5 倍时断开，不补造</td><td>Casiez 等，2012</td></tr>
+            </tbody></table></figure>
           </section>
         </div>
       </div>
