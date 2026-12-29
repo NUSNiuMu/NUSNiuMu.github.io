@@ -64,6 +64,6 @@ function animateWhenVisible(section, label) {
 }
 
 if ('IntersectionObserver' in window) {
-  animateWhenVisible(document.querySelector('.front'), '起身动画');
+  animateWhenVisible(document.querySelector('.front'), '三屏舞蹈');
   animateWhenVisible(document.querySelector('#projects'), '项目预览');
 }

@@ -16,8 +16,8 @@
     <title>Insight Capture Dashboard · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/insight-capture/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
-    <script src="../../assets/case.js?v=28050778" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=deef9639">
+    <script src="../../assets/case.js?v=2130cc9b" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
@@ -40,7 +40,7 @@
           <h1>Insight <em>Capture Dashboard</em></h1>
           <p class="lead">让头部和两只手腕上的相机共用一套时间与空间坐标。在手机上开始采集，录完后用 Qt 回放三路画面，逐帧检查动作和轨迹。</p>
           <div class="actions">
-            <a class="button primary" href="#overview">看系统全貌</a>
+            <a class="button primary" href="#eight-views">八路回放</a><a class="button" href="#overview">看系统全貌</a>
             <a class="button" href="https://github.com/NUSNiuMu/insight-capture-dashboard">GitHub 仓库</a>
           </div>
         </div>
@@ -68,6 +68,7 @@
       <div class="case-layout">
         <nav class="toc" aria-label="章节目录">
           <ul>
+            <li><a href="#eight-views">头部与双腕八路回放</a></li>
             <li><a href="#overview">系统全貌</a></li>
             <li><a href="#recording">采集、同步与合包</a></li>
             <li><a href="#clock-sync">开机校时与帧时间复核</a></li>
@@ -82,6 +83,34 @@
           </ul>
         </nav>
         <div class="case-text">
+          <section class="chapter" id="eight-views" tabindex="-1">
+            <h2>一次抓取，八个视角</h2>
+            <p>手伸进积木盒时，头戴相机能看到盒子和两只手，腕部相机能看到手指旁边的积木。我把头部四路和双腕各两路画面按相机时间戳对齐，让同一次抓取在上下两排同时出现。</p>
+            <div class="clip-gallery" role="group" aria-label="积木抓取与腕部运动">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/insight-eight.webp" src="../../assets/project-media/insight-eight.mp4" width="1452" height="1020" aria-label="八路积木实拍">
+                <a href="../../assets/project-media/insight-eight.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">八路积木实拍</strong><span class="clip-note">上排是头部的两侧与双目画面，下排依次是左腕双目和右腕双目。细线叠加的是手部关键点。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/insight-eight.mp4" data-note="上排是头部的两侧与双目画面，下排依次是左腕双目和右腕双目。细线叠加的是手部关键点。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1452" height="1020" src="../../assets/project-media/insight-eight.webp"><small>0:16</small></span>
+                  <b>八路积木实拍</b>
+                </a></li>
+                <li><a href="../../assets/project-media/insight-wrist-a.mp4" data-note="另一段采集中的右腕。左侧是鱼眼相机实拍，右侧是视觉惯性里程计估计的局部轨迹。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1184" height="666" src="../../assets/project-media/insight-wrist-a.webp"><small>0:22</small></span>
+                  <b>右腕画圈</b>
+                </a></li>
+                <li><a href="../../assets/project-media/insight-wrist-b.mp4" data-note="与右腕画圈取自同一段录像。两边的轨迹各有自己的原点，可以对照转向和停顿的时刻。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1184" height="666" src="../../assets/project-media/insight-wrist-b.webp"><small>0:22</small></span>
+                  <b>左腕画圈</b>
+                </a></li>
+              </ul>
+            </div>
+            <p>积木片段取原记录的第 8 至 24 秒。每秒选 30 组画面，把每一路时间最近的帧拼在一起。480 组里，单组最早和最晚时间戳之间的最大差值约为 <strong>13.4 ms</strong>。这个数描述剪辑时的选帧间隔，硬件时钟误差需要单独测量。</p>
+            <p>同一段抓取还可以看<a href="../ego-data-pipeline/#hand">左右手的三维网格回放</a>。</p>
+          </section>
           <section class="chapter" id="overview" tabindex="-1">
             <h2>系统全貌</h2>
             <p>采集员头戴一台相机、双腕各戴一台，背包里是 Jetson Orin NX（NVIDIA 的嵌入式 GPU 计算板）。Jetson 同时做四件事：接收并录制所有原始数据，在线建图并给出三台相机的统一位姿，向手机和本机 Qt 推送预览，事后提供回放、质检和离线重建。现场只用手机操作，不需要电脑和外网。</p>
@@ -218,6 +247,24 @@
               </video>
               <figcaption><strong class="insight-media-title" id="video-vio">图 6　Insight 端侧 VIO</strong>实际运动、图像观测和相机输出的轨迹并列。团队演示素材。</figcaption>
             </figure>
+            <div class="clip-gallery" role="group" aria-label="更多端侧 VIO 演示">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/insight-fast-vio.webp" src="../../assets/project-media/insight-fast-vio.mp4" width="1280" height="720" aria-label="快速画圈">
+                <a href="../../assets/project-media/insight-fast-vio.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">快速画圈</strong><span class="clip-note">团队在快速运动中记录的曲线和轨迹。右下角的现场录像可以用来对照每一圈的起止位置。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/insight-fast-vio.mp4" data-note="团队在快速运动中记录的曲线和轨迹。右下角的现场录像可以用来对照每一圈的起止位置。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/insight-fast-vio.webp"><small>0:14</small></span>
+                  <b>快速画圈</b>
+                </a></li>
+                <li><a href="../../assets/project-media/insight-gripper-vio.mp4" data-note="团队用手持夹爪做了一次往返。右上角显示人的操作，主视图画出了从起点出发再返回的估计轨迹。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/insight-gripper-vio.webp"><small>0:18</small></span>
+                  <b>手持夹爪</b>
+                </a></li>
+              </ul>
+            </div>
             <h3>显示端的细碎抖动</h3>
             <p>静止时 3D 模型放大后有亚毫米级抖动。我只在 Qt 显示端加了自适应低通（低速截止 3 Hz，速度增大时升到 30 Hz；&gt; 2 cm / 5°、断流或回放时直接跳到新位姿），不改后端位姿和录制数据。</p>
             <figure class="data-table"><table><caption><strong>表 8　同一段 20 秒真实采样的逐帧变化 P95</strong>模拟 20 cm/s、90°/s 运动时的最大显示滞后为 2.24 mm / 0.39°。</caption><thead><tr><th>设备</th><th class="num">未过滤</th><th class="num">显示过滤后</th></tr></thead><tbody>

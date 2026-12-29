@@ -16,8 +16,8 @@
     <title>红外 LED 定位 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/ir-led-tracker/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
-    <script src="../../assets/case.js?v=28050778" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=deef9639">
+    <script src="../../assets/case.js?v=2130cc9b" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
@@ -65,6 +65,7 @@
       <div class="case-layout">
         <nav class="toc" aria-label="章节目录">
           <ul>
+            <li><a href="#pico-stereo">PICO 八灯双目追踪</a></li>
             <li><a href="#methods">方法一览</a></li>
             <li><a href="#marker">LED 标记的建模</a></li>
             <li><a href="#calib">相机标定</a></li>
@@ -72,11 +73,69 @@
             <li><a href="#pose">从光斑到位姿</a></li>
             <li><a href="#loss">灯点可见却丢跟踪</a></li>
             <li><a href="#display">显示层滤波与时间戳</a></li>
-            <li><a href="#pico-stereo">PICO 八灯双目追踪</a></li>
             <li><a href="#next">局限与下一步</a></li>
           </ul>
         </nav>
         <div class="case-text">
+          <section class="chapter" id="pico-stereo" tabindex="-1">
+            <h2>PICO 八灯双目追踪</h2>
+            <p>2026 年 12 月，我把跟踪器移到 RDK X5 上，用双目红外相机跟踪 PICO 体感追踪器上的 8 颗脉冲灯。长曝光能看清周围环境，短曝光能把灯点从背景里分出来。我让两种曝光交替进行，把短曝光对准发光时刻。追踪器侧翻、主目看不全灯时，左右目还能用共同看到的 3 到 4 颗灯延续已有的跟踪。</p>
+            <div class="clip-gallery" role="group" aria-label="PICO 红外原片与灯点">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/pico-exposure.webp" src="../../assets/project-media/pico-exposure.mp4" width="1280" height="720" aria-label="交替曝光">
+                <a href="../../assets/project-media/pico-exposure.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">交替曝光</strong><span class="clip-note">把连续的长短曝光帧排成时间轴。长曝光保留环境，短曝光突出发光点。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/pico-exposure.mp4" data-note="把连续的长短曝光帧排成时间轴。长曝光保留环境，短曝光突出发光点。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/pico-exposure.webp"><small>0:22</small></span>
+                  <b>交替曝光</b>
+                </a></li>
+                <li><a href="../../assets/project-media/pico-stereo.mp4" data-note="逐帧对照左右相机。追踪器侧翻后，同一颗灯可能只出现在一侧画面里。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1160" height="652" src="../../assets/project-media/pico-stereo.webp"><small>0:16</small></span>
+                  <b>左右目慢放</b>
+                </a></li>
+                <li><a href="../../assets/project-media/pico-leds.mp4" data-note="把八颗灯的位置重新投到相机画面上。对照真实亮点、算法匹配和受遮挡的预测位置。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1160" height="688" src="../../assets/project-media/pico-leds.webp"><small>0:18</small></span>
+                  <b>八灯回投影</b>
+                </a></li>
+                <li><a href="../../assets/project-media/pico-switch.mp4" data-note="切换追踪器红外档位，按四分之一速度对照左右目原始灰度图。右上角显示主机收到的档位回读。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/pico-switch.webp"><small>0:27</small></span>
+                  <b>红外档位</b>
+                </a></li>
+              </ul>
+            </div>
+            <h3>推远再拉回，轨迹在哪里断开？</h3>
+            <div class="clip-gallery" role="group" aria-label="PICO 轨迹与运动细节">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/pico-fast.webp" src="../../assets/project-media/pico-fast.mp4" width="1280" height="720" aria-label="快速往返">
+                <a href="../../assets/project-media/pico-fast.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">快速往返</strong><span class="clip-note">把距离、三维速度和对应的红外帧放在一起。这次往返的估计峰值速度为 2.47 m/s。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/pico-fast.mp4" data-note="把距离、三维速度和对应的红外帧放在一起。这次往返的估计峰值速度为 2.47 m/s。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/pico-fast.webp"><small>0:10</small></span>
+                  <b>快速往返</b>
+                </a></li>
+                <li><a href="../../assets/project-media/pico-distance.mp4" data-note="一边画圈一边改变与相机的距离，观察可见灯点数量和轨迹形状怎样变化。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/pico-distance.webp"><small>0:55</small></span>
+                  <b>远近画圈</b>
+                </a></li>
+                <li><a href="../../assets/project-media/pico-oscillation.mp4" data-note="四倍慢放，同步查看红外双目画面、位置偏差和姿态偏差。偏差相对平滑轨迹计算。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1440" height="810" src="../../assets/project-media/pico-oscillation.webp"><small>0:20</small></span>
+                  <b>抖动慢放</b>
+                </a></li>
+              </ul>
+            </div>
+            <p>记录手臂运动后，我又把它转换成<a href="../r1-motion/#pico">人形机器人的右臂参考轨迹</a>，在仿真中比较手腕运动和全身平衡。</p>
+            <p>为了给板上其他任务留出算力，我用 X5 的 JPEG 硬件解码器处理亮帧，暗帧按块跳过没有灯点的区域，并让 Monado 直接复用已解码的灰度图。</p>
+            <figure class="data-table"><table><caption><strong>RDK X5 上的平均 CPU 占用</strong>循环回放同一段双目运动实拍，每种配置各测两轮，每轮 60 秒。统计主目、副目和融合输出三个进程的总占用，未插入分步计时代码。</caption><thead><tr><th>运行方式</th><th class="num">优化前</th><th class="num">优化后</th><th class="num">节省</th></tr></thead><tbody>
+              <tr><td>仅追踪</td><td class="num">3.81 核</td><td class="num">1.84 核</td><td class="num">51.5%</td></tr>
+              <tr><td>追踪并录制</td><td class="num">3.96 核</td><td class="num">2.09 核</td><td class="num">47.4%</td></tr>
+            </tbody></table></figure>
+          </section>
           <section class="chapter" id="methods" tabindex="-1">
             <h2>方法一览</h2>
             <figure class="data-table"><table style="min-inline-size:38rem"><caption><strong>流水线中用到的算法</strong>前五项直接链接 Monado 源码中的 constellation 静态库，后两项是我写的适配和显示部分。</caption><thead><tr><th>模块</th><th>怎么工作</th><th>输入 / 条件</th><th>出处</th></tr></thead><tbody>
@@ -193,15 +252,6 @@
             <p>时间戳：相机申请 2 个 V4L2 缓冲区，取驱动给出的缓冲区时间戳，只有单调递增且与主机单调时钟相差小于 1 秒时才采用，否则退回主机取帧时间。实测缓冲区时间戳到主机取帧约 32 ms。这个时间戳不是曝光时刻，OpenCV 接口不提供曝光起止标志，因此没有做曝光中点补偿。位姿解出后立即在回调中输出，不等下一次取帧。</p>
           </section>
 
-          <section class="chapter" id="pico-stereo" tabindex="-1">
-            <h2>PICO 八灯双目追踪</h2>
-            <p>2026 年 12 月，我把跟踪器移到 RDK X5 上，用双目红外相机跟踪 PICO 体感追踪器上的 8 颗脉冲灯。长曝光能看清周围环境，短曝光能把灯点从背景里分出来。我让两种曝光交替进行，把短曝光对准发光时刻。追踪器侧翻、主目看不全灯时，左右目还能用共同看到的 3 到 4 颗灯延续已有的跟踪。</p>
-            <p>为了给板上其他任务留出算力，我用 X5 的 JPEG 硬件解码器处理亮帧，暗帧按块跳过没有灯点的区域，并让 Monado 直接复用已解码的灰度图。</p>
-            <figure class="data-table"><table><caption><strong>RDK X5 上的平均 CPU 占用</strong>循环回放同一段双目运动实拍，每种配置各测两轮，每轮 60 秒。统计主目、副目和融合输出三个进程的总占用，未插入分步计时代码。</caption><thead><tr><th>运行方式</th><th class="num">优化前</th><th class="num">优化后</th><th class="num">节省</th></tr></thead><tbody>
-              <tr><td>仅追踪</td><td class="num">3.81 核</td><td class="num">1.84 核</td><td class="num">51.5%</td></tr>
-              <tr><td>追踪并录制</td><td class="num">3.96 核</td><td class="num">2.09 核</td><td class="num">47.4%</td></tr>
-            </tbody></table></figure>
-          </section>
 
           <section class="chapter" id="next" tabindex="-1">
             <h2>局限与下一步</h2>

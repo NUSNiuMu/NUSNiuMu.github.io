@@ -16,8 +16,8 @@
     <title>Ego Data Pipeline · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/ego-data-pipeline/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
-    <script src="../../assets/case.js?v=28050778" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=deef9639">
+    <script src="../../assets/case.js?v=2130cc9b" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
@@ -39,7 +39,7 @@
           <p class="kicker">第一视角数据　/　动作标注</p>
           <h1>Ego <em>Data Pipeline</em></h1>
           <p class="lead">一段叠衣视频里，抓起、折叠、抚平分别从哪一帧开始？我把连续录制切成动作片段，复核边界，重建双手轨迹，每条标注都能追溯到原画面。</p>
-          <div class="actions"><a class="button primary" href="#automation">处理流程</a><a class="button" href="#review">分段与复核</a><a class="button" href="#hand">手部处理</a></div>
+          <div class="actions"><a class="button primary" href="#hand">多视角手部</a><a class="button" href="#review">分段与复核</a><a class="button" href="#automation">处理流程</a></div>
         </div>
         <figure class="case-media">
           <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/ego-action-review.webp" width="800" height="800" aria-label="录制画面与动作候选">
@@ -164,6 +164,24 @@
           <section class="chapter" id="review" tabindex="-1">
             <h2>动作分段与证据复核</h2>
             <p>Qwen 对每个窗口给出动作候选，窗口之间互不知情。文本审理把相邻窗口拼回整条记录，检查任务边界、动作顺序和完成条件；证据不足时才请求疑点范围内的采样图，可以拆分、合并或记为待审理，并在输出里保留父候选 ID（source_episode_ids）。</p>
+            <div class="clip-gallery" role="group" aria-label="叠杯视频的动作与方向">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/ego-cups-action.webp" src="../../assets/project-media/ego-cups-action.mp4" width="1280" height="800" aria-label="逐个拆开叠杯动作">
+                <a href="../../assets/project-media/ego-cups-action.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">逐个拆开叠杯动作</strong><span class="clip-note">从伸手、抓住杯子到抬起和放下，右侧跟随画面高亮 Qwen3.8 输出的动作、方向和时间。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/ego-cups-action.mp4" data-note="从伸手、抓住杯子到抬起和放下，右侧跟随画面高亮 Qwen3.8 输出的动作、方向和时间。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="800" src="../../assets/project-media/ego-cups-action.webp"><small>0:11</small></span>
+                  <b>逐个拆开叠杯动作</b>
+                </a></li>
+                <li><a href="../../assets/project-media/ego-compare.mp4" data-note="给 Qwen3.5 和 Qwen3.8 相同的纸杯片段。两列是各自输出的候选，最终边界还需结合画面复核。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1460" height="752" src="../../assets/project-media/ego-compare.webp"><small>0:11</small></span>
+                  <b>两版模型对照</b>
+                </a></li>
+              </ul>
+            </div>
             <dl class="insight-facts"><div><dt>时间约束</dt><dd>用源帧半开区间检查重叠与越界，保留真实短动作和显式留白（允许 episode 内部有不命名的空档）。</dd></div><div><dt>异常恢复</dt><dd>局部错误独立记录，其余合格 episode 继续；网络或服务容量这类暂态失败按 60 / 300 秒最多再试两次。恢复按阶段回执复用已通过的结果。</dd></div><div><dt>实录抽查</dt><dd>一条录制 13 个窗口、88 张图；两个疑点额外复核 14 张图，最终接纳 1 个 episode，含 7 个命名动作与 3 段留白。</dd></div></dl>
             <h3>叠杯子：审理规则怎么迭代</h3>
             <p>接入叠杯子时，我用 5 条 5–8 分钟的录制（Qwen 630 个窗口全部有效；另 1 条源文件首个数据块损坏、0 条消息可读）迭代审理方法。每个循环约 60 秒：搭成 10 杯 4-3-2-1 金字塔再拆回。Qwen 把“搭塔”和“套回”都叫 stacking，需要靠循环阶段区分。</p>
@@ -214,6 +232,56 @@
           <section class="chapter" id="hand" tabindex="-1">
             <h2>多视角手部</h2>
             <p>头部三路相机（一路单目 + 一对双目）逐帧检测和跟踪手，每只手按左、右两种假设分别过 WiLoR；全部帧推理完后，再离线读真实内外参，按同一相机时钟在 1 ms 内配对双目帧，用重投影几何决定左右手和跨视角身份。</p>
+            <div class="clip-gallery" role="group" aria-label="从不同视角检查双手">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/ego-mano.webp" src="../../assets/project-media/ego-mano.mp4" width="1248" height="702" aria-label="双手三维网格">
+                <a href="../../assets/project-media/ego-mano.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">双手三维网格</strong><span class="clip-note">左侧是抓取积木的头戴实拍，右侧把两只手分别移到各自的腕部原点，展示 MANO 网格与指尖姿态。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/ego-mano.mp4" data-note="左侧是抓取积木的头戴实拍，右侧把两只手分别移到各自的腕部原点，展示 MANO 网格与指尖姿态。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1248" height="702" src="../../assets/project-media/ego-mano.webp"><small>0:16</small></span>
+                  <b>双手三维网格</b>
+                </a></li>
+                <li><a href="../../assets/project-media/ego-six.mp4" data-note="头部和手腕同时拍摄叠杯动作。把处理后的手部轨迹投回各视角，检查遮挡时手指能否接上。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1104" height="856" src="../../assets/project-media/ego-six.webp"><small>0:21</small></span>
+                  <b>六路画面对照</b>
+                </a></li>
+                <li><a href="../../assets/project-media/ego-alignment.mp4" data-note="从彩色画面和双目画面核对同一个手部关键点。不同颜色区分单目估计和双目三维点的回投影。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1024" height="720" src="../../assets/project-media/ego-alignment.webp"><small>0:06</small></span>
+                  <b>三视角叠衣</b>
+                </a></li>
+                <li><a href="../../assets/project-media/ego-box.mp4" data-note="在实际装配过程中跟踪两只手。观察手指接近纸盒边缘、互相遮挡和离开画面时关键点的变化。">
+                  <span><img loading="lazy" decoding="async" alt="" width="672" height="896" src="../../assets/project-media/ego-box.webp"><small>0:28</small></span>
+                  <b>纸盒装配</b>
+                </a></li>
+                <li><a href="../../assets/project-media/ego-fold.mp4" data-note="上排是头戴设备两侧的画面，下排是两路腕部画面。观察左手固定衣角、右手翻起布料时，手指如何被遮住。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1092" height="1048" src="../../assets/project-media/ego-fold.webp"><small>0:19</small></span>
+                  <b>叠衣服的四个视角</b>
+                </a></li>
+              </ul>
+            </div>
+            <p>从<a href="../insight-capture/#eight-views">同一段积木采集的八路视角</a>可以检查，手指在头戴画面里被挡住时，哪一路腕部相机还看得见它。</p>
+            <h3>抓住杯口时，指尖还在杯沿上吗？</h3>
+            <div class="clip-gallery" role="group" aria-label="叠杯手部骨架优化前后">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/ego-skeleton.webp" src="../../assets/project-media/ego-skeleton.mp4" width="1376" height="774" aria-label="四段慢放">
+                <a href="../../assets/project-media/ego-skeleton.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">四段慢放</strong><span class="clip-note">同一帧并排显示优化前和优化后的关键点。放大看手指弯曲、靠近杯口和受遮挡时的区别。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/ego-skeleton.mp4" data-note="同一帧并排显示优化前和优化后的关键点。放大看手指弯曲、靠近杯口和受遮挡时的区别。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1376" height="774" src="../../assets/project-media/ego-skeleton.webp"><small>0:26</small></span>
+                  <b>四段慢放</b>
+                </a></li>
+                <li><a href="../../assets/project-media/ego-full-hands.mp4" data-note="回到正常速度看完整动作。对照两侧骨架的连续性，尤其留意中途换手与放杯。">
+                  <span><img loading="lazy" decoding="async" alt="" width="960" height="926" src="../../assets/project-media/ego-full-hands.webp"><small>0:36</small></span>
+                  <b>完整叠杯</b>
+                </a></li>
+              </ul>
+            </div>
             <figure class="data-table"><table><caption><strong>双目三维点的接受门限</strong>不通过的点留空并写进有效性掩码（valid mask），记录拒绝原因；模型估计的 3D 与双目标定 3D 分开保存。</caption><thead><tr><th>检查</th><th class="num">门限</th></tr></thead><tbody>
               <tr><td>双目帧时间差</td><td class="num">≤ 1 ms</td></tr>
               <tr><td>通过的关键点（含腕点）</td><td class="num">≥ 15 / 21</td></tr>

@@ -16,8 +16,8 @@
     <title>EgoHalo 设备与数据工程 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/egohalo/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
-    <script src="../../assets/case.js?v=28050778" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=deef9639">
+    <script src="../../assets/case.js?v=2130cc9b" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
@@ -39,7 +39,7 @@
           <p class="kicker">四路鱼眼　/　头戴采集</p>
           <h1>EgoHalo <em>设备与数据工程</em></h1>
           <p class="lead">从头戴设备录下四路画面，到回放双手的三维轨迹，我开发了采集控制台和浏览器上传工具，并参与手部处理和设备端开发。</p>
-          <div class="actions"><a class="button primary" href="#overview">看系统全貌</a><a class="button" href="#hands">看手部三维处理</a></div>
+          <div class="actions"><a class="button primary" href="#stereo-depth">双目测深</a><a class="button" href="#overview">看系统全貌</a><a class="button" href="#hands">看手部三维处理</a></div>
         </div>
         <figure class="case-media">
           <video class="sample-video" controls playsinline preload="none" poster="../../assets/insight-v1/insight-egohalo-four-view.webp" width="1280" height="720" aria-label="EgoHalo H1 四路相机和位姿">
@@ -65,6 +65,7 @@
       <div class="case-layout">
         <nav class="toc" aria-label="章节目录">
           <ul>
+            <li><a href="#stereo-depth">双目深度对照</a></li>
             <li><a href="#overview">系统全貌</a></li>
             <li><a href="#console">采集控制台与安卓 App</a></li>
             <li><a href="#direct-mcap">多路起录与直接写包</a></li>
@@ -78,6 +79,29 @@
           </ul>
         </nav>
         <div class="case-text">
+          <section class="chapter" id="stereo-depth" tabindex="-1">
+            <h2>从双目画面里分出手、杯子和桌面</h2>
+            <p>我选了叠杯与装配两种操作，把校正后的左右目画面和深度图放在同一条时间轴上。先看杯口和指尖能不能分开，再看手离开后，桌面上有没有残留的深度噪点。</p>
+            <div class="clip-gallery" role="group" aria-label="EgoHalo 叠杯和装配双目测深">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/egohalo-stereo.webp" src="../../assets/project-media/egohalo-stereo.mp4" width="1280" height="930" aria-label="左右目与深度">
+                <a href="../../assets/project-media/egohalo-stereo.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">左右目与深度</strong><span class="clip-note">两行分别是叠杯与装配。左右目经校正后做立体匹配，右列把估算距离映射成颜色。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/egohalo-stereo.mp4" data-note="两行分别是叠杯与装配。左右目经校正后做立体匹配，右列把估算距离映射成颜色。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="930" src="../../assets/project-media/egohalo-stereo.webp"><small>0:06</small></span>
+                  <b>左右目与深度</b>
+                </a></li>
+                <li><a href="../../assets/project-media/egohalo-depth.mp4" data-note="并排查看 OpenCV SGBM、FoundationStereo、Ego 默认配置与 Ego V2.5。彩色深度图使用相同色标，黑色表示没有有效估计。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1440" height="810" src="../../assets/project-media/egohalo-depth.webp"><small>0:06</small></span>
+                  <b>四种算法对照</b>
+                </a></li>
+              </ul>
+            </div>
+            <p>在 <a href="../so101-lerobot/#imitation">SO101 套杯仿真</a>里，我又用同一类第一视角示范，研究如何从指尖运动推算夹爪开合。</p>
+          </section>
           <section class="chapter" id="overview" tabindex="-1">
             <h2>系统全貌</h2>
             <p>设备上跑着相机运行时（感知、编码、VIO）和我写的控制台后端；采集员用网页或安卓 App 连接设备、看预览、起停录制，每次录制（Take）在设备 TF 卡上存成一个 MCAP。录完在浏览器里把 Take 直接传到云存储，云端 GPU worker 自动算出每路相机的手部关键点和双目三维手部。</p>

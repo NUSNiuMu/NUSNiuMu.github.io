@@ -16,8 +16,8 @@
     <title>大模型操控 SO101 机械臂 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/so101-lerobot/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
-    <script src="../../assets/case.js?v=28050778" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=deef9639">
+    <script src="../../assets/case.js?v=2130cc9b" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
@@ -36,10 +36,10 @@
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <p class="kicker">双相机　/　真机实验</p>
-          <h1>用 Codex 控制 <em>SO101</em></h1>
-          <p class="lead">Codex 观察桌面和腕部画面，一步步控制机械臂抓取、落杯和松爪。两项任务共留下 35 条成功示范，用于训练 ACT 模仿策略。</p>
-          <div class="actions"><a class="button primary" href="#loop">看闭环怎么跑</a><a class="button" href="https://github.com/NUSNiuMu/so101-lerobot-closed-loop">GitHub 仓库</a></div>
+          <p class="kicker">双相机　/　真机操作与模仿仿真</p>
+          <h1>SO101 <em>机械臂叠杯</em></h1>
+          <p class="lead">我用 Codex 控制真机叠杯和抓取红块，共记录 35 条成功示范。在另一组仿真中，我让 SO101 跟着人手学套杯。</p>
+          <div class="actions"><a class="button primary" href="#imitation">人手示范与仿真</a><a class="button" href="#loop">真机闭环</a><a class="button" href="https://github.com/NUSNiuMu/so101-lerobot-closed-loop">GitHub 仓库</a></div>
         </div>
         <figure class="case-media">
           <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/so101-cup-dual.webp" width="1078" height="480" aria-label="Codex 控制下的叠杯">
@@ -55,8 +55,8 @@
 <!-- /build:metrics -->
       <dl class="case-summary" aria-label="项目摘要">
         <div><dt>做什么</dt><dd>让大模型智能体直接操控真机械臂，完成桌面抓放</dd></div>
-        <div><dt>我做的</dt><dd>搭建常驻控制进程和双相机链路、设计技能树与复盘格式、把智能体的成功轨迹整理成 ACT 训练数据</dd></div>
-        <div><dt>技术栈</dt><dd><span lang="en">Codex · LeRobot 0.6.1 · ROS 2 · ACT</span> · 双路 RGB</dd></div>
+        <div><dt>我做的</dt><dd>搭建常驻控制进程和双相机链路、设计技能树与复盘格式、把智能体的成功轨迹整理成 ACT 训练数据，另做从人手示范到仿真夹爪的动作映射</dd></div>
+        <div><dt>技术栈</dt><dd><span lang="en">Codex · LeRobot 0.6.1 · ROS 2 · ACT · MuJoCo</span> · 双路 RGB</dd></div>
         <div><dt>任务</dt><dd>红块入箱 20 条、叠纸杯 15 条成功记录；叠 T 恤 7 次全部失败</dd></div>
         <div class="summary-key"><dt>关键发现</dt><dd>大模型能靠看图完成真实抓放，但慢：机械臂真正在动的时间只占 3.5–8.3%，两条指令之间中位隔 21.6 秒。所以下一步是把它的成功经验蒸馏给本地小模型。</dd></div>
         <div><dt>目前进展</dt><dd>大模型控制下两项任务都已跑通；ACT 只做到离线拟合，还没有自主上机成功。</dd></div>
@@ -65,6 +65,7 @@
       <div class="case-layout">
         <nav class="toc" aria-label="章节目录">
           <ul>
+            <li><a href="#imitation">人手示范与套杯仿真</a></li>
             <li><a href="#methods">方法一览</a></li>
             <li><a href="#setup">给大模型一双眼睛和一只手</a></li>
             <li><a href="#loop">看一步，走一步</a></li>
@@ -77,6 +78,65 @@
           </ul>
         </nav>
         <div class="case-text">
+          <section class="chapter" id="imitation" tabindex="-1">
+            <h2>人手捏住杯沿，夹爪该在什么时候合上？</h2>
+            <p>我把 <a href="../egohalo/#stereo-depth">EgoHalo 拍下的示范</a>转换成夹爪开合和末端运动。机械臂的结构和人的手指不同，照搬轨迹时，杯子还没提起，夹爪就可能开始横移。下面的实验都在 MuJoCo 中完成。</p>
+            <div class="clip-gallery" role="group" aria-label="从人手示范到 SO101">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/so101-human.webp" src="../../assets/project-media/so101-human.mp4" width="1408" height="792" aria-label="从手指到夹爪">
+                <a href="../../assets/project-media/so101-human.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">从手指到夹爪</strong><span class="clip-note">左侧是人手实拍，右侧是 SO101 策略仿真。下面的曲线把指尖距离、手部运动和夹爪开合放在一起。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/so101-human.mp4" data-note="左侧是人手实拍，右侧是 SO101 策略仿真。下面的曲线把指尖距离、手部运动和夹爪开合放在一起。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1408" height="792" src="../../assets/project-media/so101-human.webp"><small>0:33</small></span>
+                  <b>从手指到夹爪</b>
+                </a></li>
+                <li><a href="../../assets/project-media/so101-grip.mp4" data-note="同一条示范分别按原节奏执行和调整抓取、移杯、下降的时机。对照底杯是否被带动。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/so101-grip.webp"><small>0:19</small></span>
+                  <b>两种抓取节奏</b>
+                </a></li>
+                <li><a href="../../assets/project-media/so101-world.mp4" data-note="固定初始摆放位置，比较监督学习初始化与再经世界模型优化后的套杯过程。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/so101-world.webp"><small>0:37</small></span>
+                  <b>策略优化前后</b>
+                </a></li>
+                <li><a href="../../assets/project-media/so101-release.mp4" data-note="夹爪松开后，移动方向仍会影响底杯。三个并列视角显示撤手过程，曲线记录底杯偏移。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/so101-release.webp"><small>0:13</small></span>
+                  <b>撤手的三种方式</b>
+                </a></li>
+              </ul>
+            </div>
+            <h3>上杯离开桌面后，把底杯挪动 30 毫米</h3>
+            <p>开场时记下的杯心已经过时。让策略再看一次桌面，检查下降前的落点会不会跟着底杯移动。</p>
+            <div class="clip-gallery" role="group" aria-label="SO101 的视觉输入与落点">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/so101-shift.webp" src="../../assets/project-media/so101-shift.mp4" width="1280" height="720" aria-label="移动底杯">
+                <a href="../../assets/project-media/so101-shift.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">移动底杯</strong><span class="clip-note">左边始终记住最初的杯位，右边在抓取后更新一次。对照夹爪靠近杯口时的水平偏差。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/so101-shift.mp4" data-note="左边始终记住最初的杯位，右边在抓取后更新一次。对照夹爪靠近杯口时的水平偏差。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/so101-shift.webp"><small>0:21</small></span>
+                  <b>移动底杯</b>
+                </a></li>
+                <li><a href="../../assets/project-media/so101-feedback.mp4" data-note="用双目图像逐帧估算深度，比较只保留初始位置和抓取后刷新一次的结果。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/so101-feedback.webp"><small>0:21</small></span>
+                  <b>逐帧双目测深</b>
+                </a></li>
+                <li><a href="../../assets/project-media/so101-reach.mp4" data-note="同一套策略分别使用开场深度和置零的图像输入。观察最初定位取杯时的变化。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/so101-reach.webp"><small>0:20</small></span>
+                  <b>只看开场画面</b>
+                </a></li>
+                <li><a href="../../assets/project-media/so101-vision.mp4" data-note="左侧是机械臂动作，右侧显示视觉策略读到的低分辨率深度图，以及杯口偏差和夹爪状态。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/so101-vision.webp"><small>0:19</small></span>
+                  <b>动态深度</b>
+                </a></li>
+              </ul>
+            </div>
+            <p>下文的真机演示由 Codex 观察双路 RGB 后逐步下发动作。ACT 用其中两条成功轨迹训练，单独检查它能否在新画面里给出合适的关节目标。</p>
+          </section>
           <section class="chapter" id="methods" tabindex="-1">
             <h2>方法一览</h2>
           </section>
@@ -167,6 +227,24 @@
           <section class="chapter" id="act" tabindex="-1">
             <h2>把经验交给 ACT</h2>
             <p>智能体每次成功都留下一条完整 episode：双路 RGB、六维关节与夹爪状态、实际下发的动作。我用其中两条叠杯成功轨迹在 LeRobot 上训练双 RGB 输入的 ACT。</p>
+            <div class="clip-gallery" role="group" aria-label="ACT 推理与实机历史记录">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/so101-act.webp" src="../../assets/project-media/so101-act.mp4" width="1280" height="782" aria-label="未训练片段上的推理">
+                <a href="../../assets/project-media/so101-act.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">未训练片段上的推理</strong><span class="clip-note">把没用来训练的画面输入第 1,500 步模型，在 CPU 上计算动作，对照预测与记录值。此处只做离线评估。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/so101-act.mp4" data-note="把没用来训练的画面输入第 1,500 步模型，在 CPU 上计算动作，对照预测与记录值。此处只做离线评估。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="782" src="../../assets/project-media/so101-act.webp"><small>0:13</small></span>
+                  <b>未训练片段上的推理</b>
+                </a></li>
+                <li><a href="../../assets/project-media/so101-replay.mp4" data-note="回看一次历史执行。画面保留机械臂偏离任务和人工接管的过程，右侧标出当时的关节位置。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="756" src="../../assets/project-media/so101-replay.webp"><small>0:26</small></span>
+                  <b>真机失败复盘</b>
+                </a></li>
+              </ul>
+            </div>
             <figure class="data-table"><table><caption><strong>训练配置</strong></caption><thead><tr><th>项</th><th class="num">取值</th></tr></thead><tbody>
               <tr><td>数据</td><td class="num">2 条叠杯成功轨迹，原始 2,303 帧，采样后 2,153 帧</td></tr>
               <tr><td>动作块长度 / 每次执行步数</td><td class="num">16 / 1</td></tr>

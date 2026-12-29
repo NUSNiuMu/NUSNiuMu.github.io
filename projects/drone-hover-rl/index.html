@@ -16,8 +16,8 @@
     <title>无人机抗风悬停：PID、LQR 与强化学习 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/drone-hover-rl/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
-    <script src="../../assets/case.js?v=28050778" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=deef9639">
+    <script src="../../assets/case.js?v=2130cc9b" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
@@ -223,6 +223,12 @@
             <p>风一超出训练范围，结论就反转了。PID-电机到 80% 机重仍有 93.4% 成功率；按 0–35% 风训练的 RL 里最好的 RMA 学生是 54.3%，PPO-CTBR 12.0%，TD3 在 60% 就只剩 14.9%。积分器会一直累积，直到抵消任意大小的恒定风；策略网络只在见过的输入范围里可靠。这个反转是训练分布造成的：把训练风力扩大到 0–80% 后，RMA 学生在 80% 机重下成功率 99.5%，超过 PID（见<a href="#wide">训练风力范围</a>）。阵风峰值（图 4c）则相反：RMA 在所有风力下都最低，说明 RL 输在稳态的“够不够力”，而不是对扰动的反应速度。LQR 在 40–60% 风力下其实很少坠机，成功率为 0 是因为没有积分项，稳态偏差超过了 10 cm 的成功阈值。</p>
 
             <h3>从理想仿真到接近真实的仿真</h3>
+            <figure class="case-media">
+              <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/hover-poster.webp" src="../../assets/project-media/hover-demo.mp4" width="1280" height="640" aria-label="PPO 和 DQN 遇到同一阵风">
+                <a href="../../assets/project-media/hover-demo.mp4">打开视频</a>
+              </video>
+              <figcaption><strong class="insight-media-title">PPO 和 DQN 遇到同一阵风</strong>早期 v1 仿真回放。左边为 PPO，右边为 DQN。红色箭头显示风力，顶部显示机体偏离悬停点的距离。</figcaption>
+            </figure>
             <figure class="data-table"><table><caption><strong>表 6　v1 理想仿真，训练风力范围内</strong>电机指令，阵风 +0.10 N（36% 机重）；3 个种子均值 ± 标准差，粗体为该列最优。</caption><thead><tr><th>控制器</th><th class="num">稳态误差 (cm)</th><th class="num">阵风峰值 (cm)</th><th class="num">恢复 (s)</th><th class="num">成功</th><th class="num">43% 风</th><th class="num">51% 风</th></tr></thead><tbody>
               <tr><td>串级 PID</td><td class="num">0.81 ± 0.05</td><td class="num">13.2 ± 0.3</td><td class="num">1.10 ± 0.02</td><td class="num">99.7%</td><td class="num">37.2%</td><td class="num">0.1%</td></tr>
               <tr><td>LQR</td><td class="num">4.65 ± 0.07</td><td class="num">11.6 ± 0.1</td><td class="num">1.22 ± 0.01</td><td class="num">94.3%</td><td class="num">1.8%</td><td class="num">0%</td></tr>

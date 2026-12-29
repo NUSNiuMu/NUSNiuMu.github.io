@@ -21,9 +21,9 @@
       "kind": "个人项目",
       "year": "2026",
       "category": "control",
-      "thumb": "assets/project-media/r1-recovery.webp",
-      "thumb_alt": "R1 从俯卧到站立的三个仿真姿态，按时间从左到右排列",
-      "summary": "把人体动作映射到 R1，分别测试动作跟踪、越障和倒地起身。",
+      "thumb": "assets/project-media/r1-dance.webp",
+      "thumb_alt": "人、R1 仿真和真机展示同一个交叉步",
+      "summary": "从四段舞步的三屏对照，到 18 段动捕重定向，再看 R1 越障、起身与驾驶仿真。",
       "metrics": [
         [
           "6 / 7",
@@ -39,7 +39,7 @@
         ]
       ],
       "short": "R1 动作模仿与视觉控制",
-      "label": "仿真 · 视觉越障",
+      "label": "仿真与真机 · 舞步",
       "preview": "assets/previews/r1-motion.mp4"
     },
     {
@@ -50,7 +50,7 @@
       "category": "data",
       "thumb": "assets/project-media/insight-wearable-kit.webp",
       "thumb_alt": "Insight 头部采集设备及两台腕部相机",
-      "summary": "对齐头部和双腕相机的时间与坐标，在手机上采集，在 Qt 里回放。",
+      "summary": "从头部与双腕的八路画面里，看同一次抓取。按相机时间戳对齐，再回放双腕轨迹。",
       "repo": "https://github.com/NUSNiuMu/insight-capture-dashboard",
       "metrics": [
         [
@@ -77,7 +77,7 @@
       "category": "navigation",
       "thumb": "assets/project-media/ir-viewer.webp",
       "thumb_alt": "红外相机的实时三维位姿查看器",
-      "summary": "从 20 灯标记物到 PICO 八灯双目追踪，处理遮挡、失锁和解码开销。",
+      "summary": "比较长短曝光下的灯点。移动、旋转和遮挡时，对照双目实拍与三维轨迹。",
       "metrics": [
         [
           "3.81 → 1.84 核",
@@ -93,7 +93,8 @@
         ]
       ],
       "short": "红外 LED 定位",
-      "label": "三维位姿"
+      "label": "PICO 双目追踪",
+      "preview": "assets/previews/ir-led-tracker.mp4"
     },
     {
       "slug": "ego-data-pipeline",
@@ -103,7 +104,7 @@
       "category": "data",
       "thumb": "assets/project-media/ego-action-review.webp",
       "thumb_alt": "录制画面与动作候选的对照",
-      "summary": "从第一视角录制中提取动作片段，复核边界，重建双手轨迹。",
+      "summary": "从第一视角视频里找出动作边界，用叠杯和装配片段检查手部三维关键点。",
       "metrics": [
         [
           "22.4K 个 episode",
@@ -119,7 +120,7 @@
         ]
       ],
       "short": "Ego Data Pipeline",
-      "label": "动作候选",
+      "label": "叠杯 · 手部骨架",
       "preview": "assets/previews/ego-data-pipeline.mp4"
     },
     {
@@ -129,7 +130,7 @@
       "category": "control",
       "thumb": "assets/project-media/so101-cup-dual.webp",
       "thumb_alt": "Codex 控制机械臂叠纸杯的双路画面",
-      "summary": "让 Codex 看桌面和腕部画面，分步控制夹爪，完成叠杯和红块入箱。",
+      "summary": "用 Codex 控制真机叠杯、抓取红块，再在仿真里把人手示范转成机械臂动作。",
       "repo": "https://github.com/NUSNiuMu/so101-lerobot-closed-loop",
       "metrics": [
         [
@@ -152,7 +153,7 @@
       "category": "data",
       "thumb": "assets/insight-v1/insight-egohalo-four-view.webp",
       "thumb_alt": "EgoHalo 的四路实机相机与位姿",
-      "summary": "同步录制四路鱼眼画面，从浏览器上传，再重建双手的三维轨迹。",
+      "summary": "四路鱼眼相机记录第一视角，比较不同算法恢复出的深度和手部细节。",
       "metrics": [
         [
           "−30% CPU",
@@ -168,7 +169,7 @@
         ]
       ],
       "short": "EgoHalo 头戴采集设备",
-      "label": "团队演示",
+      "label": "双目深度对比",
       "preview": "assets/previews/egohalo.mp4"
     },
     {
@@ -246,7 +247,8 @@
         ]
       ],
       "short": "多 X5 蓝牙配对与对时",
-      "label": "实验对照"
+      "label": "实验对照",
+      "preview": "assets/previews/multi-x5-time-sync.mp4"
     },
     {
       "slug": "slam-navigation",
@@ -278,9 +280,9 @@
       "lang": "en",
       "kind": "开源贡献",
       "category": "navigation",
-      "thumb": "assets/tinynav-map.webp",
-      "thumb_alt": "TinyNav 上游地图示例",
-      "summary": "把开源双目导航栈接到 LeKiwi 轮式底盘，适配相机位置、车身尺寸与速度控制。",
+      "thumb": "assets/project-media/tinynav-vision-track.webp",
+      "thumb_alt": "TinyNav 同一关键帧的彩色、红外画面和俯视轨迹",
+      "summary": "把开源双目导航栈接到 LeKiwi 轮式底盘，用 303 组关键帧还原相机走过的路线。",
       "repo": "https://github.com/UniflexAI/tinynav",
       "metrics": [
         [
@@ -293,7 +295,8 @@
         ]
       ],
       "short": "TinyNav 双目导航",
-      "label": "上游地图示例"
+      "label": "彩色与红外建图",
+      "preview": "assets/previews/tinynav.mp4"
     },
     {
       "slug": "multi-robot-patrol",
@@ -338,7 +341,8 @@
         ]
       ],
       "short": "Muse 触屏语音终端",
-      "label": "界面示例"
+      "label": "界面示例",
+      "preview": "assets/previews/muse.mp4"
     }
   ]
 }

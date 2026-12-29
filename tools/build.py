@@ -107,6 +107,7 @@ for p in PROJECTS:
     p["thumb_w"], p["thumb_h"] = w, h
 
 CSS_V = short_hash(ROOT / "assets/site.css")
+MOTION_JS_V = short_hash(ROOT / "assets/motion.js")
 CASE_JS_V = short_hash(ROOT / "assets/case.js")
 HOME_JS_V = short_hash(ROOT / "assets/projects.js")
 
@@ -185,6 +186,7 @@ def build_home() -> None:
     text = path.read_text(encoding="utf-8")
     text = re.sub(r'<header class="shell masthead">.*?</header>', lambda _: masthead("", True), text, count=1, flags=re.S)
     text = replace_block(text, "projects", projects_html())
+    text = re.sub(r'assets/motion\.js\?v=\w+', f'assets/motion.js?v={MOTION_JS_V}', text)
     text = re.sub(r'assets/site\.css\?v=\w+', f'assets/site.css?v={CSS_V}', text)
     text = re.sub(r'assets/projects\.js\?v=\w+', f'assets/projects.js?v={HOME_JS_V}', text)
     write(path, text)
@@ -208,6 +210,7 @@ def build_page(i: int, p: dict) -> None:
     text = path.read_text(encoding="utf-8")
     text = re.sub(r'<header class="shell masthead">.*?</header>', lambda _: masthead("../../", False), text, count=1, flags=re.S)
     text = re.sub(r'<footer class="shell site-footer">.*?</footer>', FOOTER, text, count=1, flags=re.S)
+    text = re.sub(r'assets/motion\.js\?v=\w+', f'assets/motion.js?v={MOTION_JS_V}', text)
     text = re.sub(r'assets/site\.css\?v=\w+', f'assets/site.css?v={CSS_V}', text)
     script = f'<script src="../../assets/case.js?v={CASE_JS_V}" defer></script>'
     if "assets/case.js" in text:
@@ -293,7 +296,7 @@ def check() -> None:
     for page in pages:
         rel = page.relative_to(ROOT)
         text = page.read_text(encoding="utf-8")
-        for attr, url in re.findall(r'\s(href|src|poster)="([^"]+)"', text):
+        for attr, url in re.findall(r'\s(href|src|poster|data-mobile|data-mobile-poster)="([^"]+)"', text):
             if re.match(r"^(https?:|mailto:|tel:|data:)", url):
                 continue
             path_part, _, frag = url.partition("#")

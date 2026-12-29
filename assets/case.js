@@ -98,3 +98,42 @@ if (demo && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-mo
   demo.addEventListener('play', () => start.disconnect(), { once: true });
   start.observe(demo);
 }
+
+// A playlist uses one player. Each thumbnail remains a direct link to its film.
+for (const group of document.querySelectorAll('.clip-gallery')) {
+  const player = group.querySelector('video');
+  const title = group.querySelector('.clip-title');
+  const note = group.querySelector('.clip-note');
+  const clips = group.querySelectorAll('.clip-options a');
+  for (const link of clips) {
+    link.addEventListener('click', event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!link.hasAttribute('aria-current')) {
+        group.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        link.setAttribute('aria-current', 'true');
+        const image = link.querySelector('img');
+        title.textContent = link.querySelector('b').textContent;
+        note.textContent = link.dataset.note;
+        player.setAttribute('aria-label', title.textContent);
+        player.poster = image.src;
+        player.width = Number(image.getAttribute('width'));
+        player.height = Number(image.getAttribute('height'));
+        player.src = link.href;
+        player.querySelector('a').href = link.href;
+      } else {
+        player.currentTime = 0;
+      }
+      player.play().catch(() => {});
+      if (player.getBoundingClientRect().top < 55) {
+        player.scrollIntoView({ block: 'center' });
+      }
+    });
+  }
+}
+document.addEventListener('play', event => {
+  if (event.target.tagName !== 'VIDEO') return;
+  for (const other of document.querySelectorAll('video')) {
+    if (other !== event.target && !other.paused) other.pause();
+  }
+}, true);

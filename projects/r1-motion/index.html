@@ -5,16 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="牛牧将 MimicNow 和 SuperVisualMimic 适配到宇树 R1 EDU。用留出的动作、障碍路线和不同倒地姿态，分别评估模仿、越障与起身。">
+    <meta name="description" content="牛牧将 MimicNow 和 SuperVisualMimic 适配到宇树 R1 EDU。从四段舞步的人物、仿真和真机对照，到 18 段动捕重定向、视觉越障、四向起身与驾驶仿真。">
     <meta property="og:type" content="article">
     <meta property="og:title" content="R1 动作模仿与视觉控制 · 牛牧">
-    <meta property="og:description" content="看 R1 学习抬臂、翻过障碍和从地上站起，附三组独立仿真实验的对照回放。">
-    <meta property="og:image" content="https://nusniumu.github.io/assets/project-media/r1-recovery.webp">
+    <meta property="og:description" content="从闪身步到摇头晃脑，对照原始示范、R1 仿真与真机。另有 18 段舞蹈、越障、起身与驾驶实验。">
+    <meta property="og:image" content="https://nusniumu.github.io/assets/project-media/r1-dance.webp">
     <title>R1 动作模仿与视觉控制 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/r1-motion/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
-    <script src="../../assets/case.js?v=28050778" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=deef9639">
+    <script src="../../assets/case.js?v=2130cc9b" defer></script>
+    <script src="../../assets/motion.js?v=d6ac3e18" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
@@ -33,43 +34,146 @@
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <p class="kicker">宇树 R1 EDU　/　仿真实验　/　2026.12</p>
+          <p class="kicker">宇树 R1 EDU　/　MimicNow　/　SuperVisualMimic</p>
           <h1>R1 动作模仿与<em>视觉控制</em></h1>
-          <p class="lead">人抬手时会自然调整重心，机器人照着转动关节却可能摔倒。我把 MimicNow 和 SuperVisualMimic 适配到 R1，分别测试动作跟踪、视觉越障和四向起身。</p>
+          <p class="lead">跟着人做一个闪身步，机器人要在交叉落脚时稳住重心。我把四段舞步从教学视频映射到 R1，用 MimicNow 训练跟踪策略。</p>
           <div class="actions">
-            <a class="button primary" href="#motion">动作跟踪</a>
+            <a class="button primary" href="#full-dance">看完整舞蹈</a>
+            <a class="button" href="#dance-library">18 段动捕</a>
             <a class="button" href="#vault">视觉越障</a>
             <a class="button" href="#recovery">四向起身</a>
           </div>
         </div>
-        <figure class="case-media" id="tracking-demo">
-          <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-motion.webp" src="../../assets/project-media/r1-motion.mp4" width="1280" height="558" aria-label="参考动作、直接 PD 和模仿策略三栏对照">
-            <a href="../../assets/project-media/r1-motion.mp4">打开动作跟踪回放</a>
-          </video>
-          <figcaption>从左到右依次是参考动作、直接 PD 和 MimicNow 策略。第一段右臂动作中，直接 PD 在 2.74 秒时倒下，右侧策略跟完了 6.48 秒。</figcaption>
+        <figure class="case-media dance-film" id="dance" data-chapters>
+          <video class="sample-video" controls muted playsinline preload="none" width="1920" height="540"
+              poster="../../assets/project-media/r1-dance.webp" src="../../assets/project-media/r1-dance.mp4" data-mobile="../../assets/project-media/r1-dance-mobile.mp4" data-mobile-poster="../../assets/project-media/r1-dance-mobile.webp"
+              aria-label="四段舞步的人物参考、R1 仿真与真机三屏对照">
+              <a href="../../assets/project-media/r1-dance.mp4">打开三屏舞蹈对照</a>
+            </video>
+          <figcaption>
+            <span class="chapters" role="group" aria-label="跳到指定舞步">
+              <a href="../../assets/project-media/r1-dance.mp4#t=0"><span>01</span>闪身步</a>
+              <a href="../../assets/project-media/r1-dance.mp4#t=5.24"><span>02</span>浪子踢球</a>
+              <a href="../../assets/project-media/r1-dance.mp4#t=9.46"><span>03</span>狗熊哆嗦毛</a>
+              <a href="../../assets/project-media/r1-dance.mp4#t=16.51"><span>04</span>摇头晃脑</a>
+            </span>
+            <span class="dance-credit"><a href="https://www.bilibili.com/zh-Hans/video/BV1YMaA6jEpK/">人物示范</a>、R1 仿真与真机录像按动作对齐。四段舞步经过变速剪辑，真机画面可以看到上方的吊带。</span>
+          </figcaption>
         </figure>
       </header>
 <!-- build:metrics -->
       <dl class="key-metrics" aria-label="关键指标"><div><dt>完整跟踪的留出动作</dt><dd>6 / 7</dd></div><div><dt>越过全部障碍且结束时站立</dt><dd>86.2%</dd></div><div><dt>四向起身至站稳的中位时间</dt><dd>3.39 秒</dd></div></dl>
 <!-- /build:metrics -->
       <dl class="case-summary" aria-label="项目摘要">
-        <div><dt>我的工作</dt><dd>适配 R1 的关节与驱动，重定向动作，建模头戴深度相机，训练策略并逐段检查失败原因。</dd></div>
-        <div><dt>如何读这些数字</dt><dd>三组仿真各自训练和评估，使用不同的策略与成功条件。真机表现尚待验证。</dd></div>
+        <div><dt>我的工作</dt><dd>将 MimicNow 和 SuperVisualMimic 适配到 R1 EDU，处理动作重定向、关节驱动和头部深度相机，训练并评估控制策略。</dd></div>
+        <div><dt>如何读这些数字</dt><dd>上方三项数据依次来自留出动作、越障和起身仿真。真机舞蹈只作画面对照，三项数据均未用真机测量。</dd></div>
       </dl>
       <div class="case-layout">
         <nav class="toc" aria-label="章节目录">
           <ul>
+            <li><a href="#steps">四段舞步</a></li>
+            <li><a href="#full-dance">完整舞蹈与切换</a></li>
+            <li><a href="#dance-library">18 段动捕</a></li>
             <li><a href="#motion">动作跟踪</a></li>
+            <li><a href="#pico">从手臂到全身</a></li>
             <li><a href="#vault">视觉越障</a></li>
             <li><a href="#recovery">四向起身</a></li>
+            <li><a href="#balance">跌倒与接管</a></li>
+            <li><a href="#kart">视觉驾驶</a></li>
+            <li><a href="#g1">G1 对照实验</a></li>
             <li><a href="#credits">框架与模型</a></li>
           </ul>
         </nav>
         <div class="case-text">
+          <section class="chapter" id="steps" tabindex="-1">
+            <h2>一个闪身步，怎样换到下一只脚？</h2>
+            <p>我从<a href="https://www.bilibili.com/zh-Hans/video/BV1YMaA6jEpK/">四段舞步教学视频</a>中提取上身姿态，标出抬脚和落脚的时刻，再用全身逆运动学求出 R1 的关节角。单目画面很难直接读出前后距离，所以我单独调整了侧向落脚点和骨盆移动的时机，让闪身步的收脚位置接得上下一段。</p>
+            <div class="clip-gallery" role="group" aria-label="四段舞步的处理过程">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-dance-training.webp" src="../../assets/project-media/r1-dance-training.mp4" width="1600" height="640" aria-label="两版策略对照">
+                <a href="../../assets/project-media/r1-dance-training.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">两版策略对照</strong><span class="clip-note">左侧是人物参考，中间是之前的策略，右侧是第 2,000 轮的指数移动平均策略。留意闪身步结束时双脚落在哪里。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/r1-dance-training.mp4" data-note="左侧是人物参考，中间是之前的策略，右侧是第 2,000 轮的指数移动平均策略。留意闪身步结束时双脚落在哪里。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1600" height="640" src="../../assets/project-media/r1-dance-training.webp"><small>0:28</small></span>
+                  <b>两版策略对照</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-steps.mp4" data-note="左边是教学视频，右边是拟合得到的 R1 参考姿态。两段近景里腿部出了画面，脚步由前后动作估计。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="614" src="../../assets/project-media/r1-steps.webp"><small>0:28</small></span>
+                  <b>单目视频重定向</b>
+                </a></li>
+              </ul>
+            </div>
+            <p>原速参考长 27.6 秒，按 50 Hz 采样得到 1,380 帧。第 2,000 轮策略在 Isaac Lab 对这条序列完成了全部 1,379 个跟踪步。经锚点对齐后，跟踪部位的位置均方根误差为 <strong>29.9 mm</strong>。这是一条指定序列的仿真结果，和下方的留出测试分开计算。</p>
+          </section>
+          <section class="chapter" id="full-dance" tabindex="-1">
+            <h2>连续跳完两分钟，再回到站立</h2>
+            <p>舞步跳完时，机器人不一定处在适合站立的姿势。我把进场、执行、收势和恢复站立连起来，观察脚下的受力如何变化，再换成踢腿、挥棒等短动作试切换。</p>
+            <div class="clip-gallery" role="group" aria-label="长舞蹈和动作切换">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-dance-long.webp" src="../../assets/project-media/r1-dance-long.mp4" width="960" height="720" aria-label="全身舞蹈与收势">
+                <a href="../../assets/project-media/r1-dance-long.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">全身舞蹈与收势</strong><span class="clip-note">MuJoCo 原速回放。第 6 秒进入舞蹈，连续执行 131.46 秒，再收势回到站立。下方读数是双脚负载。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/r1-dance-long.mp4" data-note="MuJoCo 原速回放。第 6 秒进入舞蹈，连续执行 131.46 秒，再收势回到站立。下方读数是双脚负载。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="960" height="720" src="../../assets/project-media/r1-dance-long.webp"><small>2:24</small></span>
+                  <b>全身舞蹈与收势</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-isaac-dance.mp4" data-note="另一次舞蹈仿真。画面显示 MESH6 第 7,000 轮策略与骨盆高度，可观察转身后能否重新站稳。">
+                  <span><img loading="lazy" decoding="async" alt="" width="960" height="640" src="../../assets/project-media/r1-isaac-dance.webp"><small>2:11</small></span>
+                  <b>Isaac Sim 全程</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-eight.mp4" data-note="MuJoCo 的 3 倍速回放。回旋踢、连续踢腿、拳腿组合、挥棒、侧伸、深蹲、模仿大象和挥杆依次切换。">
+                  <span><img loading="lazy" decoding="async" alt="" width="960" height="720" src="../../assets/project-media/r1-eight.webp"><small>1:05</small></span>
+                  <b>八种动作切换</b>
+                </a></li>
+              </ul>
+            </div>
+          </section>
+          <section class="chapter" id="dance-library" tabindex="-1">
+            <h2>18 段动捕，18 条走位轨迹</h2>
+            <p>我把 CMU 动捕数据重定向到 R1 的 26 个关节。这组视频展示运动学参考，右侧是骨盆在水平面上的轨迹。滚动列表，点选舞步就能跳到起点。</p>
+            <div class="motion-library" data-chapters>
+              <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-dance-18.webp" src="../../assets/project-media/r1-dance-18.mp4" width="980" height="640" aria-label="18 段人体动捕在 R1 上的运动学重定向和骨盆轨迹">
+                <a href="../../assets/project-media/r1-dance-18.mp4">打开视频</a>
+              </video>
+              <div class="chapters" role="group" aria-label="选择 18 段舞蹈中的一段">
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=0"><small>01</small><span><b>印度舞</b>提膝与换向连旋</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=43.96"><small>02</small><span><b>印度舞</b>碎步双圈</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=77.08"><small>03</small><span><b>印度舞</b>高抬腿与反向转身</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=103.28"><small>04</small><span><b>俄罗斯舞</b>低蹲交替踢腿</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=115.24"><small>05</small><span><b>查尔斯顿</b>摆臂踢步</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=119.8"><small>06</small><span><b>现代舞</b>侧步双转</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=124.76"><small>07</small><span><b>印度舞</b>展臂踏步</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=155.88"><small>08</small><span><b>现代舞</b>滑步高抬腿</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=162.72"><small>09</small><span><b>旋舞</b>连续转圈</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=177.8"><small>10</small><span><b>印度舞</b>跨步连转</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=207.84"><small>11</small><span><b>现代舞</b>斜轴转身与展腿</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=217.8"><small>12</small><span><b>印度舞</b>长线行进转身</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=236.24"><small>13</small><span><b>拟态舞</b>蚂蚁分步转圈</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=277.96"><small>14</small><span><b>印度舞</b>快速反转组合</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=302.96"><small>15</small><span><b>现代舞</b>后展腿接转身</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=318.24"><small>16</small><span><b>拟态舞</b>河马跳芭蕾</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=356.56"><small>17</small><span><b>林迪舞</b>回旋换步</span></a>
+                <a href="../../assets/project-media/r1-dance-18.mp4#t=359.92"><small>18</small><span><b>萨尔萨</b>快步多圈旋转</span></a>
+              </div>
+            </div>
+            <p class="library-note">全长 6 分 38 秒。这里展示关节姿态与走位，物理跟踪和真机稳定性需另外评估。</p>
+          </section>
           <section class="chapter" id="motion" tabindex="-1">
             <h2>抬起右臂，双脚能站稳吗？</h2>
-            <p>我把 PICO 记录的手臂动作、全身动捕和下蹲等动作转成 R1 的参考轨迹。在 MuJoCo 中，一组直接把参考关节角交给 PD 控制器，另一组让同一个模仿策略根据机器人当前状态调整指令。<a href="#tracking-demo">回看三栏对照</a>。</p>
-            <p>测试用 7 段训练时没见过的动作。每段只看第一次尝试，若高度或身体倾斜偏差触发终止，就记为未完成。模仿策略完成了右臂动作和 5 段下蹲，直接 PD 完成了 3 段下蹲。最后一段舞蹈，两组都没跟完。</p>
+            <figure class="case-media" id="tracking-demo">
+              <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-motion.webp" src="../../assets/project-media/r1-motion.mp4" width="1280" height="558" aria-label="参考动作、直接 PD 和模仿策略三栏对照">
+                <a href="../../assets/project-media/r1-motion.mp4">打开动作跟踪回放</a>
+              </video>
+              <figcaption>从左到右依次是参考动作、直接 PD 和 MimicNow 策略。第一段右臂动作中，直接 PD 在 2.74 秒时倒下，右侧策略跟完了 6.48 秒。</figcaption>
+            </figure>
+            <p>我把 PICO 记录的手臂轨迹、全身动捕和下蹲动作转成 R1 的参考轨迹。在 MuJoCo 中，一组直接把参考关节角交给 PD 控制器，另一组让同一个模仿策略根据机器人当前状态调整指令。<a href="#tracking-demo">回看三栏对照</a>。</p>
+            <p>测试用 7 段训练时没见过的动作。每段只看第一次尝试，若高度或身体倾斜偏差触发终止，就记为未完成。模仿策略完成了右臂动作和 5 段下蹲，直接 PD 完成了 3 段下蹲。其中唯一一段留出舞蹈，两组都提前终止。它和页首的四段舞步、上面的长舞蹈属于不同实验。</p>
             <figure class="case-media bar-compare">
               <figcaption><strong>完整跟到末帧的动作数</strong>　同样的 7 段留出动作</figcaption>
               <dl>
@@ -78,8 +182,63 @@
               </dl>
             </figure>
           </section>
+          <section class="chapter" id="pico" tabindex="-1">
+            <h2>从手臂轨迹到整机平衡</h2>
+            <p>手腕的位置接近目标，整机仍可能失去平衡。我把 <a href="../ir-led-tracker/#pico-stereo">PICO 记录的右臂运动</a>转成 R1 的参考动作，再分开检查末端位置、自碰撞和站姿。</p>
+            <div class="clip-gallery" role="group" aria-label="PICO 手臂轨迹与动力学跟踪">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-pico.webp" src="../../assets/project-media/r1-pico.mp4" width="1280" height="720" aria-label="手臂与 R1">
+                <a href="../../assets/project-media/r1-pico.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">手臂与 R1</strong><span class="clip-note">左侧是 PICO 右臂轨迹，右侧是第 30,000 轮策略在 Isaac Sim 里的响应。画面下方显示手腕位置误差。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/r1-pico.mp4" data-note="左侧是 PICO 右臂轨迹，右侧是第 30,000 轮策略在 Isaac Sim 里的响应。画面下方显示手腕位置误差。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/r1-pico.webp"><small>0:12</small></span>
+                  <b>手臂与 R1</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-arm-kinematics.mp4" data-note="对照手臂轨迹、R1 参考姿态与各关节运动。这里先看几何关系，尚未加入动力学。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1200" height="700" src="../../assets/project-media/r1-arm-kinematics.webp"><small>0:57</small></span>
+                  <b>关节重定向</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-arm-reference.mp4" data-note="截取一次快速运动，查看轨迹变化最大的时刻和右臂五个关节的变化。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1200" height="700" src="../../assets/project-media/r1-arm-reference.webp"><small>0:03</small></span>
+                  <b>快速片段</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-transfer.mp4" data-note="同一组动作在 Isaac Sim 与 MuJoCo 中的对照。局部放大能看到手臂与头部的接触，末段对比了失衡过程。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="800" src="../../assets/project-media/r1-transfer.webp"><small>0:42</small></span>
+                  <b>跨仿真器对照</b>
+                </a></li>
+              </ul>
+            </div>
+            <h3>舞蹈中途失衡时，直接 PD 和策略各自会怎样？</h3>
+            <figure class="case-media">
+              <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-dance-test.webp" src="../../assets/project-media/r1-dance-test.mp4" width="1280" height="640" aria-label="多动作策略中的舞蹈片段">
+                <a href="../../assets/project-media/r1-dance-test.mp4">打开视频</a>
+              </video>
+              <figcaption><strong class="insight-media-title">多动作策略中的舞蹈片段</strong>左边是参考动作，中间直接用 PD 控制器跟踪关节角，右边由 MimicNow 策略生成指令。视频保留了中途失衡的画面。</figcaption>
+            </figure>
+          </section>
           <section class="chapter" id="vault" tabindex="-1">
             <h2>从深度图判断何时起跳</h2>
+            <div class="clip-gallery" role="group" aria-label="越障参考与相机视角">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-sight.webp" src="../../assets/project-media/r1-sight.mp4" width="1280" height="540" aria-label="头戴深度相机">
+                <a href="../../assets/project-media/r1-sight.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">头戴深度相机</strong><span class="clip-note">参考动作回放。左侧可以看撑越、攀爬和翻滚，右侧是随头部运动的模拟深度图，橙色标出机器人自身的遮挡。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/r1-sight.mp4" data-note="参考动作回放。左侧可以看撑越、攀爬和翻滚，右侧是随头部运动的模拟深度图，橙色标出机器人自身的遮挡。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="540" src="../../assets/project-media/r1-sight.webp"><small>0:15</small></span>
+                  <b>头戴深度相机</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-parkour.mp4" data-note="从侧面看 R1 接近箱体、用手支撑和落地的顺序。这里展示动作轨迹，策略评估另见下方。">
+                  <span><img loading="lazy" decoding="async" alt="" width="800" height="450" src="../../assets/project-media/r1-parkour.webp"><small>0:31</small></span>
+                  <b>侧面观察越障</b>
+                </a></li>
+              </ul>
+            </div>
             <p>机器人比参考动作慢半步，按原来的时刻起跳就可能撞上箱子。我把 SuperVisualMimic 的地形任务从 G1 移植到 R1，重新适配四肢动作和相机视角，用两种方式下发方向指令。一种跟着参考时间走，另一种跟着机器人实际前进的距离走。</p>
             <figure class="case-media">
               <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-vault.webp" src="../../assets/project-media/r1-vault.mp4" width="1440" height="466" aria-label="两个训练阶段的 R1 越障策略对照及深度相机视野">
@@ -108,19 +267,138 @@
               </a>
               <figcaption>同一次俯卧起身在第 2.00、3.05 和 4.00 秒的姿态。按 MuJoCo 轨迹渲染，横向错开以便对照。</figcaption>
             </figure>
-            <figure class="case-media">
-              <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-rise.webp" src="../../assets/project-media/r1-rise.mp4" width="1280" height="616" aria-label="俯卧起身时基线策略与分阶段训练策略的同步回放">
-                <a href="../../assets/project-media/r1-rise.mp4">打开俯卧起身回放</a>
+            <div class="clip-gallery" role="group" aria-label="四个倒地方向和起身轨迹">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-rise.webp" src="../../assets/project-media/r1-rise.mp4" width="1280" height="616" aria-label="俯卧">
+                <a href="../../assets/project-media/r1-rise.mp4">打开视频</a>
               </video>
-              <figcaption>左侧是加入力矩约束的对照策略，右侧是分阶段训练的策略。可以对照看双手何时承重，以及相机是否碰到地面。</figcaption>
-            </figure>
+                <figcaption aria-live="polite"><strong class="clip-title">俯卧</strong><span class="clip-note">左边是施加力矩约束的对照策略，右边是分阶段训练的策略。留意双手何时承重，以及相机是否碰到地面。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/r1-rise.mp4" data-note="左边是施加力矩约束的对照策略，右边是分阶段训练的策略。留意双手何时承重，以及相机是否碰到地面。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="616" src="../../assets/project-media/r1-rise.webp"><small>0:21</small></span>
+                  <b>俯卧</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-rise-supine.mp4" data-note="先转动躯干，再把双脚收向身体。左右两栏在同一方向起身，分别显示接触载荷。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="616" src="../../assets/project-media/r1-rise-supine.webp"><small>0:21</small></span>
+                  <b>仰卧</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-rise-left.mp4" data-note="左侧朝下开始，观察手臂支撑和膝关节收拢的先后顺序。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="616" src="../../assets/project-media/r1-rise-left.webp"><small>0:21</small></span>
+                  <b>左侧卧</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-rise-right.mp4" data-note="换到右侧着地，比较两种策略何时回到双脚支撑。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="616" src="../../assets/project-media/r1-rise-right.webp"><small>0:21</small></span>
+                  <b>右侧卧</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-hero.mp4" data-note="按一次俯卧起身的 MuJoCo 轨迹渲染。浅蓝轮廓记录同一台机器人的不同姿态。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1600" height="800" src="../../assets/project-media/r1-hero.webp"><small>0:06</small></span>
+                  <b>动作轨迹</b>
+                </a></li>
+              </ul>
+            </div>
             <p>俯卧、仰卧、左侧卧和右侧卧各测 24 次。分阶段策略在 96 次仿真中都达到了站稳条件，从开始到持续站稳的中位时间为 <strong>3.39 秒</strong>。</p>
             <p>每次仿真持续 10 秒，最后 2 秒内骨盆高度须始终超过 0.60 米，基座向上轴的竖直分量超过 0.90，平移速度低于 0.35 米每秒。</p>
             <p>逐帧检查还发现，92 次试验中至少有一帧超出模型的关节角范围，25 次出现相机接触载荷，其中 24 次在初始姿态就有接触。即使最后能站稳，动作过程仍有需要解决的问题。</p>
           </section>
+          <section class="chapter" id="balance" tabindex="-1">
+            <h2>被推倒之后，还能再站起来吗？</h2>
+            <p>四向起身测试规定了倒地时的姿态。换个问题，给仿真中站立的 R1 一个推力，让它自己落地，再触发起身，结果会怎样？</p>
+            <div class="clip-gallery" role="group" aria-label="推倒恢复与控制接管时机">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-push.webp" src="../../assets/project-media/r1-push.mp4" width="1280" height="626" aria-label="推倒后的两种结果">
+                <a href="../../assets/project-media/r1-push.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">推倒后的两种结果</strong><span class="clip-note">在 MuJoCo 中向前施加 245 N 的力，持续 0.32 秒，倒地后切到阻尼模式，再手动触发起身。左侧站稳，右侧起身失败，回到阻尼模式。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/r1-push.mp4" data-note="在 MuJoCo 中向前施加 245 N 的力，持续 0.32 秒，倒地后切到阻尼模式，再手动触发起身。左侧站稳，右侧起身失败，回到阻尼模式。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="626" src="../../assets/project-media/r1-push.webp"><small>0:11</small></span>
+                  <b>推倒后的两种结果</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-delay.mp4" data-note="另一组仿真从前倾 5° 开始。固定 PD 控制器等待 10 秒后交给策略，三栏依次是第 2 万、3 万、6 万轮的结果。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1584" height="510" src="../../assets/project-media/r1-delay.webp"><small>0:21</small></span>
+                  <b>倒地后等待</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-drop.mp4" data-note="落地前 0.20 秒交给策略，再给出越过 35 厘米箱体的指令。比较三个训练阶段在松杆后何时停稳。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1584" height="510" src="../../assets/project-media/r1-drop.webp"><small>0:24</small></span>
+                  <b>越箱与松杆</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-turn.mp4" data-note="落地时交给策略，随后向左转弯跑动。松开摇杆后，可以看到三种策略的步幅和减速方式。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1584" height="510" src="../../assets/project-media/r1-turn.webp"><small>0:26</small></span>
+                  <b>转弯与松杆</b>
+                </a></li>
+              </ul>
+            </div>
+            <p>这组录像保留了失败和中断，单独展示受力和接管过程。上面的四向起身统计只涵盖指定倒地姿态的 96 次试验。</p>
+          </section>
+          <section class="chapter" id="kart" tabindex="-1">
+            <h2>让 R1 坐上卡丁车</h2>
+            <p>我还试了另一种视觉控制任务。在卡丁车仿真中，我把相机图像交给驾驶策略，用 R1 的手来转动方向盘、脚来控制踏板，再从车辆的反馈检查转向和加速。这项实验使用独立的驾驶模型。</p>
+            <div class="clip-gallery" role="group" aria-label="卡丁车仿真实验">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-kart.webp" src="../../assets/project-media/r1-kart.mp4" width="1200" height="680" aria-label="赛道与相机">
+                <a href="../../assets/project-media/r1-kart.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">赛道与相机</strong><span class="clip-note">Purdue Grand Prix 赛道仿真。左侧是车辆和 R1，右上方是驾驶视角，下方显示转向和踏板反馈。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/r1-kart.mp4" data-note="Purdue Grand Prix 赛道仿真。左侧是车辆和 R1，右上方是驾驶视角，下方显示转向和踏板反馈。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1200" height="680" src="../../assets/project-media/r1-kart.webp"><small>0:27</small></span>
+                  <b>赛道与相机</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-kart-control.mp4" data-note="从驾驶视角对照外部动作，看双手怎样跟着方向盘移动、脚如何踩下踏板。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1132" height="610" src="../../assets/project-media/r1-kart-control.webp"><small>0:12</small></span>
+                  <b>手脚配合</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-kart-rig.mp4" data-note="让车身保持固定，逐项观察关节控制下手与方向盘、脚与踏板的接触。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1144" height="600" src="../../assets/project-media/r1-kart-rig.webp"><small>0:08</small></span>
+                  <b>接触台架</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-kart-lap.mp4" data-note="另一条短赛道的视觉驾驶仿真，比较入弯和出弯时模型给出的方向与踏板指令。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/r1-kart-lap.webp"><small>0:14</small></span>
+                  <b>短赛道单圈</b>
+                </a></li>
+              </ul>
+            </div>
+          </section>
+          <section class="chapter" id="g1" tabindex="-1">
+            <h2>同一段动作，换成 G1 再看</h2>
+            <p>我也在 G1 上测试了动作模仿和视觉控制。这里的模型、关节和评估条件与 R1 分开，便于看清不同方法各自跟丢了哪一步。</p>
+            <div class="clip-gallery" role="group" aria-label="G1 模仿与视觉控制实验">
+              <figure class="case-media">
+                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/g1-policies.webp" src="../../assets/project-media/g1-policies.mp4" width="1504" height="706" aria-label="双策略对照">
+                <a href="../../assets/project-media/g1-policies.mp4">打开视频</a>
+              </video>
+                <figcaption aria-live="polite"><strong class="clip-title">双策略对照</strong><span class="clip-note">从左至右为参考动作、BeyondMimic、MimicNow。对照 20 秒内摆臂和落脚时的差异。</span></figcaption>
+              </figure>
+              <ul class="clip-options" role="list">
+                <li><a href="../../assets/project-media/g1-policies.mp4" data-note="从左至右为参考动作、BeyondMimic、MimicNow。对照 20 秒内摆臂和落脚时的差异。" aria-current="true">
+                  <span><img loading="lazy" decoding="async" alt="" width="1504" height="706" src="../../assets/project-media/g1-policies.webp"><small>0:20</small></span>
+                  <b>双策略对照</b>
+                </a></li>
+                <li><a href="../../assets/project-media/g1-dance.mp4" data-note="左边是参考，中央为 MimicNow 在 G1 上的回放，右边画出整个舞蹈的骨盆轨迹。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1344" height="720" src="../../assets/project-media/g1-dance.webp"><small>2:11</small></span>
+                  <b>完整走位</b>
+                </a></li>
+                <li><a href="../../assets/project-media/g1-parameters.mp4" data-note="在同一条舞蹈上并排查看 DIRECT5、DIRECT6 与 P14 三种配置的 G1 物理仿真。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1344" height="508" src="../../assets/project-media/g1-parameters.webp"><small>2:11</small></span>
+                  <b>三组配置</b>
+                </a></li>
+                <li><a href="../../assets/project-media/r1-pico-g1.mp4" data-note="把 PICO 右臂参考与 G1 的策略动作放在一起，分别查看手腕和肘部的跟踪。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1120" height="630" src="../../assets/project-media/r1-pico-g1.webp"><small>1:09</small></span>
+                  <b>右臂模仿</b>
+                </a></li>
+                <li><a href="../../assets/project-media/g1-terrain.mp4" data-note="左侧是训练参考，右侧是闭环策略与深度输入。观察上台阶、登高台和跌落的过程。">
+                  <span><img loading="lazy" decoding="async" alt="" width="1328" height="748" src="../../assets/project-media/g1-terrain.webp"><small>0:27</small></span>
+                  <b>视觉越障</b>
+                </a></li>
+              </ul>
+            </div>
+          </section>
           <section class="chapter" id="credits" tabindex="-1">
             <h2>框架与模型</h2>
-            <p>动作跟踪基于 <a href="https://mimicnow.github.io/">MimicNow</a>，视觉越障与起身实验基于 <a href="https://supervisualmimic.github.io/">SuperVisualMimic</a>。机器人模型来自 <a href="https://github.com/unitreerobotics/unitree_ros">Unitree Robotics</a>。本页展示我在 R1 EDU 上的适配、训练和仿真评估。</p>
+            <p>动作跟踪基于 <a href="https://mimicnow.github.io/">MimicNow</a>，视觉越障与起身实验基于 <a href="https://supervisualmimic.github.io/">SuperVisualMimic</a>。机器人模型来自 <a href="https://github.com/unitreerobotics/unitree_ros">Unitree Robotics</a>。舞步来自<a href="https://www.bilibili.com/zh-Hans/video/BV1YMaA6jEpK/">哔哩哔哩教学视频</a>，保留来源水印。动捕参考来自 <a href="https://mocap.cs.cmu.edu/">CMU Motion Capture Database</a> 的 <a href="https://github.com/una-dinosauria/cmu-mocap">BVH 文件</a>。</p>
           </section>
         </div>
       </div>

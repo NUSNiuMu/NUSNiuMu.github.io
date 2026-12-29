@@ -8,17 +8,18 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="牛牧的机器人项目。用头戴和腕部相机采集人的动作，在机械臂上验证操作，用仿真评估人形机器人的动作模仿与视觉控制。">
+    <meta name="description" content="牛牧的机器人作品集。对照人物、仿真与真机的舞步，看八路相机记录双手、机械臂叠杯和人形机器人越障。">
     <meta property="og:type" content="website">
     <meta property="og:title" content="牛牧 Niu Mu · 机器人工程师">
-    <meta property="og:description" content="牛牧的机器人项目。用头戴和腕部相机采集人的动作，在机械臂上验证操作，用仿真评估人形机器人的动作模仿与视觉控制。">
-    <meta property="og:image" content="https://nusniumu.github.io/assets/project-media/r1-recovery.webp">
-    <meta property="og:image:alt" content="R1 起身动作的三个仿真姿态">
+    <meta property="og:description" content="牛牧的机器人作品集。对照人物、仿真与真机的舞步，看八路相机记录双手、机械臂叠杯和人形机器人越障。">
+    <meta property="og:image" content="https://nusniumu.github.io/assets/project-media/r1-dance.webp">
+    <meta property="og:image:alt" content="人物、R1 仿真和真机的舞步对照">
     <title>牛牧 Niu Mu · 机器人工程师</title>
     <link rel="canonical" href="https://nusniumu.github.io/">
     <link rel="icon" href="assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="assets/site.css?v=61b756da">
-    <script src="assets/projects.js?v=7a8e5c13" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=deef9639">
+    <script src="assets/projects.js?v=1a7b7dcc" defer></script>
+    <script src="assets/motion.js?v=d6ac3e18" defer></script>
   </head>
   <body id="top" class="home">
     <a class="skip-link" href="#main">跳到正文</a>
@@ -39,7 +40,7 @@
         <div class="intro shell">
           <h1 id="name">捕捉人的动作，<br><em>教机器人模仿。</em></h1>
           <p class="byline">我是牛牧，做机器人<span>数据采集</span>与<span>运动控制</span>。</p>
-          <p class="intro-detail">用相机记录双手，用机械臂抓取和叠杯，<br>在仿真里训练人形机器人越障和起身。</p>
+          <p class="intro-detail">用头部和腕部相机记录双手，<br>让机械臂叠杯，让人形机器人跟着人跳舞。</p>
           <div class="actions">
             <a class="button primary play-film" href="#featured">
               <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.4c0-.8.9-1.2 1.5-.8L14 7.2a1 1 0 0 1 0 1.6l-9.5 5.6c-.6.4-1.5 0-1.5-.8Z"/></svg>看作品短片
@@ -47,14 +48,20 @@
             <a class="button" href="#projects">浏览项目 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="stage">
-          <a href="projects/r1-motion/" aria-label="查看 R1 动作模仿与视觉控制">
-            <video class="hero-loop" loop muted playsinline preload="none" width="1600" height="800"
-              poster="assets/project-media/r1-hero.webp" src="assets/project-media/r1-hero.mp4" aria-label="根据 MuJoCo 轨迹渲染的 R1 俯卧起身动作"></video>
-          </a>
+        <figure class="stage shell dance-film" id="dance" data-chapters>
+          <a class="stage-link" href="projects/r1-motion/" aria-label="查看 R1 舞蹈、仿真与视觉控制"><video class="hero-loop" loop muted playsinline preload="none" width="1920" height="540"
+              poster="assets/project-media/r1-dance.webp" src="assets/project-media/r1-dance.mp4" data-mobile="assets/project-media/r1-dance-mobile.mp4" data-mobile-poster="assets/project-media/r1-dance-mobile.webp"
+              aria-label="四段舞步的人物参考、R1 仿真与真机三屏对照">
+              打开三屏舞蹈对照
+            </video></a>
           <figcaption>
-            <a href="projects/r1-motion/">宇树 R1 起身 <span>· MuJoCo 仿真</span> ↗</a>
-            <button class="motion-toggle" hidden type="button" aria-label="暂停起身动画"></button>
+            <span class="chapters" role="group" aria-label="跳到指定舞步">
+              <a href="assets/project-media/r1-dance.mp4#t=0"><span>01</span>闪身步</a>
+              <a href="assets/project-media/r1-dance.mp4#t=5.24"><span>02</span>浪子踢球</a>
+              <a href="assets/project-media/r1-dance.mp4#t=9.46"><span>03</span>狗熊哆嗦毛</a>
+              <a href="assets/project-media/r1-dance.mp4#t=16.51"><span>04</span>摇头晃脑</a>
+            </span>
+            <span class="dance-credit"><a href="projects/r1-motion/">MimicNow × R1 <span>· 四段舞步的实机对照</span> ↗</a><button class="motion-toggle" hidden type="button" aria-label="暂停三屏舞蹈"></button></span>
           </figcaption>
         </figure>
       </section>
@@ -63,16 +70,18 @@
         <div class="shell">
           <h2 id="featured-title" class="visually-hidden">代表作短片</h2>
           <video class="film" controls playsinline preload="none" width="1280" height="720"
-            poster="assets/project-media/portfolio-film.webp" src="assets/project-media/portfolio-film.mp4"
-            aria-label="作品短片，包含 R1 仿真、手套测试、动作分段、机械臂叠杯和无人机悬停">
-            <a href="assets/project-media/portfolio-film.mp4">打开作品短片</a>
+            poster="assets/project-media/portfolio-showreel.webp" src="assets/project-media/portfolio-showreel.mp4"
+            aria-label="48 秒作品短片，从舞步模仿、八路采集到机械臂叠杯、建图、悬停与起身">
+            <a href="assets/project-media/portfolio-showreel.mp4">打开作品短片</a>
           </video>
-          <p class="film-caption">作品短片　·　32 秒</p>
+          <p class="film-caption">作品短片　·　48 秒</p>
           <div class="film-links">
             <a href="projects/r1-motion/">人形机器人</a>
+            <a href="projects/insight-capture/#eight-views">八路采集</a>
             <a href="projects/insight-capture/#glove">手套追踪</a>
             <a href="projects/ego-data-pipeline/">动作分段</a>
             <a href="projects/so101-lerobot/">机械臂叠杯</a>
+            <a href="projects/tinynav/#keyframes">建图回放</a>
             <a href="projects/drone-hover-rl/">抗风悬停</a>
           </div>
         </div>
@@ -96,9 +105,9 @@
         <ul class="project-list" id="project-list" role="list">
           <li class="archive-item" data-category="control">
             <a href="projects/r1-motion/">
-              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/r1-motion.webp" src="assets/previews/r1-motion.mp4"></video><span>仿真 · 视觉越障</span></div>
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/r1-motion.webp" src="assets/previews/r1-motion.mp4"></video><span>仿真与真机 · 舞步</span></div>
               <h3>R1 动作模仿与视觉控制</h3>
-              <p>把人体动作映射到 R1，分别测试动作跟踪、越障和倒地起身。</p>
+              <p>从四段舞步的三屏对照，到 18 段动捕重定向，再看 R1 越障、起身与驾驶仿真。</p>
             </a>
             <div class="meta"><span>个人项目 · 2026</span></div>
           </li>
@@ -106,23 +115,23 @@
             <a href="projects/insight-capture/">
               <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/insight-capture.webp" src="assets/previews/insight-capture.mp4"></video><span>手套追踪测试</span></div>
               <h3>Insight 多相机采集</h3>
-              <p>对齐头部和双腕相机的时间与坐标，在手机上采集，在 Qt 里回放。</p>
+              <p>从头部与双腕的八路画面里，看同一次抓取。按相机时间戳对齐，再回放双腕轨迹。</p>
             </a>
             <div class="meta"><span>工作项目</span><a class="repo-link" href="https://github.com/NUSNiuMu/insight-capture-dashboard" aria-label="Insight Capture Dashboard 的 GitHub 仓库">GitHub ↗</a></div>
           </li>
           <li class="archive-item" data-category="navigation">
             <a href="projects/ir-led-tracker/">
-              <div class="preview"><img src="assets/project-media/ir-viewer.webp" width="1120" height="700" alt="红外相机的实时三维位姿查看器" loading="lazy" decoding="async"><span>三维位姿</span></div>
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/ir-led-tracker.webp" src="assets/previews/ir-led-tracker.mp4"></video><span>PICO 双目追踪</span></div>
               <h3>红外 LED 定位</h3>
-              <p>从 20 灯标记物到 PICO 八灯双目追踪，处理遮挡、失锁和解码开销。</p>
+              <p>比较长短曝光下的灯点。移动、旋转和遮挡时，对照双目实拍与三维轨迹。</p>
             </a>
             <div class="meta"><span>工作项目</span></div>
           </li>
           <li class="archive-item" data-category="data">
             <a href="projects/ego-data-pipeline/">
-              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/ego-data-pipeline.webp" src="assets/previews/ego-data-pipeline.mp4"></video><span>动作候选</span></div>
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/ego-data-pipeline.webp" src="assets/previews/ego-data-pipeline.mp4"></video><span>叠杯 · 手部骨架</span></div>
               <h3>Ego Data Pipeline</h3>
-              <p>从第一视角录制中提取动作片段，复核边界，重建双手轨迹。</p>
+              <p>从第一视角视频里找出动作边界，用叠杯和装配片段检查手部三维关键点。</p>
             </a>
             <div class="meta"><span>工作项目</span></div>
           </li>
@@ -130,15 +139,15 @@
             <a href="projects/so101-lerobot/">
               <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/so101-lerobot.webp" src="assets/previews/so101-lerobot.mp4"></video><span>真机 · Codex</span></div>
               <h3>SO101 机械臂叠杯</h3>
-              <p>让 Codex 看桌面和腕部画面，分步控制夹爪，完成叠杯和红块入箱。</p>
+              <p>用 Codex 控制真机叠杯、抓取红块，再在仿真里把人手示范转成机械臂动作。</p>
             </a>
             <div class="meta"><span>个人项目</span><a class="repo-link" href="https://github.com/NUSNiuMu/so101-lerobot-closed-loop" aria-label="大模型操控 SO101 机械臂 的 GitHub 仓库">GitHub ↗</a></div>
           </li>
           <li class="archive-item" data-category="data">
             <a href="projects/egohalo/">
-              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/egohalo.webp" src="assets/previews/egohalo.mp4"></video><span>团队演示</span></div>
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/egohalo.webp" src="assets/previews/egohalo.mp4"></video><span>双目深度对比</span></div>
               <h3>EgoHalo 头戴采集设备</h3>
-              <p>同步录制四路鱼眼画面，从浏览器上传，再重建双手的三维轨迹。</p>
+              <p>四路鱼眼相机记录第一视角，比较不同算法恢复出的深度和手部细节。</p>
             </a>
             <div class="meta"><span>工作项目</span></div>
           </li>
@@ -160,7 +169,7 @@
           </li>
           <li class="archive-item" data-category="data">
             <a href="projects/multi-x5-time-sync/">
-              <div class="preview"><img src="assets/project-media/x5-sync-method-compare.webp" width="1440" height="704" alt="NTP 与共享蓝牙时钟两种对时方法的偏差对比图" loading="lazy" decoding="async"><span>实验对照</span></div>
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/multi-x5-time-sync.webp" src="assets/previews/multi-x5-time-sync.mp4"></video><span>实验对照</span></div>
               <h3>多 X5 蓝牙配对与对时</h3>
               <p>让多块 X5 自动组网，比较 NTP 和共享蓝牙时钟的板间偏差。</p>
             </a>
@@ -176,9 +185,9 @@
           </li>
           <li class="archive-item" data-category="navigation">
             <a href="projects/tinynav/">
-              <div class="preview"><img src="assets/tinynav-map.webp" width="960" height="708" alt="TinyNav 上游地图示例" loading="lazy" decoding="async"><span>上游地图示例</span></div>
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/tinynav.webp" src="assets/previews/tinynav.mp4"></video><span>彩色与红外建图</span></div>
               <h3>TinyNav 双目导航</h3>
-              <p>把开源双目导航栈接到 LeKiwi 轮式底盘，适配相机位置、车身尺寸与速度控制。</p>
+              <p>把开源双目导航栈接到 LeKiwi 轮式底盘，用 303 组关键帧还原相机走过的路线。</p>
             </a>
             <div class="meta"><span>开源贡献</span><a class="repo-link" href="https://github.com/UniflexAI/tinynav" aria-label="TinyNav 的 GitHub 仓库">GitHub ↗</a></div>
           </li>
@@ -192,7 +201,7 @@
           </li>
           <li class="archive-item" data-category="control">
             <a href="projects/muse/">
-              <div class="preview"><img src="assets/project-media/muse-ui.webp" width="660" height="520" alt="Muse 触摸屏交互预览" loading="lazy" decoding="async"><span>界面示例</span></div>
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/muse.webp" src="assets/previews/muse.mp4"></video><span>界面示例</span></div>
               <h3>Muse 触屏语音终端</h3>
               <p>按住说话，松手查看本地转写，确认后把指令发给选定的 Codex 会话。</p>
             </a>
@@ -205,6 +214,8 @@
       <section class="notes shell" aria-labelledby="updates">
         <h2 id="updates">最近的<span>进展</span></h2>
         <ul role="list">
+          <li><a href="projects/r1-motion/#dance-library"><strong>从动捕到 R1 的 18 段舞蹈</strong><span>选一段舞步，看转身时双脚怎样换位、骨盆走过怎样的轨迹</span></a></li>
+          <li><a href="projects/so101-lerobot/#imitation"><strong>从人手示范到机械臂套杯</strong><span>把底杯移开 30 毫米，观察机械臂能否重新对准杯口</span></a></li>
           <li><a href="projects/insight-capture/#clock-sync"><strong>Insight 多设备对时</strong><span>开机校准时钟后，再检查一次图像时间戳</span></a></li>
           <li><a href="projects/ir-led-tracker/#pico-stereo"><strong>PICO 双目红外追踪</strong><span>X5 单独运行追踪时，回放的平均 CPU 占用从 3.81 核降至 1.84 核</span></a></li>
           <li><a href="projects/ego-data-pipeline/#annotation-tools"><strong>开源数据标注工具</strong><span>从视频里找动作片段，再组织人工复核和批次验收</span></a></li>
