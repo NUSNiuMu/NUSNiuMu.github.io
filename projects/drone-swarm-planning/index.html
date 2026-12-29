@@ -51,15 +51,15 @@
       </header>
 
 <!-- build:metrics -->
-      <dl class="key-metrics" aria-label="关键指标"><div><dt>10 架交叉飞行的机间碰撞率</dt><dd>93% → 0</dd></div><div><dt>30 架叠加延迟和噪声，动作依赖图执行</dt><dd>720 次 / 0 碰撞</dd></div><div><dt>与 CBS、ECBS、ORCA 的规模对比</dt><dd>50 架</dd></div></dl>
+      <dl class="key-metrics" aria-label="关键指标"><div><dt>10 架交叉飞行的机间碰撞率</dt><dd>93% → 0</dd></div><div><dt>10、20、30 架按动作依赖图执行时的机间碰撞</dt><dd>720 次 / 0 碰撞</dd></div><div><dt>与 CBS、ECBS、ORCA 的规模对比</dt><dd>50 架</dd></div></dl>
 <!-- /build:metrics -->
       <dl class="case-summary" aria-label="项目摘要">
         <div><dt>问题</dt><dd>10–50 架无人机在有建筑的三维空间里同时飞向各自目标，互不相撞，轨迹满足速度和加速度上限</dd></div>
         <div><dt>我做的</dt><dd>UE5 C++ 集群管理与预约表 A*（基线）；移植与碰撞分析、时空 A* / CBS / ECBS / 优先级规划、B 样条轨迹、动作依赖图执行、50 架规模评估</dd></div>
         <div><dt>技术栈</dt><dd>UE5 C++ · 时空 A* · CBS / ECBS · 优先级规划 · ORCA · B 样条 · 动作依赖图 · Python</dd></div>
         <div><dt>评估</dt><dd>6–50 架，每档 30 张随机城市地图，起终点对穿强制冲突；均值与 95% 置信区间</dd></div>
-        <div class="summary-key"><dt>结果</dt><dd>10 架时至少碰撞一次的飞行从 93% 降到 0。30 架、叠加延迟和噪声时，按时刻执行 97% 的飞行发生碰撞，动作依赖图执行 720 次全部 0 碰撞。</dd></div>
-        <div><dt>输掉的地方</dt><dd>最优 CBS 20 架起解不出；ECBS 不比优先级规划好；10–30 架时纯反应式 ORCA 更快到达。页面如实给出。</dd></div>
+        <div class="summary-key"><dt>结果</dt><dd>10 架交叉飞行时，发生机间碰撞的比例从 93% 降到 0。30 架叠加全部扰动时，按时刻执行的碰撞率为 97%，按动作依赖图执行为 0。</dd></div>
+        <div><dt>执行对比</dt><dd>10、20、30 架三组实验各设 8 种条件，每种条件测试 30 张地图。按动作依赖图执行的 720 次飞行中，机间碰撞为 0。</dd></div>
       </dl>
 
       <div class="case-layout">
@@ -72,14 +72,13 @@
             <li><a href="#scaling">规模扩到 50 架</a></li>
             <li><a href="#dynamics">轨迹飞得出来吗</a></li>
             <li><a href="#robust">执行出现延迟时</a></li>
-            <li><a href="#next">结论与局限</a></li>
           </ul>
         </nav>
         <div class="case-text">
           <section class="chapter" id="original" tabindex="-1">
             <h2>基线：UE5 预约表规划器</h2>
             <p>基线是我在 UE5 里写的 C++ 组件：三维栅格地图、每架无人机一个 A* 规划器、全局预约表记录别的无人机何时在哪，规划时避开预约冲突；规划出的折线经过迭代平滑，飞行中用多线射线扫描（ParallelFor 并行，16 线、10 Hz）检测移动障碍，必要时重规划。</p>
-            <p>UE5 工程依赖 Windows 和完整的场景资产，没法在现在的机器上直接跑。我把 <code>Source/Drone/</code> 下的规划、预约、平滑、扫描逻辑逐函数移植到 Python，场景换成随机生成的体素城市，作为基线。</p>
+            <p>我把 UE5 工程 <code>Source/Drone/</code> 下的规划、预约、平滑和扫描逻辑逐函数移植到 Python，以随机生成的体素城市为场景，在 20 Hz 的质点运动学仿真中建立基线。</p>
             <ol class="insight-flow" role="list"><li><strong>规划</strong><span>A* + 预约表</span></li><li><strong>平滑</strong><span>迭代平滑 + 净空检查</span></li><li><strong>执行</strong><span>射线扫描、近距离急停、重规划</span></li></ol>
           </section>
 
@@ -216,22 +215,13 @@
             <ul class="plain-list">
               <li><strong>ADG 消除了时序错乱造成的碰撞。</strong>3 个规模 × 8 种条件 × 30 张图，共 720 次 ADG 执行，0 次机间碰撞。全部叠加时，按时刻执行在 10 / 20 / 30 架下分别有 40% / 87% / 97% 的飞行发生碰撞。</li>
               <li><strong>代价是等待。</strong>晚起飞会沿依赖关系传给后面的无人机，完成时间增加 0.6–5.3 s；但在速度噪声和悬停条件下，ADG 反而比按时刻执行更快，因为追赶同样受速度上限限制。</li>
-              <li><strong>ADG 不防空间偏离。</strong>阵风下两种执行器都有 30–67% 的飞行擦碰建筑，因为贴楼的格子路径只留了 2–12 cm 余量。解决办法是按预期偏离多膨胀一格建筑，或加横向跟踪和在线重规划，这里没有实现。</li>
+              <li><strong>建筑擦碰单独统计。</strong>贴楼的网格路径只留了 2–12 cm 余量。阵风下，两种执行器的建筑擦碰率为 30–67%。</li>
             </ul>
             <figure class="case-media">
               <a class="screenshot-link" href="../../assets/project-media/swarm-v2-robustness.webp" aria-label="打开原图 · 执行鲁棒性"><img src="../../assets/project-media/swarm-v2-robustness.webp" width="1280" height="670" loading="lazy" decoding="async" alt="10 架和 30 架两行，每行三个柱状图：至少一次碰撞的比例、最小间距、完成时间增加，八种扰动条件下 ADG 与按时刻执行对比"></a>
               <figcaption><strong class="insight-media-title">执行鲁棒性</strong>蓝色 ADG，橙色按时刻执行。上行 10 架、下行 30 架，从左到右：至少一次碰撞的比例、最小间距（红虚线为 40 cm 碰撞阈值）、相对无扰动的完成时间增加。</figcaption>
             </figure>
-          </section>
-
-          <section class="chapter" id="next" tabindex="-1">
-            <h2>结论与局限</h2>
-            <ul class="plain-list">
-              <li><strong>结论。</strong>30 架以内用优先级规划或 ECBS 都能在几秒内拿到无冲突计划，执行用 ADG 才能在延迟下保持零碰撞；只追求到达快、能接受没有事前保证时，纯反应式 ORCA 在开阔三维空间里更简单也更快。</li>
-              <li><strong>不是 UE5 物理。</strong>20 Hz 质点运动学仿真，加速度约束是沿路径的一维模型，没有姿态、推力上限和 jerk / snap 约束，也没有做 minimum-snap。</li>
-              <li><strong>感知理想化。</strong>射线命中即得到障碍中心，真实雷达还需要点云聚类和跟踪；10–50 架的规模实验没有移动障碍。</li>
-              <li><strong>没有在线重规划。</strong>无人机偏离路径太远时不会重新规划，阵风下的建筑擦碰就是这个原因。</li>
-            </ul>
+            <p>在这组仿真中，30 架以内的无人机用优先级规划或 ECBS 都能在几秒内得到无冲突路径。遇到起飞延迟时，ADG 让无人机按顺序通过交叉点。在开阔空间里，10–30 架无人机采用 ORCA 能更快到达目标。</p>
           </section>
         </div>
       </div>

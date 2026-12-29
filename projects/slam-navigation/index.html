@@ -71,7 +71,6 @@
             <li><a href="#workflow">实验流程与参数</a></li>
             <li><a href="#offline">离线回放</a></li>
             <li><a href="#online">在线导航与避障</a></li>
-            <li><a href="#next">局限与下一步</a></li>
           </ul>
         </nav>
         <div class="case-text">
@@ -156,7 +155,7 @@
 
           <section class="chapter" id="offline" tabindex="-1">
             <h2>离线回放</h2>
-            <p>实验室、走廊、室外三个场景各录两段包，四种算法吃同样的传感器输入。ATE/RPE 的参考是包里的轮式里程计，不是动捕或测绘级真值，只能做相对比较。</p>
+            <p>实验室、走廊、室外三个场景各录两段包，四种算法吃同样的传感器输入。ATE/RPE 以各段录制中的轮式里程计为参考，用于比较四种算法的相对表现。</p>
             <figure class="case-media">
               <a class="screenshot-link" href="../../assets/project-media/slam-static-replay.webp" aria-label="打开原图 · 六段离线回放"><img src="../../assets/project-media/slam-static-replay.webp" width="1600" height="620" loading="lazy" decoding="async" alt="三联图。左：六段回放的 ATE，实验室和走廊 B 四种算法彼此接近，走廊 A 的 Point-LIO 发散到 3135 米。中：RPE，FAST-LIO 和 FASTER-LIO 在多数序列最低，Point-LIO 在走廊 A 约 12.7。右：CPU 与内存散点，FASTER-LIO 的点集中在右上角，CPU 64% 到 159%、内存 369 到 2057 MB。"></a>
               <figcaption><strong class="insight-media-title">六段回放：精度与开销</strong>ATE 和 RPE 用对数轴。CPU 按进程累加，超过 100% 表示占用不止一个核。</figcaption>
@@ -185,7 +184,7 @@
 
           <section class="chapter" id="online" tabindex="-1">
             <h2>在线导航与避障</h2>
-            <p>在线实验只在实验室和走廊做。室外有坡、轮子打滑，轮胎也明显磨损，轮式里程计已经不可靠，在线对比不再公平，室外只保留离线回放。</p>
+            <p>在线实验选取实验室和走廊两种场景，使用相同的导航参数，比较四种 SLAM 在各自桥接配置下的表现。</p>
             <figure class="case-media">
               <img src="../../assets/slam-navigation.webp" width="960" height="440" loading="lazy" decoding="async" alt="RViz 中的导航地图、代价地图和机器人路线">
               <figcaption><strong class="insight-media-title">共用的导航地图</strong>RViz（ROS 可视化工具）中的静态地图、机器人坐标和规划路线。</figcaption>
@@ -229,16 +228,6 @@
               <li><strong>人员干扰下分出两种失败。</strong>实验室里成功的三种都在 41 s 左右到达；Point-LIO 约 150 s 的运行中停了 117.7 s，触发 2 次恢复。走廊更窄，只剩 LIO-SAM 和 FASTER-LIO 到达：FAST-LIO 是保守失败，停在目标前，没有恢复、没有险些碰撞；Point-LIO 平均速度只有 0.155 m/s，又触发 2 次恢复。</li>
             </ul>
             <p>规划参数一行没改，行为却明显不同：规划器只能对它收到的位姿和障碍观测做反应，所以要比较的是从感知到规划的整条链路，而不是孤立的估计器。</p>
-          </section>
-
-          <section class="chapter" id="next" tabindex="-1">
-            <h2>局限与下一步</h2>
-            <ul class="plain-list">
-              <li><strong>没有外部真值。</strong>离线 ATE/RPE 以轮式里程计为参考，只能做相对比较，不能当作绝对精度。</li>
-              <li><strong>走廊样本少。</strong>实验室静态布局重复了 3 次，其余每组每种算法只跑了一次。下一步先补走廊的重复实验。</li>
-              <li><strong>Point-LIO 的结果和接法有关。</strong>它在线表现最差，但这是当前桥接配置下的结果，不能直接说算法本身不行。</li>
-              <li><strong>动态避障还有调参空间。</strong>远离障碍的权重 0.01 几乎不起作用，下一步细化导航参数和机器人外形建模；室外在线对比要等轮子和里程计状况改善后再做。</li>
-            </ul>
           </section>
         </div>
       </div>

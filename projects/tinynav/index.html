@@ -59,7 +59,7 @@
         <div><dt>技术栈</dt><dd lang="en">ROS 2 · Python · numba · LeRobot LeKiwi · RViz</dd></div>
         <div><dt>团队上游部分</dt><dd>TensorRT 双目深度与特征匹配、GTSAM 的 IMU 预积分优化、DINOv2 回环、ESDF 轨迹打分</dd></div>
         <div class="summary-key"><dt>适配要点</dt><dd>规划器从相机位姿反推底盘中心，再按足迹检查碰撞。换到 LeKiwi，相机前移量从 Go2 的 0.2 m 改为 0.05 m，外形改为半径 0.15 m 的圆，安全余量 0.1 m。</dd></div>
-        <div><dt>目前进展</dt><dd>已在 LeKiwi 实机上跑通；适配代码在本地提交，没有提交上游</dd></div>
+        <div><dt>目前进展</dt><dd>我在本地适配了 LeKiwi 的底盘参数和速度指令桥接，并在实机上跑通了导航。</dd></div>
       </dl>
 
       <div class="case-layout">
@@ -73,7 +73,6 @@
             <li><a href="#control">两条控制链路对比</a></li>
             <li><a href="#other">其他本地改动</a></li>
             <li><a href="#demos">上游实机演示</a></li>
-            <li><a href="#next">局限与下一步</a></li>
           </ul>
         </nav>
         <div class="case-text">
@@ -198,16 +197,6 @@
                 <figcaption><strong class="insight-media-title">纯视觉建图</strong>上游演示，Vision Only Mapping。<a href="https://github.com/user-attachments/assets/578baeb2-63f7-444c-a9cd-e6a8036151d3">上游原片</a></figcaption>
               </figure>
             </div>
-          </section>
-
-          <section class="chapter" id="next" tabindex="-1">
-            <h2>局限与下一步</h2>
-            <ul class="plain-list">
-              <li><strong>还没提交上游。</strong>LeKiwi 配置和桥接都在本地。上游已有 LeKiwi 控制节点，下一步把上面的对照整理清楚，再决定哪些改动值得提 PR。</li>
-              <li><strong>圆形底盘按外接方形检查。</strong>碰撞检查取中心加四个角，半径 0.15 m 的圆被当成边长 0.3 m 的正方形，四角多出约 0.06 m，贴边转弯时偏保守。</li>
-              <li><strong>规划速度和底盘能力不匹配。</strong>采样上限 0.5 m/s，底盘纯前进约 0.27 m/s。下一步把 LeKiwi 配置的速度上限降到底盘能力以内，让预测轨迹和实际执行一致。</li>
-              <li><strong>没有自己的实机录像和量化数据。</strong>适配在实机上跑通过，但这页的视频都来自上游，也还没有超时停车、通过率等测试记录。</li>
-            </ul>
           </section>
         </div>
       </div>

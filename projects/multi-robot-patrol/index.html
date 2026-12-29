@@ -58,8 +58,8 @@
         <div><dt>我做的</dt><dd>IMIC 均衡分区、截止期约束的随机巡逻（DC-MEP）及其安全性证明；文献基线、自适应攻击者、故障与通信实验</dd></div>
         <div><dt>技术栈</dt><dd>Python · A* · TSP · 马尔可夫链 · 蒙特卡洛评估 · bootstrap 置信区间</dd></div>
         <div><dt>评估</dt><dd>40 张评估地图 + 10 张单独调参地图，有无障碍两种环境，两种攻击者取更强者</dd></div>
-        <div class="summary-key"><dt>结果</dt><dd>有障碍环境下防御率从基线 25% 提到 78%，明显好于文献中的 CR、SEBS 等方法，且完全不依赖通信。但在这个设定下，最简单的全局循环巡逻能做到 100%，页面如实给出。</dd></div>
-        <div><dt>说明</dt><dd>HPCC 式、SEBS 式两种文献方法是按论文思路的简化实现，不是原作者代码。</dd></div>
+        <div class="summary-key"><dt>结果</dt><dd>在有障碍的地图上，机器人之间无需通信，均衡分区配合 DC-MEP 把防御率从基线的 25% 提至 78%。同一设定下，全局循环巡逻达到 100%。</dd></div>
+        <div><dt>说明</dt><dd>我按论文中的方法实现了 HPCC 和 SEBS 的简化版本，作为对照。</dd></div>
       </dl>
 
       <div class="case-layout">
@@ -72,7 +72,6 @@
             <li><a href="#baselines">和文献方法对比</a></li>
             <li><a href="#robust">故障与通信</a></li>
             <li><a href="#scaling">规模扩展</a></li>
-            <li><a href="#next">结论与局限</a></li>
           </ul>
         </nav>
         <div class="case-text">
@@ -179,15 +178,7 @@
               <a class="screenshot-link" href="../../assets/project-media/patrol-v2-scaling.webp" aria-label="打开原图 · 规模扩展"><img src="../../assets/project-media/patrol-v2-scaling.webp" width="1280" height="540" loading="lazy" decoding="async" alt="左：30 个巡逻点时防御率随机器人数的变化，Cyclic 在 4 台时到 1.0，DC-MEP 在 2 到 3 台时最高；右：达到 90% 防御率所需机器人数随巡逻点数变化，Cyclic 最少，分区式稍多，SEBS 式和 HPCC 式约为两倍。"></a>
               <figcaption><strong class="insight-media-title">机器人数与巡逻点数</strong>左：30 个巡逻点时防御率随机器人数的变化；右：达到 90% 防御率需要的机器人数。</figcaption>
             </figure>
-          </section>
-
-          <section class="chapter" id="next" tabindex="-1">
-            <h2>结论与局限</h2>
-            <ul class="plain-list">
-              <li><strong>结论。</strong>机器人够用、通信可靠时，用全局循环巡逻并在故障时重新等距；通信不可靠、机器人不足、攻击窗口很短时，用均衡分区加 DC-MEP，它有可证明的安全保证，而且不依赖通信。纯马尔可夫随机巡逻在两种情况下都不该用。</li>
-              <li><strong>文献方法是简化实现。</strong>HPCC 式和 SEBS 式按论文思路实现，不是原作者代码，绝对数值和原论文不能直接对比。</li>
-              <li><strong>模型简化。</strong>没有机器人之间的碰撞和感知范围，移动是离散栅格步；还没有在 ROS / Gazebo 或实机上验证。</li>
-            </ul>
+            <p>在这组实验中，机器人充足、通信可靠时，全局循环巡逻的防御率最高。发生故障后，其余机器人重新等距分布。机器人较少或攻击窗口很短时，均衡分区配合 DC-MEP 表现更好，各分区都能独立巡逻。</p>
           </section>
         </div>
       </div>

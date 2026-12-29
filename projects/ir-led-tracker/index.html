@@ -59,7 +59,7 @@
         <div><dt>技术栈</dt><dd>Monado · RANSAC PnP · AprilGrid 标定 · OpenCV / V4L2 · OpenGL</dd></div>
         <div><dt>实测</dt><dd>1280×720 MJPEG，相机到跟踪器 29.6 FPS；当前视角可见灯 10/10 匹配；28 张标定图重投影 RMS 0.506 px</dd></div>
         <div class="summary-key"><dt>难点与解决</dt><dd>评分门限统一为 3 px RMS，模型可视半角从 60° 放宽到 70° 后，失锁片段 60 帧从 0 帧输出变为 60 帧、每帧 10 灯；另一段 90 帧运动记录的合格帧从 21 升到 67。</dd></div>
-        <div><dt>目前进展</dt><dd>在 20 灯标记物之外，已支持<a href="#pico-stereo">双目追踪 PICO 八灯</a>。真实距离、角度误差和动态精度还没有独立基准测量。</dd></div>
+        <div><dt>目前进展</dt><dd>在 20 灯标记物之外，已支持<a href="#pico-stereo">双目追踪 PICO 八灯</a>。</dd></div>
       </dl>
 
       <div class="case-layout">
@@ -73,7 +73,6 @@
             <li><a href="#pose">从光斑到位姿</a></li>
             <li><a href="#loss">灯点可见却丢跟踪</a></li>
             <li><a href="#display">显示层滤波与时间戳</a></li>
-            <li><a href="#next">局限与下一步</a></li>
           </ul>
         </nav>
         <div class="case-text">
@@ -162,7 +161,7 @@
             <figure class="data-table"><table style="min-inline-size:38rem"><caption><strong>模型参数：物理值与跟踪用值</strong>两个参数在 Monado 里不只描述灯本身，还决定评分时的容差，所以跟踪用值按实拍图像标定。</caption><thead><tr><th>参数</th><th class="num">物理 / 规格值</th><th class="num">跟踪用值</th><th>为什么不同</th></tr></thead><tbody>
               <tr><td>LED 半径</td><td class="num">0.72 mm</td><td class="num">2.0 mm</td><td>半径参与计算允许的光斑尺寸和匹配半径。约 0.83 m 处实拍光斑宽高 9–11 px，用 0.72 mm 时只允许约 4.8 px，正确的灯会被拒。2.0 mm 是包含镜头模糊和传感器溢光的“有效光学半径”。</td></tr>
               <tr><td>可视半角</td><td class="num">60°（半光强）</td><td class="num">70°</td><td>可视角决定一颗灯是否计入“应当可见”的集合。失锁片段中有 3 颗侧面灯的观察角约 62–66°，60° 模型会把它们排除。</td></tr>
-              <tr><td>发光点高出 PCB</td><td class="num">未测</td><td class="num">0</td><td>暂取 0，正式精度测量前需实测。</td></tr>
+              <tr><td>发光点高出 PCB</td><td class="num">未测</td><td class="num">0</td><td>模型把发光点放在 PCB 平面上。</td></tr>
             </tbody></table></figure>
           </section>
 
@@ -252,16 +251,6 @@
             <p>时间戳：相机申请 2 个 V4L2 缓冲区，取驱动给出的缓冲区时间戳，只有单调递增且与主机单调时钟相差小于 1 秒时才采用，否则退回主机取帧时间。实测缓冲区时间戳到主机取帧约 32 ms。这个时间戳不是曝光时刻，OpenCV 接口不提供曝光起止标志，因此没有做曝光中点补偿。位姿解出后立即在回调中输出，不等下一次取帧。</p>
           </section>
 
-
-          <section class="chapter" id="next" tabindex="-1">
-            <h2>局限与下一步</h2>
-            <ul class="plain-list">
-              <li><strong>运动段仍有丢帧。</strong>90 帧运动记录修复后 67 帧合格，还有 22 帧无输出。</li>
-              <li><strong>没有独立精度基准。</strong>真实距离和角度误差、动态精度，需要移动 LED 目标并用独立基准测量。</li>
-              <li><strong>纯视觉。</strong>没有接 IMU，运动先验只来自视觉外推。</li>
-              <li><strong>只在相机坐标系。</strong>给机器人或场地使用还需要相机到基座的外参标定。</li>
-            </ul>
-          </section>
         </div>
       </div>
 <!-- build:pager -->

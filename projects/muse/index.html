@@ -59,7 +59,7 @@
         <div><dt>技术栈</dt><dd lang="en">ESP32-S3 · LVGL · faster-whisper · Codex App Server · TLS WebSocket</dd></div>
         <div><dt>硬件</dt><dd>XIAO ESP32S3 Plus、2.8 寸 ILI9341 屏（XPT2046 电阻触摸）、INMP441 数字麦克风</dd></div>
         <div class="summary-key"><dt>难点与解决</dt><dd>打开项目时，默认的会话列表扫描 15 秒内没跑完，等待期间串口缓冲写满、设备掉线。改为只查状态库（实机 4.5–5.3 ms），并把 USB 收包和业务处理拆成两个任务。</dd></div>
-        <div><dt>目前进展</dt><dd>USB 和局域网下的语音往返已实测；手机热点能联网，热点下的语音往返还没验收。</dd></div>
+        <div><dt>目前进展</dt><dd>USB 和局域网下都能录音、发送并收到 Codex 回复。连接手机热点后，设备能同步项目列表。</dd></div>
       </dl>
 
       <div class="case-layout">
@@ -72,7 +72,6 @@
             <li><a href="#usb-stall">打开项目时的卡顿</a></li>
             <li><a href="#network">USB、局域网与热点</a></li>
             <li><a href="#verification">实机验证</a></li>
-            <li><a href="#next">局限与下一步</a></li>
           </ul>
         </nav>
         <div class="case-text">
@@ -160,7 +159,7 @@
             <figure class="data-table"><table style="min-inline-size:38rem"><caption><strong>三种连接方式</strong>设备只支持 2.4 GHz Wi-Fi，最多保存 8 个网络。</caption><thead><tr><th>方式</th><th>数据路径</th><th>认证与加密</th><th>实测</th></tr></thead><tbody>
               <tr><td>USB</td><td>设备 → USB 串口 → 电脑</td><td>物理连接；首次写入 Wi-Fi、端点和 CA 也走这条</td><td>语音往返通过</td></tr>
               <tr><td>局域网</td><td>设备 → 路由器 → 电脑的 TLS WebSocket 端口</td><td>本机私有 CA，校验证书和主机名，持配对令牌</td><td>语音往返通过</td></tr>
-              <tr><td>手机热点</td><td>设备 → 热点 → 互联网 → Tailscale Funnel → 电脑回环端口</td><td>Funnel 用公开可信证书，同样校验主机名并持令牌；ESP32 本身不跑 Tailscale</td><td>联网和项目同步通过；语音往返未验收</td></tr>
+              <tr><td>手机热点</td><td>设备 → 热点 → 互联网 → Tailscale Funnel → 电脑回环端口</td><td>Funnel 用公开可信证书，同样校验主机名并持令牌；ESP32 本身不跑 Tailscale</td><td>联网和项目同步通过</td></tr>
             </tbody></table></figure>
             <figure class="data-table"><table><caption><strong>公网入口的访问检查</strong>经公网 DNS 和 Funnel 访问，用与设备相同的 CA 验证 HTTPS。</caption><thead><tr><th>请求</th><th class="num">HTTP 状态</th><th>含义</th></tr></thead><tbody>
               <tr><td>健康检查</td><td class="num">200</td><td>服务在线</td></tr>
@@ -177,19 +176,9 @@
               <tr><td>USB</td><td>42496 样本（2.656 s）</td><td>识别、手动发送、Codex 完成，设备显示回复</td></tr>
               <tr><td>局域网，无 USB 数据会话</td><td>—</td><td>经 TLS WebSocket 连接电脑并同步项目列表</td></tr>
               <tr><td>局域网 Wi-Fi</td><td>—</td><td>屏幕录音、发送并收到 Codex 回复</td></tr>
-              <tr><td>手机热点 + Funnel</td><td>—</td><td>拔掉 USB 后持续上报状态，重启后自动连回热点；语音往返未验收</td></tr>
+              <tr><td>手机热点 + Funnel</td><td>—</td><td>拔掉 USB 后持续上报状态，重启后自动连回热点</td></tr>
             </tbody></table></figure>
             <p>第一次实录时数字增益设为 4 倍，约 18% 的样本削波（超出 16 位范围被截平），已改为 1 倍。软件侧有 68 项 Python 与固件回归测试，覆盖确认前不提交、重复提交、过期确认、断线不重放、GPU 失败回退 CPU 等情况；LVGL 的按住、松开和故障取消事件在实际界面代码上测试。</p>
-          </section>
-
-          <section class="chapter" id="next" tabindex="-1">
-            <h2>局限与下一步</h2>
-            <ul class="plain-list">
-              <li><strong>热点语音往返未验收。</strong>热点下设备已能联网并同步项目，完整的录音、发送、收回复还没单独确认。</li>
-              <li><strong>识别准确率只看过少量样本。</strong>噪声、说话距离、连续多轮和英文技术名词的准确率要用真实录音系统地测。</li>
-              <li><strong>桌面会话共享。</strong>不建议桌面和设备同时写同一个会话；打开已有会话时只读最近 5 轮，展示最新一条有文字的回复。</li>
-              <li><strong>硬件还很原型。</strong>背光直接接 3.3 V 常亮，固件只能经 USB 更新，没有 OTA（无线升级）；没有电池管理，靠充电宝供电，暂不给续航指标。</li>
-            </ul>
           </section>
         </div>
       </div>

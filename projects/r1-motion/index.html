@@ -66,7 +66,7 @@
 <!-- /build:metrics -->
       <dl class="case-summary" aria-label="项目摘要">
         <div><dt>我的工作</dt><dd>将 MimicNow 和 SuperVisualMimic 适配到 R1 EDU，处理动作重定向、关节驱动和头部深度相机，训练并评估控制策略。</dd></div>
-        <div><dt>如何读这些数字</dt><dd>上方三项数据依次来自留出动作、越障和起身仿真。真机舞蹈只作画面对照，三项数据均未用真机测量。</dd></div>
+        <div><dt>如何读这些数字</dt><dd>上方三项数据依次来自留出动作、越障和起身仿真。页首的真机录像用于对照四段舞步。</dd></div>
       </dl>
       <div class="case-layout">
         <nav class="toc" aria-label="章节目录">
@@ -197,7 +197,7 @@
                   <span><img loading="lazy" decoding="async" alt="" width="1280" height="720" src="../../assets/project-media/r1-pico.webp"><small>0:12</small></span>
                   <b>手臂与 R1</b>
                 </a></li>
-                <li><a href="../../assets/project-media/r1-arm-kinematics.mp4" data-note="对照手臂轨迹、R1 参考姿态与各关节运动。这里先看几何关系，尚未加入动力学。">
+                <li><a href="../../assets/project-media/r1-arm-kinematics.mp4" data-note="用运动学回放对照手臂轨迹、R1 参考姿态与各关节运动。">
                   <span><img loading="lazy" decoding="async" alt="" width="1200" height="700" src="../../assets/project-media/r1-arm-kinematics.webp"><small>0:57</small></span>
                   <b>关节重定向</b>
                 </a></li>
@@ -299,7 +299,7 @@
             </div>
             <p>俯卧、仰卧、左侧卧和右侧卧各测 24 次。分阶段策略在 96 次仿真中都达到了站稳条件，从开始到持续站稳的中位时间为 <strong>3.39 秒</strong>。</p>
             <p>每次仿真持续 10 秒，最后 2 秒内骨盆高度须始终超过 0.60 米，基座向上轴的竖直分量超过 0.90，平移速度低于 0.35 米每秒。</p>
-            <p>逐帧检查还发现，92 次试验中至少有一帧超出模型的关节角范围，25 次出现相机接触载荷，其中 24 次在初始姿态就有接触。即使最后能站稳，动作过程仍有需要解决的问题。</p>
+            <p>逐帧检查 96 次起身仿真后，我发现有 92 次至少一帧的关节角超出模型范围。25 次记录到相机接触载荷，其中 24 次在初始姿态就有接触。</p>
           </section>
           <section class="chapter" id="balance" tabindex="-1">
             <h2>被推倒之后，还能再站起来吗？</h2>

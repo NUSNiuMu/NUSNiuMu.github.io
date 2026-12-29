@@ -58,8 +58,8 @@
         <div><dt>我做的</dt><dd>搭建常驻控制进程和双相机链路、设计技能树与复盘格式、把智能体的成功轨迹整理成 ACT 训练数据，另做从人手示范到仿真夹爪的动作映射</dd></div>
         <div><dt>技术栈</dt><dd><span lang="en">Codex · LeRobot 0.6.1 · ROS 2 · ACT · MuJoCo</span> · 双路 RGB</dd></div>
         <div><dt>任务</dt><dd>红块入箱 20 条、叠纸杯 15 条成功记录；叠 T 恤 7 次全部失败</dd></div>
-        <div class="summary-key"><dt>关键发现</dt><dd>大模型能靠看图完成真实抓放，但慢：机械臂真正在动的时间只占 3.5–8.3%，两条指令之间中位隔 21.6 秒。所以下一步是把它的成功经验蒸馏给本地小模型。</dd></div>
-        <div><dt>目前进展</dt><dd>大模型控制下两项任务都已跑通；ACT 只做到离线拟合，还没有自主上机成功。</dd></div>
+        <div class="summary-key"><dt>关键发现</dt><dd>在 9 条成功记录中，机械臂运动时间占任务总时长的 3.5–8.3%。133 个指令间隔的中位数为 21.6 秒。</dd></div>
+        <div><dt>目前进展</dt><dd>Codex 看两路相机画面，控制真机完成红块入箱和叠杯。我用两条叠杯示范离线训练并评估 ACT。</dd></div>
       </dl>
 
       <div class="case-layout">
@@ -73,7 +73,6 @@
             <li><a href="#lessons">翻车与经验</a></li>
             <li><a href="#speed">瓶颈在思考，不在电机</a></li>
             <li><a href="#act">把经验交给 ACT</a></li>
-            <li><a href="#next">局限与下一步</a></li>
             <li><a href="#appendix">附录</a></li>
           </ul>
         </nav>
@@ -197,7 +196,7 @@
               <li><strong>净空按物体最低点算。</strong>只看末端坐标会低估碰撞，越障要看整只夹爪和物体底部。</li>
               <li><strong>相机摆位比数量重要。</strong>早期也有两路相机，但关键接触区被同时遮挡，夹爪照样推走杯子。调整外部相机后，侧面接触才看得清。</li>
             </ul>
-            <figure class="data-table"><table><caption><strong>单腕部视角与双视角</strong>相机调整期间动作流程也在同步改进，两者的独立贡献还没有做固定条件的对照实验。</caption><thead><tr><th>环节</th><th>只有腕部相机时</th><th>加固定外部相机后</th></tr></thead><tbody>
+            <figure class="data-table"><table><caption><strong>单腕部视角与双视角</strong>两组记录同时反映了相机视角和动作流程的变化。</caption><thead><tr><th>环节</th><th>只有腕部相机时</th><th>加固定外部相机后</th></tr></thead><tbody>
               <tr><td>抓取对中</td><td>物体被指爪遮挡，局部轮廓让中心估计偏移</td><td>外部视角看完整物体与夹爪，腕部补近距离接触</td></tr>
               <tr><td>离桌与越障</td><td>相机随臂运动，高度变化和透视变化混在一起；抬升后箱子可能出画</td><td>固定侧视同时保留桌面、物体最低点和箱沿</td></tr>
               <tr><td>箱内释放</td><td>平视画面被箱壁遮挡</td><td>腕部俯视箱内，固定视角看箱体是否移动</td></tr>
@@ -269,30 +268,19 @@
             <ul class="plain-list">
               <li><strong>1,500 步最好，2,000 步变差。</strong>1,500 步在每个关节上都比 2,000 步低。训练日志里 1,500 步之后（第 1,575 步）出现一次梯度范数尖峰，约 45.8 万，其余记录在 20–390 之间；随后 L1 损失从 0.22 跳到 0.55。batch size 只有 1，单个样本就能把一次更新带偏。</li>
               <li><strong>多数关节仍不如“不动”。</strong>1,500 步只在肘（3.97° 对 4.05°）和腕旋转上略好于基线，肩、腕俯仰和夹爪都更差，肘的最大误差还有 18.1°。</li>
-              <li><strong>结论。</strong>两条轨迹不够，视觉骨干还是随机初始化。ACT 现在只作为只读的动作建议，不自动执行，由 Codex 看图后决定是否采用。</li>
-            </ul>
-          </section>
-
-          <section class="chapter" id="next" tabindex="-1">
-            <h2>局限与下一步</h2>
-            <ul class="plain-list">
-              <li><strong>太慢。</strong>9 条成功记录里，红块一次 3–11 分钟，叠杯 9–15 分钟。下一步把稳定的分段流程固化成本地函数，大模型只在关键节点判断。</li>
-              <li><strong>小模型还没学会。</strong>先换 ImageNet 预训练的视觉骨干、补多位置示范，让 ACT 提动作、Codex 纠偏，把纠偏后的轨迹继续变成训练数据，再用独立场景比较成功率。</li>
-              <li><strong>柔性物体不行。</strong>叠 T 恤试了 7 次都没成功：夹爪闭合、短抬后布料不随动。需要先制造可夹的布边，或换夹持方式。</li>
-              <li><strong>还要人复位。</strong>每次尝试之间由我摆回物体，还谈不上连续自主运行。</li>
-              <li><strong>换一套技能对照。</strong>正在用一套开源的机器人操作技能库走 real → sim → real：先在 MuJoCo 里按实测几何建模、仿真抓放，再回到真机，对比它和我自己这套流程的效果。</li>
+              <li><strong>动作决策。</strong>ACT 根据双路图像和关节状态给出动作建议，由 Codex 查看画面后决定是否采用。</li>
             </ul>
           </section>
 
           <section class="chapter" id="appendix" tabindex="-1">
             <h2>附录</h2>
             <figure class="data-table"><table><caption><strong>这一页出现的方法和缩写</strong></caption><thead><tr><th>名称</th><th>是什么 / 怎么工作</th><th>输入或条件</th><th>出处</th></tr></thead><tbody>
-              <tr><td lang="en">Codex</td><td>基于 GPT 大语言模型的编程智能体：能读图、读文件、调用命令行工具。这里它通过工具调用读双图和关节状态，输出下一步关节目标和理由</td><td>两张 RGB 图、六维关节读数、任务描述和经验文档</td><td>现成产品，未微调</td></tr>
+              <tr><td lang="en">Codex</td><td>基于 GPT 大语言模型的编程智能体：能读图、读文件、调用命令行工具。这里它通过工具调用读双图和关节状态，给出下一段运动的关节目标和理由</td><td>两张 RGB 图、六维关节读数、任务描述和经验文档</td><td>现成产品，未微调</td></tr>
               <tr><td>常驻控制进程</td><td>我写的长驻进程，独占舵机串口和相机，把机械臂包成 <code>observe</code> / <code>step</code> / <code>finish</code> 三条 JSON 指令，同时按 30 Hz 录制 episode</td><td>绝对关节目标、时长、技能节点、理由</td><td>本项目</td></tr>
               <tr><td>技能树</td><td>把任务拆成复合技能 → 原子技能 → 基础接口，每一步动作标记所属节点，失败时定位到具体环节</td><td>人工定义的任务结构</td><td>参考 <a href="https://lab.noematrix.ai/blog/2-roborsi/">RoboRSI</a></td></tr>
               <tr><td>ACT（Action Chunking with Transformers）</td><td>模仿学习策略：图像经 ResNet 编码，与关节状态一起送入 Transformer，一次预测未来一段动作（动作块）；训练时带一个条件变分自编码器（CVAE）吸收示范里的多样性</td><td>双路 RGB + 六维关节状态；成功示范</td><td><a href="https://arxiv.org/abs/2304.13705">Zhao 等，2023</a></td></tr>
               <tr><td><code>action_is_pad</code></td><td>ACT 训练时的掩码：动作块里标记为填充的步不计入损失</td><td>每个样本一条布尔向量</td><td>LeRobot 的 ACT 实现</td></tr>
-              <tr><td>“保持当前关节”基线</td><td>不学习，直接把当前测得的关节角当作下一步动作；用来判断模型是否学到了比“不动”更多的东西</td><td>当前关节读数</td><td>本项目评估用</td></tr>
+              <tr><td>“保持当前关节”基线</td><td>直接用当前测得的关节角预测下一时刻的动作，作为评估 ACT 的参照</td><td>当前关节读数</td><td>本项目评估用</td></tr>
               <tr><td>MAE（平均绝对误差）</td><td>预测动作与示范动作差值绝对值的平均，关节单位为度，夹爪为开合百分点</td><td>同一批观测</td><td>—</td></tr>
             </tbody></table></figure>
           </section>

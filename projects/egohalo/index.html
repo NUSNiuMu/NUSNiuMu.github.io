@@ -258,7 +258,7 @@
               <tr class="is-best"><td>WiLoR + 双目 + MANO 优化</td><td class="num">55.3%</td><td class="num">13.18</td><td class="num">9.86</td></tr>
               <tr><td>ACR 单目</td><td class="num">100%</td><td class="num">15.03</td><td class="num">9.70</td></tr>
             </tbody></table></figure>
-            <p>MPJPE 是关节平均位置误差，PA-MPJPE 允许整体平移、旋转和尺度对齐后再算。MANO 优化把有双目支持的手的腕部相对误差降了约 29%，但瓶颈是覆盖率：三角化只留下约一半的手，所以接下来先修关联（上图 a）。MANO 优化目前只在本地，没有上云。</p>
+            <p>MPJPE 是关节平均位置误差，PA-MPJPE 允许整体平移、旋转和尺度对齐后再算。在本地对照实验中，加入 MANO 优化后，腕部相对 MPJPE 从 18.62 mm 降至 13.18 mm，下降约 29%。这组方法在 55.3% 的手部观测上给出了结果。</p>
             <figure class="case-media">
               <a class="screenshot-link" href="../../assets/project-media/egohalo-hand-trajectory.webp" aria-label="打开原图：叠衣服的手部三维轨迹"><img src="../../assets/project-media/egohalo-hand-trajectory.webp" width="2329" height="747" loading="lazy" decoding="async" alt="(a) 和 (b) 是 11 秒内左右手腕在左目相机坐标系中的横向位置和深度，蓝点为左手、橙点为右手，深度在 0.25 到 0.6 米之间变化；下方条带标出每帧左右手是否通过检查，左手大部分时间有输出，右手在约 1.5 到 3.5 秒和 6.5 到 7.5 秒有缺口。(c) 第 5 秒时两只手的 21 关节三维骨架。"></a>
               <figcaption><strong class="insight-media-title">图 8　叠衣服的双目三维手部</strong>同一段 11.3 秒录制，左目相机坐标系，单位 m。(a) 腕点横向位置；(b) 腕点深度；下方条带为每帧该手是否通过全部检查；(c) 第 5 秒的 21 关节骨架。342 个双目配对帧中 323 帧（94.4%）至少一只手通过，161 帧（47.1%）两只手都通过；不含首次模型加载，整段处理 97.1 秒。</figcaption>

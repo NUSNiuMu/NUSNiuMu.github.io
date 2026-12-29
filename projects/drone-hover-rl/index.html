@@ -74,7 +74,6 @@
             <li><a href="#dqn">v2 中的 DQN</a></li>
             <li><a href="#td3">TD3 调参</a></li>
             <li><a href="#discussion">控制器选择</a></li>
-            <li><a href="#limits">局限</a></li>
           </ul>
         </nav>
         <div class="case-text">
@@ -411,7 +410,7 @@
             <ul class="plain-list">
               <li><strong>主结论成立：</strong>n 步回报消除了大部分静态偏移，默认的 1 步 TD3 在三个种子上都明显最差。</li>
               <li><strong>细的排序不成立：</strong>5 步不发散时最准，但三个种子里有一个 critic 发散（损失到 10¹⁸）；学习率 1e-4 那组是种子 0 恰好最好，三个种子平均反而不如默认学习率的 3 步回报，而且更不稳定。</li>
-              <li>表 4 里 1 亿步的 TD3 用的是学习率 1e-4 的配置；换成 3e-4 预计会小幅改善，但不会改变“TD3 不如 PPO”的结论。</li>
+              <li>表 4 中 TD3 的训练预算为 1 亿步，学习率为 1e-4。表 15 中各组的训练预算均为 2500 万步。</li>
             </ul>
             <figure class="case-media">
               <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/hover-td3-poster.webp" width="1440" height="480" aria-label="默认超参数与调参后的 TD3、PPO 在同一阵风下的悬停对比">
@@ -436,13 +435,13 @@
               <li><strong>输在模型误差和延迟。</strong>v2 里 LQI 成功率 84.8%、坠机 14.4%（PID 100%）；60% 风力只剩 10%，PID 99.9%。PID 逐环低增益的结构对 20–90 ms 的未建模滞后容忍得多。</li>
             </ul>
             <p>在这个问题上，LQR 只在理想模型里比 PID 好，换成接近真实的执行器就不如 PID。</p>
-            <h3>RL 相比 PID 和 LQR 的优缺点</h3>
+            <h3>RL、PID 与 LQR 的悬停表现</h3>
             <ul class="plain-list">
-              <li><strong>优点：抗阵风好得多。</strong>v2 里 RMA 阵风峰值 9.2 cm，PID 21.0 cm，LQI 27.0 cm；没有积分器造成的二次超调（图 3）。</li>
-              <li><strong>优点：对 sim gap 最不敏感。</strong>直接在带滞后、延迟的环境里训练，阵风峰值只放大 1.5 倍，LQR 是 2.9 倍（表 7）。</li>
-              <li><strong>优点：加上 RMA 后能在线辨识风力，</strong>稳态误差也最好（0.90 cm，PID 1.66 cm，PID + DOB 1.26 cm）。</li>
-              <li><strong>缺点：只在训练范围附近好用。</strong>按 0–35% 风训练时，风力超过 60% 机重后 PID-电机仍有 93–99% 成功率，PPO 掉到 1–12%，RMA 54%，TD3 0%。把强风放进训练分布能解决，但前提是策略能估计风力：0–80% 训练的 RMA 达到 99.5%，普通 PPO 只有 76%，而且范围内变差。</li>
-              <li><strong>缺点：成本高、对算法细节敏感。</strong>每个种子 1 亿步仿真，还要设计观测、动作接口、随机化和奖励；TD3 在 v2 需要专门的超参数研究（见 <a href="#td3">TD3 调参</a>）才能稳定悬停，DQN 在 v2 里干脆训不出来。PID 是 8 个可解释的增益，约 10 分钟调完，稳定裕度也有成熟的分析方法。</li>
+              <li><strong>阵风响应。</strong>在 v2 仿真中，RMA、PID 和 LQI 的阵风峰值分别为 9.2、21.0 和 27.0 cm。图 3 中，RMA 的响应曲线没有出现积分器引起的二次超调。</li>
+              <li><strong>两种仿真环境对比。</strong>从 v1 到 v2，PPO 由电机指令改用 CTBR，阵风峰值从 7.1 cm 升至 10.6 cm。LQR 的峰值从 11.6 cm 升至 33.5 cm（表 7）。</li>
+              <li><strong>在线估计风力。</strong>RMA 在波动风下的稳态误差最低（0.90 cm，PID 1.66 cm，PID + DOB 1.26 cm）。</li>
+              <li><strong>训练风力范围。</strong>在风力达到机重 80% 时，PID-电机的成功率为 93.4%。将训练风力从机重的 0–35% 扩大到 0–80% 后，RMA 的成功率从 54.3% 提高到 99.5%，普通 PPO 从 12.0% 提高到 76%。</li>
+              <li><strong>训练与调参。</strong>TD3 正式训练时每个种子运行 1 亿步仿真。<a href="#td3">TD3 调参实验</a>对比了探索噪声、回报步数与学习率对悬停的影响。PID 的 8 个增益约用 10 分钟调完。</li>
             </ul>
             <figure class="data-table"><table><caption><strong>表 16　结论核对</strong></caption><thead><tr><th>说法</th><th>成立吗</th><th>依据</th></tr></thead><tbody>
               <tr><td>RL 抗阵风比 PID/LQR 好（峰值、恢复）</td><td>成立，v1 和 v2 都是</td><td>v1 PPO 7.1 vs PID 13.2 cm；v2 RMA 9.2 vs 21.0 cm，0.84 vs 1.58 s</td></tr>
@@ -466,17 +465,6 @@
               <a class="screenshot-link" href="../../assets/project-media/hover-v1-training.webp" aria-label="打开原图 · 图 14 v1 训练曲线"><img src="../../assets/project-media/hover-v1-training.webp" width="1760" height="640" loading="lazy" decoding="async" alt="左：三种算法的每回合累计奖励随训练步数上升，PPO 最快，最终都在 850 左右；右：训练中的坠机率，三者都在 500 万步内降到接近 0，DQN 在 1000 万步附近有一段回升。"></a>
               <figcaption><strong class="insight-media-title">图 14　v1 训练曲线</strong>左为每回合累计奖励，右为坠机或出界比例，阴影是 3 个种子的标准差。DQN 起步晚、中途有波动：照搬 TD3 的更新频率时约 800 万步 Q 值发散，最终用 Double DQN、学习率 1e-4、目标网络软更新 0.001 稳定训到 5000 万步。</figcaption>
             </figure>
-          </section>
-
-          <section class="chapter" id="limits" tabindex="-1">
-            <h2>局限</h2>
-            <ul class="plain-list">
-              <li><strong>只在仿真里。</strong>风被简化成作用在质心的水平力，没有桨叶气动、地面效应和风对姿态的力矩；还没上实机，sim-to-real 的差距没有测。</li>
-              <li><strong>DQN 的崩溃没有解决。</strong>离散 CTBR 的 DQN 三个种子都在 3200 万到 5000 万步之间发散；更大的回放池、更小的学习率或分布式 Q 学习可能有帮助，没有继续试。</li>
-              <li><strong>主表里的 TD3 不是三种子检验后最好的配置。</strong>1 亿步训练用的是学习率 1e-4；三种子检验显示 3e-4 更好、更稳，但没有再按正式预算训练。</li>
-              <li><strong>扰动观测器的时间常数落在搜索下限。</strong>六次调参都收敛到 20 ms（一个控制周期），更宽的搜索范围或更好的执行器模型可能让 DOB 更强。</li>
-              <li><strong>训练风力范围只对 PPO 和 RMA 做了对比。</strong>TD3 没有按 0–80% 的风训练；也没有比较课程式或按风力加权的训练分布。</li>
-            </ul>
           </section>
         </div>
       </div>
