@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#e8e9e5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#181e21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="一个按住说话的触摸屏终端：电脑本机用 Whisper 转写，我在屏幕上核对文字后才提交给选定的 Codex 会话，回复再送回屏幕。">
     <meta property="og:type" content="article">
@@ -16,33 +16,37 @@
     <title>Muse · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/muse/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=b49bae4f">
-    <script src="../../assets/case.js?v=6579f5e5" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
+    <script src="../../assets/case.js?v=28050778" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="shell masthead">
-      <a class="brand" href="../../" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="../../" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="../../#featured">代表作</a></li>
+          <li><a href="../../#featured">作品短片</a></li>
           <li><a href="../../#projects">全部项目</a></li>
-          <li><a href="../../#about">关于</a></li>
+          <li><a href="../../#about">关于我</a></li>
           <li><a href="../../#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <h1 lang="en">Muse</h1>
-          <p class="lead">一个按住说话的触摸屏终端：电脑本机用 Whisper 语音识别模型转写，我在屏幕上核对文字后，才提交给选定的 Codex 编程会话，回复再送回屏幕。一次语音只对应一次确定的提交，断线、重连、重启都不会重复执行。</p>
-          <div class="actions"><a class="button primary" href="#one-submit">看提交怎样绑定</a><a class="button" href="#asr">看识别耗时</a></div>
+          <p class="kicker">触屏语音终端　/　界面演示</p>
+          <h1>Muse<em>.</em></h1>
+          <p class="lead">按住说话，松开后由电脑上的 Whisper 转写。在触屏上核对文字，点发送，再等选中的 Codex 会话把回复送回屏幕。</p>
+          <div class="actions"><a class="button primary" href="#one-submit">语音与提交</a><a class="button" href="#asr">看识别耗时</a></div>
         </div>
         <figure class="case-media">
-          <a class="screenshot-link" href="../../assets/project-media/muse-ui.webp" aria-label="打开原图 · 触摸界面预览"><img src="../../assets/project-media/muse-ui.webp" width="660" height="520" fetchpriority="high" decoding="async" alt="四幅界面展示会话、语音转写预览、项目对话列表和回复。"></a>
-          <figcaption><strong class="insight-media-title">触摸界面预览</strong>会话、转写预览、对话列表和回复四个页面。</figcaption>
+          <video class="sample-video" controls playsinline preload="metadata" poster="../../assets/project-media/muse-demo.webp" width="1440" height="810" aria-label="从按住说话到收到回复">
+            <source src="../../assets/project-media/muse-demo.mp4" type="video/mp4">
+            <a href="../../assets/project-media/muse-demo.mp4">打开视频 · 从按住说话到收到回复</a>
+          </video>
+          <figcaption><strong class="insight-media-title">从按住说话到收到回复</strong>用 LVGL 离屏渲染的七个示例界面演示操作顺序。各画面的停留时间与实机耗时无关。<a href="../../assets/project-media/muse-ui.webp">查看四屏界面图</a></figcaption>
         </figure>
       </header>
 
@@ -191,9 +195,9 @@
       </div>
 <!-- build:pager -->
       <nav class="case-pager" aria-label="其他项目">
-        <a rel="prev" href="../ir-led-tracker/"><span>上一个项目</span><strong>红外 LED 定位</strong></a>
+        <a rel="prev" href="../multi-robot-patrol/"><span>上一个项目</span><strong>多机器人协同巡逻</strong></a>
         <a class="case-pager-all" href="../../#projects"><span>返回</span><strong>全部项目</strong></a>
-        <a rel="next" href="../ego-data-pipeline/"><span>下一个项目</span><strong lang="en">Ego Data Pipeline</strong></a>
+        <a rel="next" href="../r1-motion/"><span>下一个项目</span><strong>R1 人形机器人动作模仿与视觉控制</strong></a>
       </nav>
 <!-- /build:pager -->
     </main>

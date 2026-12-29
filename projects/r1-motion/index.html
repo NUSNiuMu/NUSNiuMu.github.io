@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="牛牧将 MimicNow 和 SuperVisualMimic 适配到宇树 R1 EDU。用留出的动作、障碍路线和不同倒地姿态，分别评估模仿、越障与起身。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="R1 动作模仿与视觉控制 · 牛牧">
+    <meta property="og:description" content="看 R1 学习抬臂、翻过障碍和从地上站起，附三组独立仿真实验的对照回放。">
+    <meta property="og:image" content="https://nusniumu.github.io/assets/project-media/r1-recovery.webp">
+    <title>R1 动作模仿与视觉控制 · 牛牧</title>
+    <link rel="canonical" href="https://nusniumu.github.io/projects/r1-motion/">
+    <link rel="icon" href="../../assets/mark.png" type="image/png">
+    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
+    <script src="../../assets/case.js?v=28050778" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="shell masthead">
+      <a class="brand" href="../../" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
+      <nav aria-label="主导航">
+        <ul class="nav-list">
+          <li><a href="../../#featured">作品短片</a></li>
+          <li><a href="../../#projects">全部项目</a></li>
+          <li><a href="../../#about">关于我</a></li>
+          <li><a href="../../#contact">联系</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
+      <header class="insight-hero">
+        <div class="case-title">
+          <p class="kicker">宇树 R1 EDU　/　仿真实验　/　2026.12</p>
+          <h1>R1 动作模仿与<em>视觉控制</em></h1>
+          <p class="lead">人抬手时会自然调整重心，机器人照着转动关节却可能摔倒。我把 MimicNow 和 SuperVisualMimic 适配到 R1，分别测试动作跟踪、视觉越障和四向起身。</p>
+          <div class="actions">
+            <a class="button primary" href="#motion">动作跟踪</a>
+            <a class="button" href="#vault">视觉越障</a>
+            <a class="button" href="#recovery">四向起身</a>
+          </div>
+        </div>
+        <figure class="case-media" id="tracking-demo">
+          <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-motion.webp" src="../../assets/project-media/r1-motion.mp4" width="1280" height="558" aria-label="参考动作、直接 PD 和模仿策略三栏对照">
+            <a href="../../assets/project-media/r1-motion.mp4">打开动作跟踪回放</a>
+          </video>
+          <figcaption>从左到右依次是参考动作、直接 PD 和 MimicNow 策略。第一段右臂动作中，直接 PD 在 2.74 秒时倒下，右侧策略跟完了 6.48 秒。</figcaption>
+        </figure>
+      </header>
+<!-- build:metrics -->
+      <dl class="key-metrics" aria-label="关键指标"><div><dt>完整跟踪的留出动作</dt><dd>6 / 7</dd></div><div><dt>越过全部障碍且结束时站立</dt><dd>86.2%</dd></div><div><dt>四向起身至站稳的中位时间</dt><dd>3.39 秒</dd></div></dl>
+<!-- /build:metrics -->
+      <dl class="case-summary" aria-label="项目摘要">
+        <div><dt>我的工作</dt><dd>适配 R1 的关节与驱动，重定向动作，建模头戴深度相机，训练策略并逐段检查失败原因。</dd></div>
+        <div><dt>如何读这些数字</dt><dd>三组仿真各自训练和评估，使用不同的策略与成功条件。真机表现尚待验证。</dd></div>
+      </dl>
+      <div class="case-layout">
+        <nav class="toc" aria-label="章节目录">
+          <ul>
+            <li><a href="#motion">动作跟踪</a></li>
+            <li><a href="#vault">视觉越障</a></li>
+            <li><a href="#recovery">四向起身</a></li>
+            <li><a href="#credits">框架与模型</a></li>
+          </ul>
+        </nav>
+        <div class="case-text">
+          <section class="chapter" id="motion" tabindex="-1">
+            <h2>抬起右臂，双脚能站稳吗？</h2>
+            <p>我把 PICO 记录的手臂动作、全身动捕和下蹲等动作转成 R1 的参考轨迹。在 MuJoCo 中，一组直接把参考关节角交给 PD 控制器，另一组让同一个模仿策略根据机器人当前状态调整指令。<a href="#tracking-demo">回看三栏对照</a>。</p>
+            <p>测试用 7 段训练时没见过的动作。每段只看第一次尝试，若高度或身体倾斜偏差触发终止，就记为未完成。模仿策略完成了右臂动作和 5 段下蹲，直接 PD 完成了 3 段下蹲。最后一段舞蹈，两组都没跟完。</p>
+            <figure class="case-media bar-compare">
+              <figcaption><strong>完整跟到末帧的动作数</strong>　同样的 7 段留出动作</figcaption>
+              <dl>
+                <div><dt>直接 PD</dt><dd><span class="bar-track"><span style="width:42.86%"></span></span><b>3 / 7</b></dd></div>
+                <div class="is-best"><dt>模仿策略</dt><dd><span class="bar-track"><span style="width:85.71%"></span></span><b>6 / 7</b></dd></div>
+              </dl>
+            </figure>
+          </section>
+          <section class="chapter" id="vault" tabindex="-1">
+            <h2>从深度图判断何时起跳</h2>
+            <p>机器人比参考动作慢半步，按原来的时刻起跳就可能撞上箱子。我把 SuperVisualMimic 的地形任务从 G1 移植到 R1，重新适配四肢动作和相机视角，用两种方式下发方向指令。一种跟着参考时间走，另一种跟着机器人实际前进的距离走。</p>
+            <figure class="case-media">
+              <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-vault.webp" src="../../assets/project-media/r1-vault.mp4" width="1440" height="466" aria-label="两个训练阶段的 R1 越障策略对照及深度相机视野">
+                <a href="../../assets/project-media/r1-vault.mp4">打开越障回放</a>
+              </video>
+              <figcaption>左右对照第 85,000 和 90,000 轮的策略。小窗是策略看到的深度图。约 3 秒处可以看到撑越，约 57 秒处两边的落地结果不同。</figcaption>
+            </figure>
+            <p>Parkour16 留出的 296 段轨迹中，185 段包含障碍。只有跨过所有障碍且结束时仍然站立才算成功。最后四个训练检查点各测两种指令，合计通过 1,276 次，成功率为 <strong>86.2%</strong>。八组评估使用同一批路线。</p>
+            <figure class="data-table"><table>
+              <caption>每组成功通过的路线数，分母均为 185</caption>
+              <thead><tr><th>训练轮次</th><th class="num">按时间</th><th class="num">按进度</th></tr></thead>
+              <tbody>
+                <tr><td>75,000</td><td class="num">159</td><td class="num">163</td></tr>
+                <tr><td>80,000</td><td class="num">155</td><td class="num">154</td></tr>
+                <tr><td>85,000</td><td class="num">159</td><td class="num">167</td></tr>
+                <tr><td>90,000</td><td class="num">161</td><td class="num">158</td></tr>
+              </tbody>
+            </table></figure>
+          </section>
+          <section class="chapter" id="recovery" tabindex="-1">
+            <h2>站起来之后，还要检查关节和相机</h2>
+            <p>给 R1 装上头部相机后，起身时多了一个可能撞地的部件。我把相机和手臂的接触纳入仿真，分阶段训练撑地、收膝和抬起躯干的动作，并记录相机载荷和关节运动范围。</p>
+            <figure class="case-media">
+              <a class="screenshot-link" href="../../assets/project-media/r1-recovery.webp">
+                <img src="../../assets/project-media/r1-recovery.webp" width="1800" height="1098" loading="lazy" alt="从左到右，R1 双臂撑地、重心移向双脚、恢复站姿">
+              </a>
+              <figcaption>同一次俯卧起身在第 2.00、3.05 和 4.00 秒的姿态。按 MuJoCo 轨迹渲染，横向错开以便对照。</figcaption>
+            </figure>
+            <figure class="case-media">
+              <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/r1-rise.webp" src="../../assets/project-media/r1-rise.mp4" width="1280" height="616" aria-label="俯卧起身时基线策略与分阶段训练策略的同步回放">
+                <a href="../../assets/project-media/r1-rise.mp4">打开俯卧起身回放</a>
+              </video>
+              <figcaption>左侧是加入力矩约束的对照策略，右侧是分阶段训练的策略。可以对照看双手何时承重，以及相机是否碰到地面。</figcaption>
+            </figure>
+            <p>俯卧、仰卧、左侧卧和右侧卧各测 24 次。分阶段策略在 96 次仿真中都达到了站稳条件，从开始到持续站稳的中位时间为 <strong>3.39 秒</strong>。</p>
+            <p>每次仿真持续 10 秒，最后 2 秒内骨盆高度须始终超过 0.60 米，基座向上轴的竖直分量超过 0.90，平移速度低于 0.35 米每秒。</p>
+            <p>逐帧检查还发现，92 次试验中至少有一帧超出模型的关节角范围，25 次出现相机接触载荷，其中 24 次在初始姿态就有接触。即使最后能站稳，动作过程仍有需要解决的问题。</p>
+          </section>
+          <section class="chapter" id="credits" tabindex="-1">
+            <h2>框架与模型</h2>
+            <p>动作跟踪基于 <a href="https://mimicnow.github.io/">MimicNow</a>，视觉越障与起身实验基于 <a href="https://supervisualmimic.github.io/">SuperVisualMimic</a>。机器人模型来自 <a href="https://github.com/unitreerobotics/unitree_ros">Unitree Robotics</a>。本页展示我在 R1 EDU 上的适配、训练和仿真评估。</p>
+          </section>
+        </div>
+      </div>
+<!-- build:pager -->
+      <nav class="case-pager" aria-label="其他项目">
+        <a rel="prev" href="../muse/"><span>上一个项目</span><strong lang="en">Muse</strong></a>
+        <a class="case-pager-all" href="../../#projects"><span>返回</span><strong>全部项目</strong></a>
+        <a rel="next" href="../insight-capture/"><span>下一个项目</span><strong lang="en">Insight Capture Dashboard</strong></a>
+      </nav>
+<!-- /build:pager -->
+    </main>
+    <footer class="shell site-footer"><a href="#top">回到顶部</a></footer>
+  </body>
+</html>

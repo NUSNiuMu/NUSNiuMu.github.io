@@ -5,7 +5,7 @@ Run from anywhere:  python3 tools/build.py          (build + check)
                     python3 tools/build.py --check  (check only, no writes)
 
 Source of truth: tools/projects.json. The script
-  * regenerates the homepage "代表作" and "全部项目" blocks,
+  * regenerates the homepage project gallery,
   * gives every project page the same masthead, footer, asset versions,
     key-metric strip and previous/next navigation,
   * writes sitemap.xml and 404.html,
@@ -114,14 +114,14 @@ HOME_JS_V = short_hash(ROOT / "assets/projects.js")
 def masthead(prefix: str, home_links: bool) -> str:
     base = "" if home_links else prefix
     return f"""<header class="shell masthead">
-      <a class="brand" href="{prefix or '#top'}" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="{prefix or '#top'}" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="{base}#featured">代表作</a></li>
+          <li><a href="{base}#featured">作品短片</a></li>
           <li><a href="{base}#projects">全部项目</a></li>
-          <li><a href="{base}#about">关于</a></li>
+          <li><a href="{base}#about">关于我</a></li>
           <li><a href="{base}#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>"""
@@ -139,62 +139,41 @@ def metrics_dl(p: dict, cls: str, limit: int) -> str:
 
 # ---------- homepage ----------
 
-def featured_html() -> str:
-    cards = []
-    for slug in DATA["featured"]:
-        p = BY_SLUG[slug]
-        repo = (f'<a class="repo-link" href="{E(p["repo"])}" aria-label="GitHub 仓库：{E(p["title"])}">GitHub 仓库</a>'
-                if p.get("repo") else "")
-        cards.append(f"""          <li class="featured-item">
-            <img src="{p['thumb']}" width="{p['thumb_w']}" height="{p['thumb_h']}" alt="{E(p['thumb_alt'])}" loading="lazy" decoding="async">
-            <div class="featured-copy">
-              <p class="tag">{E(tag_line(p))}</p>
-              <h3{lang_attr(p)}><a class="card-link" href="projects/{slug}/">{E(p['title'])}</a></h3>
-              <p>{E(p['summary'])}</p>
-              {metrics_dl(p, 'card-metrics', 2)}
-              {repo}
-            </div>
-          </li>""")
-    return f"""      <section id="featured" class="archive" aria-labelledby="featured-title">
-        <h2 id="featured-title">代表作</h2>
-        <ul class="featured-list" role="list">
-{chr(10).join(cards)}
-        </ul>
-      </section>"""
-
-
 def projects_html() -> str:
-    featured = set(DATA["featured"])
-    rest = [p for p in PROJECTS if p["slug"] not in featured]
-    buttons = ['<button type="button" data-filter="all" aria-controls="project-list" aria-pressed="true">全部</button>']
-    for cid, label in CATS.items():
-        buttons.append(f'<button type="button" data-filter="{cid}" aria-controls="project-list" aria-pressed="false">{E(label)}</button>')
+    filters = {"all": "全部", **CATS}
+    buttons = [
+        f'<button type="button" data-filter="{key}" aria-controls="project-list" aria-pressed="{str(key == "all").lower()}">{E(label)}</button>'
+        for key, label in filters.items()
+    ]
     items = []
     for p in PROJECTS:
-        extra = ' data-featured="true" hidden' if p["slug"] in featured else ""
-        cls = f'archive-image {p["thumb_class"]}' if p.get("thumb_class") else "archive-image"
-        value, label = p["metrics"][0]
-        repo = (f'\n                <a class="repo-link" href="{E(p["repo"])}" aria-label="GitHub 仓库：{E(p["title"])}">GitHub 仓库</a>'
+        repo = (f'<a class="repo-link" href="{E(p["repo"])}" aria-label="{E(p["title"])} 的 GitHub 仓库">GitHub ↗</a>'
                 if p.get("repo") else "")
-        items.append(f"""          <li class="archive-item" data-category="{p['category']}"{extra}>
-            <article>
-              <img class="{cls}" src="{p['thumb']}" width="{p['thumb_w']}" height="{p['thumb_h']}" alt="{E(p['thumb_alt'])}" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">{E(tag_line(p))}</p>
-                <h3{lang_attr(p)}><a href="projects/{p['slug']}/">{E(p['title'])}</a></h3>
-                <p>{E(p['summary'])}</p>
-                <p class="card-metric"><strong>{E(value)}</strong> {E(label)}</p>{repo}
-              </div>
-            </article></li>""")
-    return f"""      <section id="projects" class="archive" aria-labelledby="archive-title">
+        if "preview" in p:
+            clip = p["preview"]
+            poster = Path(clip).with_suffix(".webp")
+            media = f'<video muted loop playsinline preload="none" aria-hidden="true" poster="{poster}" src="{clip}"></video>'
+        else:
+            media = f'<img src="{p["thumb"]}" width="{p["thumb_w"]}" height="{p["thumb_h"]}" alt="{E(p["thumb_alt"])}" loading="lazy" decoding="async">'
+        items.append(f"""          <li class="archive-item" data-category="{p['category']}">
+            <a href="projects/{p['slug']}/">
+              <div class="preview">{media}<span>{E(p["label"])}</span></div>
+              <h3>{E(p['short'])}</h3>
+              <p>{E(p['summary'])}</p>
+            </a>
+            <div class="meta"><span>{E(tag_line(p))}</span>{repo}</div>
+          </li>""")
+    return f"""      <section id="projects" class="shell archive" aria-labelledby="archive-title">
         <div class="archive-heading">
-          <h2 id="archive-title">全部项目</h2>
+          <h2 id="archive-title">全部<span>项目</span></h2>
           <search class="project-filter" aria-label="筛选项目" hidden>
-            {chr(10).join('            ' + b if i else b for i, b in enumerate(buttons)).strip()}
-            <p class="visually-hidden project-count" role="status"></p>
+            {(chr(10) + '            ').join(buttons)}
           </search>
+          <div class="preview-options">
+            <span class="project-count" role="status">{len(PROJECTS)} 个项目</span>
+            <button class="motion-toggle" hidden type="button" aria-label="暂停项目预览"></button>
+          </div>
         </div>
-        <p class="archive-note">筛选“全部”时只列代表作以外的 {len(rest)} 个项目；按类别筛选时包含代表作。</p>
         <ul class="project-list" id="project-list" role="list">
 {chr(10).join(items)}
         </ul>
@@ -205,7 +184,6 @@ def build_home() -> None:
     path = ROOT / "index.html"
     text = path.read_text(encoding="utf-8")
     text = re.sub(r'<header class="shell masthead">.*?</header>', lambda _: masthead("", True), text, count=1, flags=re.S)
-    text = replace_block(text, "featured", featured_html())
     text = replace_block(text, "projects", projects_html())
     text = re.sub(r'assets/site\.css\?v=\w+', f'assets/site.css?v={CSS_V}', text)
     text = re.sub(r'assets/projects\.js\?v=\w+', f'assets/projects.js?v={HOME_JS_V}', text)

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#e8e9e5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#181e21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="把第一视角录制自动处理成带动作标注和手部三维关键点的数据集。Qwen 先给动作候选，审理按整条记录核对，证据不足时才回看疑点附近的图像。">
     <meta property="og:type" content="article">
@@ -16,29 +16,30 @@
     <title>Ego Data Pipeline · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/ego-data-pipeline/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=b49bae4f">
-    <script src="../../assets/case.js?v=6579f5e5" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
+    <script src="../../assets/case.js?v=28050778" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="shell masthead">
-      <a class="brand" href="../../" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="../../" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="../../#featured">代表作</a></li>
+          <li><a href="../../#featured">作品短片</a></li>
           <li><a href="../../#projects">全部项目</a></li>
-          <li><a href="../../#about">关于</a></li>
+          <li><a href="../../#about">关于我</a></li>
           <li><a href="../../#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <h1 lang="en">Ego Data Pipeline</h1>
-          <p class="lead">NAS 上积着 3,480 条第一视角录制、1,038 小时原始数据，没有任何标注。我搭了一条无人值守的流水线，把它们变成带动作标注和双手三维关键点的数据集：从 NAS 取数到 Viewer 发布由三个常驻服务接力完成，目前已发布 207.8 小时。每个结果都能追回源帧。</p>
-          <div class="actions"><a class="button primary" href="#automation">跟一条录制走完全流程</a><a class="button" href="#review">看动作分段与复核</a><a class="button" href="#hand">看手部处理</a></div>
+          <p class="kicker">第一视角数据　/　动作标注</p>
+          <h1>Ego <em>Data Pipeline</em></h1>
+          <p class="lead">一段叠衣视频里，抓起、折叠、抚平分别从哪一帧开始？我把连续录制切成动作片段，复核边界，重建双手轨迹，每条标注都能追溯到原画面。</p>
+          <div class="actions"><a class="button primary" href="#automation">处理流程</a><a class="button" href="#review">分段与复核</a><a class="button" href="#hand">手部处理</a></div>
         </div>
         <figure class="case-media">
           <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/ego-action-review.webp" width="800" height="800" aria-label="录制画面与动作候选">
@@ -50,7 +51,7 @@
       </header>
 
 <!-- build:metrics -->
-      <dl class="key-metrics" aria-label="关键指标"><div><dt>已发布 207.8 小时第一视角数据</dt><dd>22.4K 个 episode</dd></div><div><dt>近 3 天平均发布 6.0 小时 episode / 天</dt><dd>每天约 32 条录制</dd></div><div><dt>GPT 审理每分钟视频的用量</dt><dd>约 2.9 万 token / 分钟</dd></div></dl>
+      <dl class="key-metrics" aria-label="关键指标"><div><dt>已发布 207.8 小时第一视角数据</dt><dd>22.4K 个 episode</dd></div><div><dt>截至 12 月 2 日，近 3 天平均发布 6.0 小时 episode / 天</dt><dd>每天约 32 条录制</dd></div><div><dt>GPT 审理每分钟视频的用量</dt><dd>约 2.9 万 token / 分钟</dd></div></dl>
 <!-- /build:metrics -->
       <dl class="case-summary" aria-label="项目摘要">
         <div><dt>做什么</dt><dd>多相机第一视角录制 → 动作区间、手部三维关键点、导出包和 Viewer 回放</dd></div>
@@ -69,6 +70,7 @@
             <li><a href="#automation">自动化链路</a></li>
             <li><a href="#input">按源时间戳采样</a></li>
             <li><a href="#review">动作分段与证据复核</a></li>
+            <li><a href="#annotation-tools">可复用的标注工具</a></li>
             <li><a href="#hand">多视角手部</a></li>
             <li><a href="#deliver">交付与吞吐</a></li>
             <li><a href="#challenges">难点与解决</a></li>
@@ -84,7 +86,7 @@
 
           <section class="chapter" id="before-after" tabindex="-1">
             <h2>处理前后</h2>
-            <p>处理前，一条录制就是一个连续的 MCAP：三路相机画面、IMU 和时间戳，没有任何标注，也不知道哪段是有效操作。处理后，它被切成若干个 episode，每个 episode 带任务描述、按时间排好的原子动作、每帧的双手 21 关节关键点（双目三维、单目二维分别标明），以及被剔除区间的理由，导出为 LeRobot 格式。截至 12 月 2 日，Viewer 上已发布 1.6K 条采集、22.4K 个 episode、207.8 小时数据。</p>
+            <p>最初有 3,480 条第一视角录制，共 1,038 小时。处理前，一条录制就是一个连续的 MCAP：三路相机画面、IMU 和时间戳，没有任何标注，也不知道哪段是有效操作。处理后，它被切成若干个 episode，每个 episode 带任务描述、按时间排好的原子动作、每帧的双手 21 关节关键点（双目三维、单目二维分别标明），以及被剔除区间的理由，导出为 LeRobot 格式。截至 12 月 2 日，Viewer 上已发布 1.6K 条采集、22.4K 个 episode、207.8 小时数据。</p>
             <figure class="case-media">
               <a class="screenshot-link" href="../../assets/project-media/egp-viewer-frame.webp" aria-label="打开原图：Viewer 中的一帧"><img src="../../assets/project-media/egp-viewer-frame.webp" width="900" height="265" loading="lazy" decoding="async" alt="Viewer 并排显示同一时刻的三路画面：头部 RGB、左目、右目，桌上一件花衬衫，双手按在衣服上，蓝色左手、橙色右手的关键点骨架叠加在画面上并标注为 stereo。右侧任务信息：任务名“Smooth the garment with both hands.”，时间 00:08–00:11，动作标签 smooth_garment。"></a>
               <figcaption><strong class="insight-media-title">处理后：一帧画面上的标注</strong>同一 episode 第 290 帧的三路画面，叠加双手关键点（stereo 为双目三维、monocular 为单目二维）；右侧是这一时刻所在的原子动作及其时间范围。</figcaption>
@@ -198,6 +200,15 @@
               <tr><td>审理耗时（墙钟）</td><td class="num">约 81 秒 / 分钟视频</td></tr>
             </tbody></table></figure>
             <p>用量主要由两项决定：时长，每分钟约 1.7 万 token；以及是否追加图像复核，一次约 6.4 万 token。每次调用都要带上审理规则和任务说明，所以短录制按分钟算更贵：不到 1 分钟的录制每分钟 3.8–23 万 token，5 分钟以上的为 1.6–2.7 万。图 (a) 的橙线把两类录制混在一起拟合，斜率因此偏高。</p>
+          </section>
+
+          <section class="chapter" id="annotation-tools" tabindex="-1">
+            <h2>可复用的标注工具</h2>
+            <p>我把标注相关的工作整理成两个独立的公开仓库。两者都能脱离生产流水线使用，范围不含手部三维重建和 Viewer 发布。</p>
+            <ul class="plain-list">
+              <li><strong>从录制中找出完整动作。</strong> <a href="https://github.com/NUSNiuMu/ego-annotation" lang="en">ego-annotation</a> 以叠衣服为例，按时间戳从本地 MCAP 抽帧。Qwen 提出候选片段，GPT 通读整条录制的候选文本，只对疑点看图复核，保留标注依据。</li>
+              <li><strong>组织人工审核与批次验收。</strong> <a href="https://github.com/NUSNiuMu/robot-dataset-annotator" lang="en">robot-dataset-annotator</a> 支持夹杯和三杯速叠。以速叠为例，工具根据双手位姿提示每轮“搭塔”和“收拢”的边界，审核人对照画面确认后，再按批次生成验收报告。</li>
+            </ul>
           </section>
 
           <section class="chapter" id="hand" tabindex="-1">
@@ -323,9 +334,9 @@
       </div>
 <!-- build:pager -->
       <nav class="case-pager" aria-label="其他项目">
-        <a rel="prev" href="../muse/"><span>上一个项目</span><strong lang="en">Muse</strong></a>
+        <a rel="prev" href="../ir-led-tracker/"><span>上一个项目</span><strong>红外 LED 定位</strong></a>
         <a class="case-pager-all" href="../../#projects"><span>返回</span><strong>全部项目</strong></a>
-        <a rel="next" href="../egohalo/"><span>下一个项目</span><strong>EgoHalo 设备与数据工程</strong></a>
+        <a rel="next" href="../so101-lerobot/"><span>下一个项目</span><strong>大模型操控 SO101 机械臂</strong></a>
       </nav>
 <!-- /build:pager -->
     </main>

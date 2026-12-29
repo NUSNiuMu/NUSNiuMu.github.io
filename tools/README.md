@@ -11,7 +11,8 @@ python3 tools/build.py --check  # 只检查，不写文件
 
 | 想改的 | 位置 |
 |---|---|
-| 首页“代表作”和“全部项目”卡片：标题、简介、缩略图、关键数字、分类 | `tools/projects.json` |
+| 首页项目的标题、简介、缩略图、预览片段和分类 | `tools/projects.json` |
+| 首页起身动画与作品短片 | `index.html` |
 | 项目页顶部的关键指标条、页尾的上一个/下一个 | `tools/projects.json`（`metrics` 前 3 条、`projects` 顺序） |
 | 页头导航、页脚 | `tools/build.py` 的 `masthead()`、`FOOTER` |
 | 项目页正文 | `projects/<slug>/index.html`，`<!-- build:* -->` 标记之间的内容会被重新生成，不要手改 |

@@ -85,3 +85,16 @@ if (imageLinks.length && 'showModal' in HTMLDialogElement.prototype) {
     });
   }
 }
+
+// Start the leading demo once, leaving subsequent playback to the native controls.
+const demo = document.querySelector('.insight-hero video');
+if (demo && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const start = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .45) return;
+    start.disconnect();
+    demo.muted = true;
+    demo.play().catch(() => {}); // The poster and controls remain available.
+  }, { threshold: .45 });
+  demo.addEventListener('play', () => start.disconnect(), { once: true });
+  start.observe(demo);
+}

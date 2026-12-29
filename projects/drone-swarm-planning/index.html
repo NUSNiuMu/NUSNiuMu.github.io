@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#e8e9e5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#181e21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="多无人机城市集群规划：时空 A* 冲突协调、B 样条轨迹和动作依赖图执行，10 架互换位置机间碰撞从 93% 降到 0；扩展到 50 架，与 CBS、ECBS、优先级规划、ORCA 对比，并测试动力学可行性和执行扰动。">
     <meta property="og:type" content="article">
@@ -16,28 +16,29 @@
     <title>无人机集群路径规划 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/drone-swarm-planning/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=b49bae4f">
-    <script src="../../assets/case.js?v=6579f5e5" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
+    <script src="../../assets/case.js?v=28050778" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="shell masthead">
-      <a class="brand" href="../../" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="../../" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="../../#featured">代表作</a></li>
+          <li><a href="../../#featured">作品短片</a></li>
           <li><a href="../../#projects">全部项目</a></li>
-          <li><a href="../../#about">关于</a></li>
+          <li><a href="../../#about">关于我</a></li>
           <li><a href="../../#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <h1>无人机集群路径规划</h1>
-          <p class="lead">让几十架无人机在城市街区里同时飞向各自目标、互不相撞。基线是我在 UE5 里写的预约表 A* 规划器；我把它移植到独立仿真，找出它碰撞的原因，再设计规划、平滑和执行三层；然后把规模扩到 50 架，和文献中的规划器、纯反应式避障对比，并检查轨迹能不能飞、执行出现延迟时会不会撞。</p>
+          <p class="kicker">多机规划　/　仿真实验</p>
+          <h1>无人机集群<em>路径规划</em></h1>
+          <p class="lead">十架无人机在街区里交换位置，怎样避开迎面飞来的同伴？我把 UE5 里的规划器移到独立仿真中，比较不同规模下的避障与协同。</p>
           <div class="actions"><a class="button primary" href="#methods">看方法对比</a><a class="button" href="https://github.com/NUSNiuMu/UE5-Drone-Swarm">UE5 基线仓库</a></div>
         </div>
         <figure class="case-media">

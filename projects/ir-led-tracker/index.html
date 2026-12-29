@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#e8e9e5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#181e21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="用一台红外相机和 20 颗 LED 的几何模型，在 Monado 上做六自由度位姿估计。灯点明明都看得见却丢跟踪，原因是评分门限把均方误差当成了 RMS。">
     <meta property="og:type" content="article">
@@ -16,38 +16,42 @@
     <title>红外 LED 定位 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/ir-led-tracker/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=b49bae4f">
-    <script src="../../assets/case.js?v=6579f5e5" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
+    <script src="../../assets/case.js?v=28050778" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="shell masthead">
-      <a class="brand" href="../../" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="../../" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="../../#featured">代表作</a></li>
+          <li><a href="../../#featured">作品短片</a></li>
           <li><a href="../../#projects">全部项目</a></li>
-          <li><a href="../../#about">关于</a></li>
+          <li><a href="../../#about">关于我</a></li>
           <li><a href="../../#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <h1>红外 LED 定位</h1>
-          <p class="lead">一台固定红外相机跟踪装有 20 颗 940 nm LED 的标记物，复用开源 XR 运行时 Monado 的 constellation（星座式灯点）跟踪器，实时输出六自由度位姿（三维位置加三维朝向）。10 颗灯都检测到却输不出位姿：内部评分把均方误差门限 3 px² 当成了 3 px，等效 RMS 门限只有 1.73 px，而实拍拟合 RMS 是 2.3–2.5 px。</p>
-          <div class="actions"><a class="button primary" href="#loss">看失锁修复</a><a class="button" href="#methods">看方法一览</a></div>
+          <p class="kicker">双目红外　/　RDK X5</p>
+          <h1>红外 LED <em>定位</em></h1>
+          <p class="lead">我从固定相机跟踪 20 灯标记物做起，后来用双目相机追踪 PICO 的 8 颗脉冲灯。一侧看不全时，两路画面里共同可见的灯点能帮助延续追踪。</p>
+          <div class="actions"><a class="button primary" href="#pico-stereo">PICO 双目追踪</a><a class="button" href="#loss">看失锁修复</a><a class="button" href="#methods">看方法一览</a></div>
         </div>
         <figure class="case-media">
-          <a class="screenshot-link" href="../../assets/project-media/ir-viewer.webp" aria-label="打开原图 · 实时三维位姿查看器"><img src="../../assets/project-media/ir-viewer.webp" width="1120" height="700" fetchpriority="high" decoding="async" alt="左侧红外画面与右侧三维坐标、标记模型和轨迹共用同一路跟踪结果。"></a>
-          <figcaption><strong class="insight-media-title">实时三维位姿查看器</strong>红外画面、20 颗 LED 模型、轨迹和质量读数来自同一个跟踪进程，相机只打开一次。</figcaption>
+          <video class="sample-video" controls playsinline preload="metadata" poster="../../assets/project-media/pico-orbit.webp" width="1920" height="1080" aria-label="PICO 八灯追踪器划圈 · 离线回放">
+            <source src="../../assets/project-media/pico-orbit.mp4" type="video/mp4">
+            <a href="../../assets/project-media/pico-orbit.mp4">打开视频 · PICO 八灯追踪器划圈 · 离线回放</a>
+          </video>
+          <figcaption><strong class="insight-media-title">PICO 八灯追踪器划圈 · 离线回放</strong>同一圈先按原速播放，再以 1/6 速度慢放。左侧显示三维轨迹，右侧显示红外灯点和位姿读数。<a href="../../assets/project-media/ir-viewer.webp">另看 20 灯标记物的实时查看器截图</a></figcaption>
         </figure>
       </header>
 
 <!-- build:metrics -->
-      <dl class="key-metrics" aria-label="关键指标"><div><dt>失锁片段的有效位姿输出</dt><dd>0 → 60 帧</dd></div><div><dt>90 帧运动记录中的合格帧</dt><dd>21 → 67</dd></div></dl>
+      <dl class="key-metrics" aria-label="关键指标"><div><dt>X5 双目运动回放，单独运行追踪的平均 CPU 占用</dt><dd>3.81 → 1.84 核</dd></div><div><dt>失锁片段的有效位姿输出</dt><dd>0 → 60 帧</dd></div><div><dt>90 帧运动记录中的合格帧</dt><dd>21 → 67</dd></div></dl>
 <!-- /build:metrics -->
       <dl class="case-summary" aria-label="项目摘要">
         <div><dt>做什么</dt><dd>固定红外相机跟踪 20 颗 LED 的标记物，实时输出六自由度位姿</dd></div>
@@ -55,7 +59,7 @@
         <div><dt>技术栈</dt><dd>Monado · RANSAC PnP · AprilGrid 标定 · OpenCV / V4L2 · OpenGL</dd></div>
         <div><dt>实测</dt><dd>1280×720 MJPEG，相机到跟踪器 29.6 FPS；当前视角可见灯 10/10 匹配；28 张标定图重投影 RMS 0.506 px</dd></div>
         <div class="summary-key"><dt>难点与解决</dt><dd>评分门限统一为 3 px RMS，模型可视半角从 60° 放宽到 70° 后，失锁片段 60 帧从 0 帧输出变为 60 帧、每帧 10 灯；另一段 90 帧运动记录的合格帧从 21 升到 67。</dd></div>
-        <div><dt>目前进展</dt><dd>实时链路可运行；真实距离、角度误差和动态精度还没有独立基准测量。</dd></div>
+        <div><dt>目前进展</dt><dd>在 20 灯标记物之外，已支持<a href="#pico-stereo">双目追踪 PICO 八灯</a>。真实距离、角度误差和动态精度还没有独立基准测量。</dd></div>
       </dl>
 
       <div class="case-layout">
@@ -68,6 +72,7 @@
             <li><a href="#pose">从光斑到位姿</a></li>
             <li><a href="#loss">灯点可见却丢跟踪</a></li>
             <li><a href="#display">显示层滤波与时间戳</a></li>
+            <li><a href="#pico-stereo">PICO 八灯双目追踪</a></li>
             <li><a href="#next">局限与下一步</a></li>
           </ul>
         </nav>
@@ -188,6 +193,16 @@
             <p>时间戳：相机申请 2 个 V4L2 缓冲区，取驱动给出的缓冲区时间戳，只有单调递增且与主机单调时钟相差小于 1 秒时才采用，否则退回主机取帧时间。实测缓冲区时间戳到主机取帧约 32 ms。这个时间戳不是曝光时刻，OpenCV 接口不提供曝光起止标志，因此没有做曝光中点补偿。位姿解出后立即在回调中输出，不等下一次取帧。</p>
           </section>
 
+          <section class="chapter" id="pico-stereo" tabindex="-1">
+            <h2>PICO 八灯双目追踪</h2>
+            <p>2026 年 12 月，我把跟踪器移到 RDK X5 上，用双目红外相机跟踪 PICO 体感追踪器上的 8 颗脉冲灯。长曝光能看清周围环境，短曝光能把灯点从背景里分出来。我让两种曝光交替进行，把短曝光对准发光时刻。追踪器侧翻、主目看不全灯时，左右目还能用共同看到的 3 到 4 颗灯延续已有的跟踪。</p>
+            <p>为了给板上其他任务留出算力，我用 X5 的 JPEG 硬件解码器处理亮帧，暗帧按块跳过没有灯点的区域，并让 Monado 直接复用已解码的灰度图。</p>
+            <figure class="data-table"><table><caption><strong>RDK X5 上的平均 CPU 占用</strong>循环回放同一段双目运动实拍，每种配置各测两轮，每轮 60 秒。统计主目、副目和融合输出三个进程的总占用，未插入分步计时代码。</caption><thead><tr><th>运行方式</th><th class="num">优化前</th><th class="num">优化后</th><th class="num">节省</th></tr></thead><tbody>
+              <tr><td>仅追踪</td><td class="num">3.81 核</td><td class="num">1.84 核</td><td class="num">51.5%</td></tr>
+              <tr><td>追踪并录制</td><td class="num">3.96 核</td><td class="num">2.09 核</td><td class="num">47.4%</td></tr>
+            </tbody></table></figure>
+          </section>
+
           <section class="chapter" id="next" tabindex="-1">
             <h2>局限与下一步</h2>
             <ul class="plain-list">
@@ -201,9 +216,9 @@
       </div>
 <!-- build:pager -->
       <nav class="case-pager" aria-label="其他项目">
-        <a rel="prev" href="../so101-lerobot/"><span>上一个项目</span><strong>大模型操控 SO101 机械臂</strong></a>
+        <a rel="prev" href="../insight-capture/"><span>上一个项目</span><strong lang="en">Insight Capture Dashboard</strong></a>
         <a class="case-pager-all" href="../../#projects"><span>返回</span><strong>全部项目</strong></a>
-        <a rel="next" href="../muse/"><span>下一个项目</span><strong lang="en">Muse</strong></a>
+        <a rel="next" href="../ego-data-pipeline/"><span>下一个项目</span><strong lang="en">Ego Data Pipeline</strong></a>
       </nav>
 <!-- /build:pager -->
     </main>

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#e8e9e5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#181e21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="把 Codex 这类大模型编程智能体接上 SO101 机械臂和双相机，让它自己看图、规划、下发关节目标，在真机上闭环完成红块入箱和叠纸杯，再把成功轨迹交给 ACT 学习。">
     <meta property="og:type" content="article">
@@ -16,28 +16,29 @@
     <title>大模型操控 SO101 机械臂 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/so101-lerobot/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=b49bae4f">
-    <script src="../../assets/case.js?v=6579f5e5" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
+    <script src="../../assets/case.js?v=28050778" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="shell masthead">
-      <a class="brand" href="../../" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="../../" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="../../#featured">代表作</a></li>
+          <li><a href="../../#featured">作品短片</a></li>
           <li><a href="../../#projects">全部项目</a></li>
-          <li><a href="../../#about">关于</a></li>
+          <li><a href="../../#about">关于我</a></li>
           <li><a href="../../#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <h1>大模型操控 SO101 机械臂</h1>
-          <p class="lead">我把 Codex（基于 GPT 的编程智能体）接上一台 SO101 机械臂和两路相机，让它自己看图、规划、下发关节目标，在真机上闭环完成红块入箱和叠纸杯。成功轨迹再交给 ACT 模仿学习，目标是“大模型纠偏、小模型执行”。</p>
+          <p class="kicker">双相机　/　真机实验</p>
+          <h1>用 Codex 控制 <em>SO101</em></h1>
+          <p class="lead">Codex 观察桌面和腕部画面，一步步控制机械臂抓取、落杯和松爪。两项任务共留下 35 条成功示范，用于训练 ACT 模仿策略。</p>
           <div class="actions"><a class="button primary" href="#loop">看闭环怎么跑</a><a class="button" href="https://github.com/NUSNiuMu/so101-lerobot-closed-loop">GitHub 仓库</a></div>
         </div>
         <figure class="case-media">
@@ -107,6 +108,10 @@
             <figure class="case-media">
               <a class="screenshot-link" href="../../assets/project-media/so101-agent-redblock-steps.webp" aria-label="打开原图 · 红块入箱四个阶段"><img src="../../assets/project-media/so101-agent-redblock-steps.webp" width="1600" height="465" loading="lazy" decoding="async" alt="外部相机拍到的四帧：夹爪对准红块中部、红块离桌、红块越过箱沿、松爪后高位撤离"></a>
               <figcaption><strong class="insight-media-title">红块入箱：对中 → 抓起 → 越障 → 撤离</strong>第 25 次尝试，外部相机。复用上一条成功示范的分段目标与时长；复位后红块更靠前，Codex 在闭爪前按当前画面重新对中。</figcaption>
+            </figure>
+            <figure class="case-media closeup">
+              <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/so101-red-block.webp" src="../../assets/project-media/so101-red-block.mp4" width="408" height="480" aria-label="SO101 真机把红块夹起，放入盒中"></video>
+              <figcaption>外部相机视角 · 红块入箱真机节选</figcaption>
             </figure>
             <h3>叠纸杯</h3>
             <p>把一只倒扣的纸杯叠到另外两只上面。比红块难：杯子高、壁薄，低位侧向接近容易把杯子推走；放置时杯口要同时跨在两只杯子上。最终改为从杯身上侧夹持，借外部侧视确认接触和落位。</p>
@@ -217,9 +222,9 @@
       </div>
 <!-- build:pager -->
       <nav class="case-pager" aria-label="其他项目">
-        <a rel="prev" href="../multi-x5-time-sync/"><span>上一个项目</span><strong>多 X5 蓝牙配对与对时</strong></a>
+        <a rel="prev" href="../ego-data-pipeline/"><span>上一个项目</span><strong lang="en">Ego Data Pipeline</strong></a>
         <a class="case-pager-all" href="../../#projects"><span>返回</span><strong>全部项目</strong></a>
-        <a rel="next" href="../ir-led-tracker/"><span>下一个项目</span><strong>红外 LED 定位</strong></a>
+        <a rel="next" href="../egohalo/"><span>下一个项目</span><strong>EgoHalo 设备与数据工程</strong></a>
       </nav>
 <!-- /build:pager -->
     </main>

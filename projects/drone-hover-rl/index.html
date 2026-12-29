@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#e8e9e5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#181e21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="四旋翼抗风悬停的控制器对比研究：串级 PID、LQR/LQI、带扰动观测器的 PID、INDI 与 PPO、TD3、DQN、RMA 风自适应策略，在理想和接近真实（电机滞后、延迟、参数随机、传感器噪声）两套 Isaac Lab 仿真里用同一协议评估，附训练风力范围、TD3 超参数和对比视频。">
     <meta property="og:type" content="article">
@@ -16,29 +16,30 @@
     <title>无人机抗风悬停：PID、LQR 与强化学习 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/drone-hover-rl/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=b49bae4f">
-    <script src="../../assets/case.js?v=6579f5e5" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
+    <script src="../../assets/case.js?v=28050778" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="shell masthead">
-      <a class="brand" href="../../" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="../../" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="../../#featured">代表作</a></li>
+          <li><a href="../../#featured">作品短片</a></li>
           <li><a href="../../#projects">全部项目</a></li>
-          <li><a href="../../#about">关于</a></li>
+          <li><a href="../../#about">关于我</a></li>
           <li><a href="../../#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <h1>无人机抗风悬停：PID、LQR 与强化学习</h1>
-          <p class="lead">在阵风里把一架 Crazyflie 级四旋翼稳在一个点上，该用串级 PID、LQR，还是强化学习策略？这项研究把串级 PID、LQR、LQI、带扰动观测器的 PID、INDI 和 PPO、TD3、DQN、RMA 九类控制器放进同一套 Isaac Lab 环境，按同一协议在理想和接近真实的两套仿真里评估，并找出 RL 赢在哪、输在哪、输的原因能不能消除。</p>
-          <div class="actions"><a class="button primary" href="#results">看主要结果</a><a class="button" href="#discussion">PID、LQR、RL 怎么选</a><a class="button" href="https://github.com/NUSNiuMu/Drone-Stable-Hover-RL">GitHub 仓库</a></div>
+          <p class="kicker">Isaac Lab　/　仿真对照</p>
+          <h1>无人机<em>抗风悬停</em></h1>
+          <p class="lead">同一阵风吹过，哪架无人机偏离得更少、恢复得更快？我在两套仿真环境中测试了 PID、LQR 和强化学习等九类控制器。</p>
+          <div class="actions"><a class="button primary" href="#results">看主要结果</a><a class="button" href="#discussion">控制器选择</a><a class="button" href="https://github.com/NUSNiuMu/Drone-Stable-Hover-RL">GitHub 仓库</a></div>
         </div>
         <figure class="case-media">
           <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/hover-v2-poster.webp" width="1280" height="640" aria-label="串级 PID 与 RMA 自适应策略在同一阵风下的悬停对比">
@@ -72,7 +73,7 @@
             <li><a href="#wide">训练风力范围</a></li>
             <li><a href="#dqn">v2 中的 DQN</a></li>
             <li><a href="#td3">TD3 调参</a></li>
-            <li><a href="#discussion">PID、LQR、RL 怎么选</a></li>
+            <li><a href="#discussion">控制器选择</a></li>
             <li><a href="#limits">局限</a></li>
           </ul>
         </nav>
@@ -416,7 +417,7 @@
           </section>
 
           <section class="chapter" id="discussion" tabindex="-1">
-            <h2>PID、LQR、RL 怎么选</h2>
+            <h2>控制器选择</h2>
             <h3>为什么用串级 PID 做基线</h3>
             <p>真机上就是它在飞：PX4 和 Crazyflie 固件都用位置 → 姿态 → 角速度三级 PID，所以“RL 能不能比 PID 好”是工程上真正要回答的问题。调好之后它是个强基线：CEM 调 8 个增益，3 个独立调参种子的结果相差只有几个百分点；v1 里稳态误差 0.81 cm，与最好的 RL 持平；v2 里恒定风下稳态最准，强风下（对按 0–35% 风训练的 RL）最稳。</p>
             <h3>加上扰动观测器或 INDI 之后怎样</h3>
@@ -475,7 +476,7 @@
       </div>
 <!-- build:pager -->
       <nav class="case-pager" aria-label="其他项目">
-        <a rel="prev" href="../insight-capture/"><span>上一个项目</span><strong lang="en">Insight Capture Dashboard</strong></a>
+        <a rel="prev" href="../egohalo/"><span>上一个项目</span><strong>EgoHalo 设备与数据工程</strong></a>
         <a class="case-pager-all" href="../../#projects"><span>返回</span><strong>全部项目</strong></a>
         <a rel="next" href="../drone-swarm-planning/"><span>下一个项目</span><strong>无人机集群路径规划与协同避障</strong></a>
       </nav>

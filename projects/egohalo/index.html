@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#e8e9e5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#181e21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="我从零搭建并持续负责 EgoHalo 四路鱼眼采集设备的控制台和浏览器上传，也参与了 OTA、相机运行时、固件和云端手部处理。">
     <meta property="og:type" content="article">
@@ -16,28 +16,29 @@
     <title>EgoHalo 设备与数据工程 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/egohalo/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=b49bae4f">
-    <script src="../../assets/case.js?v=6579f5e5" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
+    <script src="../../assets/case.js?v=28050778" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="shell masthead">
-      <a class="brand" href="../../" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="../../" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="../../#featured">代表作</a></li>
+          <li><a href="../../#featured">作品短片</a></li>
           <li><a href="../../#projects">全部项目</a></li>
-          <li><a href="../../#about">关于</a></li>
+          <li><a href="../../#about">关于我</a></li>
           <li><a href="../../#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <h1><span lang="en">EgoHalo</span> <span class="case-title-line">设备与数据工程</span></h1>
-          <p class="lead">EgoHalo 是一台四路鱼眼的头戴采集设备。我负责的是从采集员拿起设备，到数据在云端变成手部三维标注的整条链路：设备上的采集控制台（后端、网页、原生安卓 App、C++ 直接写包）从零开发，浏览器上传独立完成，云端手部处理、相机运行时、固件和 OTA 也有我的部分。</p>
+          <p class="kicker">四路鱼眼　/　头戴采集</p>
+          <h1>EgoHalo <em>设备与数据工程</em></h1>
+          <p class="lead">从头戴设备录下四路画面，到回放双手的三维轨迹，我开发了采集控制台和浏览器上传工具，并参与手部处理和设备端开发。</p>
           <div class="actions"><a class="button primary" href="#overview">看系统全貌</a><a class="button" href="#hands">看手部三维处理</a></div>
         </div>
         <figure class="case-media">
@@ -50,7 +51,7 @@
       </header>
 
 <!-- build:metrics -->
-      <dl class="key-metrics" aria-label="关键指标"><div><dt>采集控制台从零搭建，约 3.2 万行</dt><dd>339 / 368 次提交</dd></div><div><dt>设备端直接写 MCAP 相对 ROS 录制</dt><dd>−30% CPU</dd></div><div><dt>手部双目三维输出率（公开数据集）</dt><dd>55.6% → 76.2%</dd></div></dl>
+      <dl class="key-metrics" aria-label="关键指标"><div><dt>设备端直接写 MCAP 相对 ROS 录制</dt><dd>−30% CPU</dd></div><div><dt>手部双目三维输出率（公开数据集）</dt><dd>55.6% → 76.2%</dd></div><div><dt>采集控制台从零搭建，约 3.2 万行</dt><dd>339 / 368 次提交</dd></div></dl>
 <!-- /build:metrics -->
       <dl class="case-summary" aria-label="项目摘要">
         <div><dt>做什么</dt><dd>头戴四路鱼眼采集设备的整条数据链路：连接、预览、录制、取回、上传、云端手部三维处理</dd></div>
@@ -329,9 +330,9 @@
       </div>
 <!-- build:pager -->
       <nav class="case-pager" aria-label="其他项目">
-        <a rel="prev" href="../ego-data-pipeline/"><span>上一个项目</span><strong lang="en">Ego Data Pipeline</strong></a>
+        <a rel="prev" href="../so101-lerobot/"><span>上一个项目</span><strong>大模型操控 SO101 机械臂</strong></a>
         <a class="case-pager-all" href="../../#projects"><span>返回</span><strong>全部项目</strong></a>
-        <a rel="next" href="../tinynav/"><span>下一个项目</span><strong lang="en">TinyNav</strong></a>
+        <a rel="next" href="../drone-hover-rl/"><span>下一个项目</span><strong>无人机抗风悬停：PID、LQR 与强化学习</strong></a>
       </nav>
 <!-- /build:pager -->
     </main>

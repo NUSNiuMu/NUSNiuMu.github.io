@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#e8e9e5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#181e21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="多台机器人分区巡逻，对抗会蹲守和会学习的攻击者。均衡分区加截止期约束的随机巡逻，和文献中的巡逻策略对比，并测试机器人故障、通信延迟和规模扩展。">
     <meta property="og:type" content="article">
@@ -16,29 +16,30 @@
     <title>多机器人协同巡逻 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/multi-robot-patrol/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=b49bae4f">
-    <script src="../../assets/case.js?v=6579f5e5" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
+    <script src="../../assets/case.js?v=28050778" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="shell masthead">
-      <a class="brand" href="../../" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="../../" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="../../#featured">代表作</a></li>
+          <li><a href="../../#featured">作品短片</a></li>
           <li><a href="../../#projects">全部项目</a></li>
-          <li><a href="../../#about">关于</a></li>
+          <li><a href="../../#about">关于我</a></li>
           <li><a href="../../#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <h1>多机器人协同巡逻</h1>
-          <p class="lead">几台机器人分片巡逻一片区域，对手会先观察、再挑最久没人去的点下手。我做了两件事：把区域分得更均衡（IMIC+ 分区），让巡逻路线难以预测又有回访期限（DC-MEP 随机巡逻，有安全性证明）；再拿文献里的方法、会学习的攻击者、机器人故障和通信延迟把它全面测了一遍。</p>
-          <div class="actions"><a class="button primary" href="#baselines">看和文献方法的对比</a><a class="button" href="#robust">看故障与通信</a></div>
+          <p class="kicker">多机器人系统　/　仿真实验</p>
+          <h1>多机器人<em>协同巡逻</em></h1>
+          <p class="lead">对手能观察巡逻路线，再挑最久没人经过的地点。我把区域分得更均衡，给随机巡逻加上回访期限，并测试机器人失效后能否补上空缺。</p>
+          <div class="actions"><a class="button primary" href="#baselines">策略对比</a><a class="button" href="#robust">看故障与通信</a></div>
         </div>
         <figure class="case-media">
           <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/patrol-poster.webp" width="1280" height="720" aria-label="基线与改进策略的对抗巡逻对比">
@@ -192,9 +193,9 @@
       </div>
 <!-- build:pager -->
       <nav class="case-pager" aria-label="其他项目">
-        <a rel="prev" href="../slam-navigation/"><span>上一个项目</span><strong lang="en">SLAM Navigation Benchmark</strong></a>
+        <a rel="prev" href="../tinynav/"><span>上一个项目</span><strong lang="en">TinyNav</strong></a>
         <a class="case-pager-all" href="../../#projects"><span>返回</span><strong>全部项目</strong></a>
-        <a rel="next" href="../insight-capture/"><span>下一个项目</span><strong lang="en">Insight Capture Dashboard</strong></a>
+        <a rel="next" href="../muse/"><span>下一个项目</span><strong lang="en">Muse</strong></a>
       </nav>
 <!-- /build:pager -->
     </main>

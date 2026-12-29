@@ -11,16 +11,37 @@
     },
     {
       "id": "control",
-      "label": "控制、规划与学习"
+      "label": "控制与学习"
     }
   ],
-  "featured": [
-    "insight-capture",
-    "egohalo",
-    "drone-hover-rl",
-    "drone-swarm-planning"
-  ],
   "projects": [
+    {
+      "slug": "r1-motion",
+      "title": "R1 人形机器人动作模仿与视觉控制",
+      "kind": "个人项目",
+      "year": "2026",
+      "category": "control",
+      "thumb": "assets/project-media/r1-recovery.webp",
+      "thumb_alt": "R1 从俯卧到站立的三个仿真姿态，按时间从左到右排列",
+      "summary": "把人体动作映射到 R1，分别测试动作跟踪、越障和倒地起身。",
+      "metrics": [
+        [
+          "6 / 7",
+          "完整跟踪的留出动作"
+        ],
+        [
+          "86.2%",
+          "越过全部障碍且结束时站立"
+        ],
+        [
+          "3.39 秒",
+          "四向起身至站稳的中位时间"
+        ]
+      ],
+      "short": "R1 动作模仿与视觉控制",
+      "label": "仿真 · 视觉越障",
+      "preview": "assets/previews/r1-motion.mp4"
+    },
     {
       "slug": "insight-capture",
       "title": "Insight Capture Dashboard",
@@ -28,24 +49,127 @@
       "kind": "工作项目",
       "category": "data",
       "thumb": "assets/project-media/insight-wearable-kit.webp",
-      "thumb_class": "kit-thumb",
       "thumb_alt": "Insight 头部采集设备及两台腕部相机",
-      "summary": "头部加双腕三相机的同步采集系统：设备接入、对时、在线建图与腕部定位、手机采集、Qt 回放质检到离线部署，独立开发。",
+      "summary": "对齐头部和双腕相机的时间与坐标，在手机上采集，在 Qt 里回放。",
       "repo": "https://github.com/NUSNiuMu/insight-capture-dashboard",
       "metrics": [
         [
-          "约 600 次提交",
-          "6 个月独立开发，约 3 万行代码、440 多个测试"
+          "0 帧",
+          "90 fps 双腕相机录制 120 秒的帧序号缺失"
         ],
         [
           "10.8–15.2 mm",
           "腕部相对头部的位置 RMSE（离线标定板）"
         ],
         [
-          "0 / 10,830",
-          "90 fps 腕部相机 120 秒录制的丢帧"
+          "66,698 条",
+          "双端合包后逐条核对一致的消息"
         ]
-      ]
+      ],
+      "short": "Insight 多相机采集",
+      "label": "手套追踪测试",
+      "preview": "assets/previews/insight-capture.mp4"
+    },
+    {
+      "slug": "ir-led-tracker",
+      "title": "红外 LED 定位",
+      "kind": "工作项目",
+      "category": "navigation",
+      "thumb": "assets/project-media/ir-viewer.webp",
+      "thumb_alt": "红外相机的实时三维位姿查看器",
+      "summary": "从 20 灯标记物到 PICO 八灯双目追踪，处理遮挡、失锁和解码开销。",
+      "metrics": [
+        [
+          "3.81 → 1.84 核",
+          "X5 双目运动回放，单独运行追踪的平均 CPU 占用"
+        ],
+        [
+          "0 → 60 帧",
+          "失锁片段的有效位姿输出"
+        ],
+        [
+          "21 → 67",
+          "90 帧运动记录中的合格帧"
+        ]
+      ],
+      "short": "红外 LED 定位",
+      "label": "三维位姿"
+    },
+    {
+      "slug": "ego-data-pipeline",
+      "title": "Ego Data Pipeline",
+      "lang": "en",
+      "kind": "工作项目",
+      "category": "data",
+      "thumb": "assets/project-media/ego-action-review.webp",
+      "thumb_alt": "录制画面与动作候选的对照",
+      "summary": "从第一视角录制中提取动作片段，复核边界，重建双手轨迹。",
+      "metrics": [
+        [
+          "22.4K 个 episode",
+          "已发布 207.8 小时第一视角数据"
+        ],
+        [
+          "每天约 32 条录制",
+          "截至 12 月 2 日，近 3 天平均发布 6.0 小时 episode / 天"
+        ],
+        [
+          "约 2.9 万 token / 分钟",
+          "GPT 审理每分钟视频的用量"
+        ]
+      ],
+      "short": "Ego Data Pipeline",
+      "label": "动作候选",
+      "preview": "assets/previews/ego-data-pipeline.mp4"
+    },
+    {
+      "slug": "so101-lerobot",
+      "title": "大模型操控 SO101 机械臂",
+      "kind": "个人项目",
+      "category": "control",
+      "thumb": "assets/project-media/so101-cup-dual.webp",
+      "thumb_alt": "Codex 控制机械臂叠纸杯的双路画面",
+      "summary": "让 Codex 看桌面和腕部画面，分步控制夹爪，完成叠杯和红块入箱。",
+      "repo": "https://github.com/NUSNiuMu/so101-lerobot-closed-loop",
+      "metrics": [
+        [
+          "20 + 15 条",
+          "红块入箱、叠纸杯的真机成功记录"
+        ],
+        [
+          "3.5–8.3%",
+          "机械臂真正在动的时间占比"
+        ]
+      ],
+      "short": "SO101 机械臂叠杯",
+      "label": "真机 · Codex",
+      "preview": "assets/previews/so101-lerobot.mp4"
+    },
+    {
+      "slug": "egohalo",
+      "title": "EgoHalo 设备与数据工程",
+      "kind": "工作项目",
+      "category": "data",
+      "thumb": "assets/insight-v1/insight-egohalo-four-view.webp",
+      "thumb_alt": "EgoHalo 的四路实机相机与位姿",
+      "summary": "同步录制四路鱼眼画面，从浏览器上传，再重建双手的三维轨迹。",
+      "metrics": [
+        [
+          "−30% CPU",
+          "设备端直接写 MCAP 相对 ROS 录制"
+        ],
+        [
+          "55.6% → 76.2%",
+          "手部双目三维输出率（公开数据集）"
+        ],
+        [
+          "339 / 368 次提交",
+          "采集控制台从零搭建，约 3.2 万行"
+        ]
+      ],
+      "short": "EgoHalo 头戴采集设备",
+      "label": "团队演示",
+      "preview": "assets/previews/egohalo.mp4"
     },
     {
       "slug": "drone-hover-rl",
@@ -55,7 +179,7 @@
       "category": "control",
       "thumb": "assets/project-media/hover-v2-poster.webp",
       "thumb_alt": "仿真中两架四旋翼在同一阵风下悬停，左为串级 PID，右为 RMA 自适应策略",
-      "summary": "Isaac Lab 里对比串级 PID、LQR/LQI、扰动观测器、INDI 与 PPO、TD3、DQN、RMA 自适应策略，在理想和接近真实（电机滞后、延迟、噪声）两套仿真中按同一协议评估，并检验训练风力范围对强风表现的影响。",
+      "summary": "同一阵风下，比较不同控制器让无人机回到目标点的速度与误差。",
       "repo": "https://github.com/NUSNiuMu/Drone-Stable-Hover-RL",
       "metrics": [
         [
@@ -70,7 +194,10 @@
           "3 种子 × 512 回合",
           "每个控制器的评估规模"
         ]
-      ]
+      ],
+      "short": "无人机抗风悬停",
+      "label": "仿真 · PID 与 RMA",
+      "preview": "assets/previews/drone-hover-rl.mp4"
     },
     {
       "slug": "drone-swarm-planning",
@@ -80,7 +207,7 @@
       "category": "control",
       "thumb": "assets/project-media/swarm-v2-poster.webp",
       "thumb_alt": "城市街区中多架无人机按规划轨迹交叉飞行",
-      "summary": "中科院智能机械所实习项目。城市街区里的多无人机协同规划：时空 A* 冲突协调 + B 样条轨迹，扩到 50 架与 CBS、ECBS、ORCA 对比。",
+      "summary": "让无人机在街区里交叉飞行，比较四种规划方法如何避开彼此。",
       "repo": "https://github.com/NUSNiuMu/UE5-Drone-Swarm",
       "metrics": [
         [
@@ -95,7 +222,10 @@
           "50 架",
           "与 CBS、ECBS、ORCA 的规模对比"
         ]
-      ]
+      ],
+      "short": "无人机集群路径规划",
+      "label": "仿真 · 交叉飞行",
+      "preview": "assets/previews/drone-swarm-planning.mp4"
     },
     {
       "slug": "multi-x5-time-sync",
@@ -104,7 +234,7 @@
       "category": "data",
       "thumb": "assets/project-media/x5-sync-method-compare.webp",
       "thumb_alt": "NTP 与共享蓝牙时钟两种对时方法的偏差对比图",
-      "summary": "蓝牙让多块 X5 自动组网对时，板间偏差从毫秒级降到微秒级估计。",
+      "summary": "让多块 X5 自动组网，比较 NTP 和共享蓝牙时钟的板间偏差。",
       "metrics": [
         [
           "57.1 µs",
@@ -114,134 +244,9 @@
           "1/70–1/110",
           "相对蓝牙 PAN 上 NTP 的 4–6 ms"
         ]
-      ]
-    },
-    {
-      "slug": "so101-lerobot",
-      "title": "大模型操控 SO101 机械臂",
-      "kind": "个人项目",
-      "category": "control",
-      "thumb": "assets/project-media/so101-cup-dual.webp",
-      "thumb_alt": "Codex 控制机械臂叠纸杯的双路画面",
-      "summary": "让 Codex 自己看图、下发关节目标，在真机上闭环完成红块入箱和叠纸杯，再把成功轨迹交给 ACT 学习。",
-      "repo": "https://github.com/NUSNiuMu/so101-lerobot-closed-loop",
-      "metrics": [
-        [
-          "20 + 15 条",
-          "红块入箱、叠纸杯的真机成功记录"
-        ],
-        [
-          "3.5–8.3%",
-          "机械臂真正在动的时间占比"
-        ]
-      ]
-    },
-    {
-      "slug": "ir-led-tracker",
-      "title": "红外 LED 定位",
-      "kind": "工作项目",
-      "category": "navigation",
-      "thumb": "assets/project-media/ir-viewer.webp",
-      "thumb_alt": "红外相机的实时三维位姿查看器",
-      "summary": "20 颗红外 LED 的六自由度定位，修复灯点可见却丢跟踪的问题。",
-      "metrics": [
-        [
-          "0 → 60 帧",
-          "失锁片段的有效位姿输出"
-        ],
-        [
-          "21 → 67",
-          "90 帧运动记录中的合格帧"
-        ]
-      ]
-    },
-    {
-      "slug": "muse",
-      "title": "Muse",
-      "lang": "en",
-      "kind": "个人项目",
-      "category": "control",
-      "thumb": "assets/project-media/muse-ui.webp",
-      "thumb_alt": "Muse 触摸屏交互预览",
-      "summary": "自己做的触摸屏语音终端，本地转写，确认后才提交给 Codex 会话。",
-      "metrics": [
-        [
-          "116 ms",
-          "热机转写 3.97 秒语音（Whisper small，GPU）"
-        ],
-        [
-          "4.5–5.3 ms",
-          "打开项目时的状态查询（原先超过 15 秒导致掉线）"
-        ]
-      ]
-    },
-    {
-      "slug": "ego-data-pipeline",
-      "title": "Ego Data Pipeline",
-      "lang": "en",
-      "kind": "工作项目",
-      "category": "data",
-      "thumb": "assets/project-media/ego-action-review.webp",
-      "thumb_alt": "录制画面与动作候选的对照",
-      "summary": "无人值守的数据流水线：把 NAS 上的第一视角录制自动变成动作标注和手部三维数据。本地大模型给动作候选、GPT 审理，Viewer 发布查看。",
-      "metrics": [
-        [
-          "22.4K 个 episode",
-          "已发布 207.8 小时第一视角数据"
-        ],
-        [
-          "每天约 32 条录制",
-          "近 3 天平均发布 6.0 小时 episode / 天"
-        ],
-        [
-          "约 2.9 万 token / 分钟",
-          "GPT 审理每分钟视频的用量"
-        ]
-      ]
-    },
-    {
-      "slug": "egohalo",
-      "title": "EgoHalo 设备与数据工程",
-      "kind": "工作项目",
-      "category": "data",
-      "thumb": "assets/insight-v1/insight-egohalo-four-view.webp",
-      "thumb_alt": "EgoHalo 的四路实机相机与位姿",
-      "summary": "头戴四路鱼眼采集设备的整条数据链路：采集控制台与安卓 App、设备端直接写 MCAP、浏览器上传、云端手部三维处理。",
-      "metrics": [
-        [
-          "339 / 368 次提交",
-          "采集控制台从零搭建，约 3.2 万行"
-        ],
-        [
-          "−30% CPU",
-          "设备端直接写 MCAP 相对 ROS 录制"
-        ],
-        [
-          "55.6% → 76.2%",
-          "手部双目三维输出率（公开数据集）"
-        ]
-      ]
-    },
-    {
-      "slug": "tinynav",
-      "title": "TinyNav",
-      "lang": "en",
-      "kind": "开源贡献",
-      "category": "navigation",
-      "thumb": "assets/tinynav-map.webp",
-      "thumb_alt": "TinyNav 上游地图示例",
-      "summary": "开源双目导航栈，我把它接到 LeKiwi 轮式底盘上，实机跑通。",
-      "repo": "https://github.com/UniflexAI/tinynav",
-      "metrics": [
-        [
-          "0.2 → 0.05 m",
-          "相机前移量从 Go2 改到 LeKiwi"
-        ],
-        [
-          "0.5 s",
-          "/cmd_vel 超时自动停车"
-        ]
-      ]
+      ],
+      "short": "多 X5 蓝牙配对与对时",
+      "label": "实验对照"
     },
     {
       "slug": "slam-navigation",
@@ -251,7 +256,7 @@
       "category": "navigation",
       "thumb": "assets/slam-robot.webp",
       "thumb_alt": "实验桌上的移动机器人底盘和 Livox MID360 激光雷达",
-      "summary": "同一台小车对比四种激光惯性 SLAM，发现点云接法决定避障表现。",
+      "summary": "用同一台小车测试四种激光惯性 SLAM，比较轨迹精度和实际避障表现。",
       "repo": "https://github.com/NUSNiuMu/slam-navigation-benchmark",
       "metrics": [
         [
@@ -262,7 +267,33 @@
           "4 种",
           "对比的激光惯性 SLAM"
         ]
-      ]
+      ],
+      "short": "SLAM 导航评测",
+      "label": "RViz · 分次运行",
+      "preview": "assets/previews/slam-navigation.mp4"
+    },
+    {
+      "slug": "tinynav",
+      "title": "TinyNav",
+      "lang": "en",
+      "kind": "开源贡献",
+      "category": "navigation",
+      "thumb": "assets/tinynav-map.webp",
+      "thumb_alt": "TinyNav 上游地图示例",
+      "summary": "把开源双目导航栈接到 LeKiwi 轮式底盘，适配相机位置、车身尺寸与速度控制。",
+      "repo": "https://github.com/UniflexAI/tinynav",
+      "metrics": [
+        [
+          "0.2 → 0.05 m",
+          "相机前移量从 Go2 改到 LeKiwi"
+        ],
+        [
+          "0.5 s",
+          "/cmd_vel 超时自动停车"
+        ]
+      ],
+      "short": "TinyNav 双目导航",
+      "label": "上游地图示例"
     },
     {
       "slug": "multi-robot-patrol",
@@ -272,7 +303,7 @@
       "category": "control",
       "thumb": "assets/project-media/patrol-poster.webp",
       "thumb_alt": "基线与改进策略的对抗巡逻仿真画面",
-      "summary": "均衡分区加截止期约束的随机巡逻，有安全性证明且不依赖通信；也如实对比了文献方法和机器人故障场景。",
+      "summary": "模拟一台机器人失效，观察剩下的机器人如何重新分配巡逻区域。",
       "metrics": [
         [
           "25% → 78%",
@@ -282,7 +313,32 @@
           "0 通信",
           "机器人之间不交换任何信息"
         ]
-      ]
+      ],
+      "short": "多机器人协同巡逻",
+      "label": "仿真 · 故障恢复",
+      "preview": "assets/previews/multi-robot-patrol.mp4"
+    },
+    {
+      "slug": "muse",
+      "title": "Muse",
+      "lang": "en",
+      "kind": "个人项目",
+      "category": "control",
+      "thumb": "assets/project-media/muse-ui.webp",
+      "thumb_alt": "Muse 触摸屏交互预览",
+      "summary": "按住说话，松手查看本地转写，确认后把指令发给选定的 Codex 会话。",
+      "metrics": [
+        [
+          "116 ms",
+          "热机转写 3.97 秒语音（Whisper small，GPU）"
+        ],
+        [
+          "4.5–5.3 ms",
+          "打开项目时的状态查询（原先超过 15 秒导致掉线）"
+        ]
+      ],
+      "short": "Muse 触屏语音终端",
+      "label": "界面示例"
     }
   ]
 }

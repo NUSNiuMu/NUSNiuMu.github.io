@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#e8e9e5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#181e21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="头部与双腕三台相机接入 Jetson，手机现场监看，原生 Qt 回放和质检。难点是让三台相机各自的 VIO 落到同一个坐标系。">
     <meta property="og:type" content="article">
@@ -16,28 +16,29 @@
     <title>Insight Capture Dashboard · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/insight-capture/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=b49bae4f">
-    <script src="../../assets/case.js?v=6579f5e5" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
+    <script src="../../assets/case.js?v=28050778" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="shell masthead">
-      <a class="brand" href="../../" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="../../" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="../../#featured">代表作</a></li>
+          <li><a href="../../#featured">作品短片</a></li>
           <li><a href="../../#projects">全部项目</a></li>
-          <li><a href="../../#about">关于</a></li>
+          <li><a href="../../#about">关于我</a></li>
           <li><a href="../../#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <h1 lang="en">Insight Capture Dashboard</h1>
-          <p class="lead">头部加双腕的三相机同步采集系统。设备接入、时间同步、在线建图与腕部定位、手机端现场采集、原生 Qt 回放质检，到离线安装升级，都由我独立开发。核心问题是让三台各自运行 VIO 的相机落到同一个坐标系，并保证多路数据能对齐、能核对、能复现。</p>
+          <p class="kicker">头部与双腕　/　多设备采集</p>
+          <h1>Insight <em>Capture Dashboard</em></h1>
+          <p class="lead">让头部和两只手腕上的相机共用一套时间与空间坐标。在手机上开始采集，录完后用 Qt 回放三路画面，逐帧检查动作和轨迹。</p>
           <div class="actions">
             <a class="button primary" href="#overview">看系统全貌</a>
             <a class="button" href="https://github.com/NUSNiuMu/insight-capture-dashboard">GitHub 仓库</a>
@@ -53,7 +54,7 @@
       </header>
 
 <!-- build:metrics -->
-      <dl class="key-metrics" aria-label="关键指标"><div><dt>6 个月独立开发，约 3 万行代码、440 多个测试</dt><dd>约 600 次提交</dd></div><div><dt>腕部相对头部的位置 RMSE（离线标定板）</dt><dd>10.8–15.2 mm</dd></div><div><dt>90 fps 腕部相机 120 秒录制的丢帧</dt><dd>0 / 10,830</dd></div></dl>
+      <dl class="key-metrics" aria-label="关键指标"><div><dt>90 fps 双腕相机录制 120 秒的帧序号缺失</dt><dd>0 帧</dd></div><div><dt>腕部相对头部的位置 RMSE（离线标定板）</dt><dd>10.8–15.2 mm</dd></div><div><dt>双端合包后逐条核对一致的消息</dt><dd>66,698 条</dd></div></dl>
 <!-- /build:metrics -->
       <dl class="case-summary" aria-label="项目摘要">
         <div><dt>做什么</dt><dd>头部 + 双腕三相机的同步采集系统：现场采集、在线定位、回放、质检和离线部署</dd></div>
@@ -69,6 +70,7 @@
           <ul>
             <li><a href="#overview">系统全貌</a></li>
             <li><a href="#recording">采集、同步与合包</a></li>
+            <li><a href="#clock-sync">开机校时与帧时间复核</a></li>
             <li><a href="#spatial">多相机空间定位</a></li>
             <li><a href="#precision">定位精度对照</a></li>
             <li><a href="#preview">手机与本机预览</a></li>
@@ -95,7 +97,7 @@
             </tbody></table></figure>
             <figure class="case-media">
               <a class="screenshot-link" href="../../assets/insight-v1/wearable-kit.png" aria-label="打开原图：头部采集设备与两套腕部相机组件">
-                <img src="../../assets/insight-v1/wearable-kit.png" width="1672" height="941" alt="头部采集设备与两套腕部相机组件" loading="lazy">
+                <img src="../../assets/project-media/insight-wearable-kit.webp" width="1200" height="676" alt="头部采集设备与两套腕部相机组件" loading="lazy">
               </a>
               <figcaption><strong class="insight-media-title">图 2　头部与双腕设备组</strong>头部相机和两套腕部相机，经 USB 接入背包里的 Jetson。</figcaption>
             </figure>
@@ -112,13 +114,13 @@
             <h2>采集、同步与合包</h2>
             <p>Insight9 配置由 Jetson 统一录制；EgoHalo 配置下，Qt 的一个起停按钮同时控制两端：EgoHalo 在自己的 TF 卡写四路原始 H.264、IMU、VIO、标定和静态 TF；Jetson 写左右腕和在线定位产生的统一位姿。每条录制生成共同的 session_id，配对只认这个编号，不按文件名或起录时间猜。</p>
             <ol class="insight-flow" role="list">
-              <li><strong>起录前对时</strong><span>向 EgoHalo 和两台腕部各做 5 次 NTP，取往返最短的一次；任一超限就不起录。</span></li>
+              <li><strong>起录前测量</strong><span>以 EgoHalo 和双 Insight3 为例，每台各做 5 次 NTP 测量，取往返最短的一次。任一超限就不起录。</span></li>
               <li><strong>录制中审计</strong><span>每 5 秒复测；超限不跳时钟、不丢数据，记进清单和质检。</span></li>
               <li><strong>回传与合包</strong><span>4 MiB 分片取回并逐文件 SHA-256 校验，按原始采集时间（header.stamp）合并。</span></li>
             </ol>
-            <figure class="data-table"><table><caption><strong>表 2　对时门限</strong>单机界限 = |偏差| + 往返时延/2；它基于 NTP 路径时延模型，不是曝光同步的测量。10 ms 是内部工程门槛。</caption><thead><tr><th>参数</th><th class="num">默认值</th></tr></thead><tbody>
-              <tr><td>单台设备相对 Jetson 的界限</td><td class="num">10 ms</td></tr>
-              <tr><td>任意两台设备界限之和</td><td class="num">10 ms</td></tr>
+            <figure class="data-table"><table><caption><strong>表 2　双端录制的对时门限</strong>单机界限 = |偏差| + 往返时延/2。20 ms 是录制预检的工程门槛，实际曝光时差要另测。</caption><thead><tr><th>参数</th><th class="num">默认值</th></tr></thead><tbody>
+              <tr><td>单台设备相对 Jetson 的界限</td><td class="num">20 ms</td></tr>
+              <tr><td>任意两台设备界限之和</td><td class="num">20 ms</td></tr>
               <tr><td>采纳的 NTP 往返时延上限</td><td class="num">10 ms</td></tr>
               <tr><td>每轮每台采样数</td><td class="num">5</td></tr>
               <tr><td>录制中测量间隔</td><td class="num">5 s</td></tr>
@@ -146,6 +148,13 @@
               <tr><td>EgoHalo + 双 UVC（90 fps）</td><td class="num">27.27 s</td><td>每腕 2,459 帧、实测 90.19 fps，帧序号缺失 0；头腕最近帧 P95 5.70 ms；每侧 28/28 次腕部地图定位通过验证；腕部 IMU 有 2–3 个无效包，审计标为未通过</td></tr>
             </tbody></table></figure>
             <p>合包成功不等于数据合格：这一条因为前左路的时间戳缺口被标成可疑。<a href="https://github.com/NUSNiuMu/insight-capture-dashboard/blob/main/docs/EGOHALO_DISTRIBUTED_RECORDING.md">双端录制说明</a></p>
+          </section>
+
+          <section class="chapter" id="clock-sync" tabindex="-1">
+            <h2>开机校时与帧时间复核</h2>
+            <p>相机的系统时间已经校准，采集进程却可能还在用启动时的偏移量给图像打时间戳，甚至把这一帧记到了错误的日期。2026 年 12 月，我把设备时差和图像时间戳分开检查。</p>
+            <p>手机确认 Jetson 的时间后，后台在采集空闲时复查两台腕部 Insight1。除了测量时差，还把图像时间戳与 Jetson 收帧时间对照，连续三轮都通过才结束检查。收帧时间包含传输延迟，无法据此判断两台相机是否同时曝光。</p>
+            <p>运行 Ubuntu 的 X5 相机在每次启动采集前校时一次。采集期间，Jetson 只读测量时差，避免边录边调时钟。<a href="https://github.com/NUSNiuMu/insight-capture-dashboard/blob/main/docs/CAMERA_STARTUP.md">启动与相机校时说明</a></p>
           </section>
 
           <section class="chapter" id="spatial" tabindex="-1">
@@ -260,7 +269,7 @@
               <dl class="insight-facts">
                 <div><dt>三路预览</dt><dd>头部与双腕同屏，也可单看一路核对近处操作。</dd></div>
                 <div><dt>任务与录制</dt><dd>选择任务、启停录制，在记录页按任务查看 Take（一次录制）。</dd></div>
-                <div><dt>设备状态</dt><dd>按相机显示等待 USB、正在校时、等待图像、等待 VIO、已就绪；相机系统时钟实际修正量 &lt; 5 ms 才启动采集。</dd></div>
+                <div><dt>设备状态</dt><dd>按相机显示等待 USB、正在校时、等待图像、等待 VIO、已就绪。起录时再单独检查设备时差。</dd></div>
               </dl>
             </div>
             <details class="insight-disclosure">
@@ -375,7 +384,7 @@
             <figure class="data-table"><table><caption><strong>表 14　现场运行机制</strong></caption><thead><tr><th>问题</th><th>做法</th></tr></thead><tbody>
               <tr><td>换了一套相机</td><td>空闲时自动扫描设备，连续两轮识别到同一套完整组合才切换；UVC 腕部可插任意 USB 口，有唯一序列号的按序列号绑定左右</td></tr>
               <tr><td>现场没有网络</td><td>Jetson 自建采集热点和 DHCP，手机直接打开网页，无需安装 App；Qt 客户端的运行库、字体和三维模型全部在本地，离线验收在只有 loopback 的网络命名空间里完成</td></tr>
-              <tr><td>相机时钟不准</td><td>起录前对每台设备做 5 次 NTP、取往返最短的一次；录制中每 5 秒复测；相机系统时钟实际修正 &lt; 5 ms 才开始采集</td></tr>
+              <tr><td>相机时钟不准</td><td><a href="#clock-sync">开机校时后复核图像时间戳</a>。双端录制时每 5 秒复测时差，异常写入质检记录。</td></tr>
               <tr><td>相机网口掉线或地址变化</td><td>只重建相机输入的 DDS 参与者，应用和地图状态保留；推理服务中断后自动恢复，不进入永久停止状态</td></tr>
               <tr><td>出了问题说不清</td><td>Qt 一键复制诊断、手机一键下载诊断 JSON：实际 ROS 域、图像 QoS、每路输入新鲜度、定位状态和最近 100 条状态变化</td></tr>
               <tr><td>升级打断录制</td><td>一个离线安装包完成安装或升级并迁移旧配置；升级和起录用进程锁互斥，正在准备、录制或保存时升级直接退出</td></tr>
@@ -476,9 +485,9 @@
       </div>
 <!-- build:pager -->
       <nav class="case-pager" aria-label="其他项目">
-        <a rel="prev" href="../multi-robot-patrol/"><span>上一个项目</span><strong>多机器人协同巡逻</strong></a>
+        <a rel="prev" href="../r1-motion/"><span>上一个项目</span><strong>R1 人形机器人动作模仿与视觉控制</strong></a>
         <a class="case-pager-all" href="../../#projects"><span>返回</span><strong>全部项目</strong></a>
-        <a rel="next" href="../drone-hover-rl/"><span>下一个项目</span><strong>无人机抗风悬停：PID、LQR 与强化学习</strong></a>
+        <a rel="next" href="../ir-led-tracker/"><span>下一个项目</span><strong>红外 LED 定位</strong></a>
       </nav>
 <!-- /build:pager -->
     </main>

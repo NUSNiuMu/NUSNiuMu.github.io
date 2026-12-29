@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#e8e9e5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#181e21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="用蓝牙让多块 X5 自动组网并对齐系统时间。蓝牙 PAN 上跑 NTP，板间偏差 P95 为 4–6 ms；改为读取两板共享的蓝牙控制器时钟后，软件自估偏差 P95 为 57.1 µs。">
     <meta property="og:type" content="article">
@@ -16,33 +16,37 @@
     <title>多 X5 蓝牙配对与对时 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/multi-x5-time-sync/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=b49bae4f">
-    <script src="../../assets/case.js?v=6579f5e5" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
+    <script src="../../assets/case.js?v=28050778" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="shell masthead">
-      <a class="brand" href="../../" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="../../" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="../../#featured">代表作</a></li>
+          <li><a href="../../#featured">作品短片</a></li>
           <li><a href="../../#projects">全部项目</a></li>
-          <li><a href="../../#about">关于</a></li>
+          <li><a href="../../#about">关于我</a></li>
           <li><a href="../../#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <h1>多 X5 蓝牙配对与对时</h1>
-          <p class="lead">多块 RDK X5 开发板靠近后经蓝牙自动组网，并对齐系统时间。第一种方案在蓝牙 PAN（个人局域网）上跑 NTP（网络时间协议），板间偏差 P95 为 4–6 ms；第二种方案让两块板读取同一条蓝牙链路的控制器时钟来换算时差，软件自估的偏差 P95 为 57.1 µs。</p>
+          <p class="kicker">RDK X5　/　板间时钟</p>
+          <h1>多 X5 <em>蓝牙对时</em></h1>
+          <p class="lead">让开发板通过蓝牙自动组网。三板实验用网络时间协议对时，双板实验直接读取共享蓝牙时钟，软件自估的板间绝对偏差 P95 为 57.1 µs。</p>
           <div class="actions"><a class="button primary" href="#compare">看两种方案对比</a><a class="button" href="#methods">看方法一览</a></div>
         </div>
         <figure class="case-media">
-          <a class="screenshot-link" href="../../assets/project-media/x5-sync-method-compare.webp" aria-label="打开原图 · 两种对时方案的板间偏差"><img src="../../assets/project-media/x5-sync-method-compare.webp" width="1440" height="704" fetchpriority="high" decoding="async" alt="对数坐标横向条形图。共享蓝牙时钟方案中位数 22.6 微秒、P95 57.1 微秒、最大 89.4 微秒；PAN 加 NTP 方案从板 A 中位数 0.43 毫秒、P95 4.13 毫秒、最大 5.82 毫秒，从板 B 中位数 1.15 毫秒、P95 6.41 毫秒、最大 7.31 毫秒。"></a>
-          <figcaption><strong class="insight-media-title">两种对时方案的板间偏差</strong>对数坐标。PAN + NTP：三板实验，每块从板 37 次 chrony 读数；共享蓝牙时钟：两板实验，184 轮入选测量。两者都是软件自估，不是外部仪器实测。</figcaption>
+          <video class="sample-video" controls playsinline preload="metadata" poster="../../assets/project-media/x5-demo.webp" width="1440" height="810" aria-label="两组独立实验的板间偏差">
+            <source src="../../assets/project-media/x5-demo.mp4" type="video/mp4">
+            <a href="../../assets/project-media/x5-demo.mp4">打开视频 · 两组独立实验的板间偏差</a>
+          </video>
+          <figcaption><strong class="insight-media-title">两组独立实验的板间偏差</strong>三板 NTP 的两块从板各取 37 次读数，双板共享蓝牙时钟取 184 轮有效测量。图中 P95 均为软件自估，尚未用外部仪器校验。<a href="../../assets/project-media/x5-sync-method-compare.webp">查看中位数、P95 和最大值对比图</a></figcaption>
         </figure>
       </header>
 
@@ -172,7 +176,7 @@
       <nav class="case-pager" aria-label="其他项目">
         <a rel="prev" href="../drone-swarm-planning/"><span>上一个项目</span><strong>无人机集群路径规划与协同避障</strong></a>
         <a class="case-pager-all" href="../../#projects"><span>返回</span><strong>全部项目</strong></a>
-        <a rel="next" href="../so101-lerobot/"><span>下一个项目</span><strong>大模型操控 SO101 机械臂</strong></a>
+        <a rel="next" href="../slam-navigation/"><span>下一个项目</span><strong lang="en">SLAM Navigation Benchmark</strong></a>
       </nav>
 <!-- /build:pager -->
     </main>

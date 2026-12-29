@@ -5,252 +5,220 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#e8e9e5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#181e21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="牛牧的个人网站，记录机器人采集、真机实验和我做的设备。">
+    <meta name="description" content="牛牧的机器人项目。用头戴和腕部相机采集人的动作，在机械臂上验证操作，用仿真评估人形机器人的动作模仿与视觉控制。">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="牛牧 · 机器人项目">
-    <meta property="og:description" content="机器人采集、真机实验和我做的设备。">
-    <meta property="og:image" content="https://nusniumu.github.io/assets/project-media/insight-wearable-kit.webp">
-    <meta property="og:image:alt" content="Insight 头部与双腕采集设备">
-    <title>牛牧 · 机器人项目</title>
+    <meta property="og:title" content="牛牧 Niu Mu · 机器人工程师">
+    <meta property="og:description" content="牛牧的机器人项目。用头戴和腕部相机采集人的动作，在机械臂上验证操作，用仿真评估人形机器人的动作模仿与视觉控制。">
+    <meta property="og:image" content="https://nusniumu.github.io/assets/project-media/r1-recovery.webp">
+    <meta property="og:image:alt" content="R1 起身动作的三个仿真姿态">
+    <title>牛牧 Niu Mu · 机器人工程师</title>
     <link rel="canonical" href="https://nusniumu.github.io/">
     <link rel="icon" href="assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="assets/site.css?v=b49bae4f">
-    <script src="assets/projects.js?v=e0819cb8" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=61b756da">
+    <script src="assets/projects.js?v=7a8e5c13" defer></script>
   </head>
-  <body id="top">
+  <body id="top" class="home">
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="shell masthead">
-      <a class="brand" href="#top" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="#top" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="#featured">代表作</a></li>
+          <li><a href="#featured">作品短片</a></li>
           <li><a href="#projects">全部项目</a></li>
-          <li><a href="#about">关于</a></li>
+          <li><a href="#about">关于我</a></li>
           <li><a href="#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
-    <main id="main" class="shell" tabindex="-1">
-      <section class="front">
-        <div class="intro">
-          <img class="portrait" src="assets/niu-mu.webp" width="440" height="660" alt="牛牧的照片">
-          <h1>牛牧</h1>
-          <p class="tagline">软硬件都能打通的机器人工程师。</p>
-          <p>从电机、固件和传感器同步，到采集软件、数据处理和策略训练，我把一台机器人从硬件做到数据，再用机械臂和移动机器人验证它能做什么。</p>
-          <p class="intro-meta">南方科技大学 机器人工程 · 新加坡国立大学 机器人硕士</p>
-          <a class="intro-link" href="#projects">浏览项目 <span aria-hidden="true">↓</span></a>
-        </div>
-        <article class="main-project">
-          <img src="assets/project-media/insight-wearable-kit.webp" width="1200" height="676" fetchpriority="high" alt="Insight 头部采集设备及两台腕部相机">
-          <div class="main-copy">
-            <h2 lang="en">Insight Capture Dashboard</h2>
-            <p>用手机控制头部和双腕采集，录完在 Qt 回放并检查每一路数据。</p>
-            <div class="actions">
-              <a class="button primary" href="projects/insight-capture/">看项目</a>
-              <a class="button" href="https://github.com/NUSNiuMu/insight-capture-dashboard">GitHub 仓库</a>
-            </div>
+    <main id="main" tabindex="-1">
+      <section class="front" aria-labelledby="name">
+        <div class="intro shell">
+          <h1 id="name">捕捉人的动作，<br><em>教机器人模仿。</em></h1>
+          <p class="byline">我是牛牧，做机器人<span>数据采集</span>与<span>运动控制</span>。</p>
+          <p class="intro-detail">用相机记录双手，用机械臂抓取和叠杯，<br>在仿真里训练人形机器人越障和起身。</p>
+          <div class="actions">
+            <a class="button primary play-film" href="#featured">
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.4c0-.8.9-1.2 1.5-.8L14 7.2a1 1 0 0 1 0 1.6l-9.5 5.6c-.6.4-1.5 0-1.5-.8Z"/></svg>看作品短片
+            </a>
+            <a class="button" href="#projects">浏览项目 <span aria-hidden="true">↓</span></a>
           </div>
-        </article>
+        </div>
+        <figure class="stage">
+          <a href="projects/r1-motion/" aria-label="查看 R1 动作模仿与视觉控制">
+            <video class="hero-loop" loop muted playsinline preload="none" width="1600" height="800"
+              poster="assets/project-media/r1-hero.webp" src="assets/project-media/r1-hero.mp4" aria-label="根据 MuJoCo 轨迹渲染的 R1 俯卧起身动作"></video>
+          </a>
+          <figcaption>
+            <a href="projects/r1-motion/">宇树 R1 起身 <span>· MuJoCo 仿真</span> ↗</a>
+            <button class="motion-toggle" hidden type="button" aria-label="暂停起身动画"></button>
+          </figcaption>
+        </figure>
       </section>
 
-<!-- build:featured -->
-      <section id="featured" class="archive" aria-labelledby="featured-title">
-        <h2 id="featured-title">代表作</h2>
-        <ul class="featured-list" role="list">
-          <li class="featured-item">
-            <img src="assets/project-media/insight-wearable-kit.webp" width="1200" height="676" alt="Insight 头部采集设备及两台腕部相机" loading="lazy" decoding="async">
-            <div class="featured-copy">
-              <p class="tag">工作项目</p>
-              <h3 lang="en"><a class="card-link" href="projects/insight-capture/">Insight Capture Dashboard</a></h3>
-              <p>头部加双腕三相机的同步采集系统：设备接入、对时、在线建图与腕部定位、手机采集、Qt 回放质检到离线部署，独立开发。</p>
-              <dl class="card-metrics"><div><dt>6 个月独立开发，约 3 万行代码、440 多个测试</dt><dd>约 600 次提交</dd></div><div><dt>腕部相对头部的位置 RMSE（离线标定板）</dt><dd>10.8–15.2 mm</dd></div></dl>
-              <a class="repo-link" href="https://github.com/NUSNiuMu/insight-capture-dashboard" aria-label="GitHub 仓库：Insight Capture Dashboard">GitHub 仓库</a>
-            </div>
-          </li>
-          <li class="featured-item">
-            <img src="assets/insight-v1/insight-egohalo-four-view.webp" width="1280" height="720" alt="EgoHalo 的四路实机相机与位姿" loading="lazy" decoding="async">
-            <div class="featured-copy">
-              <p class="tag">工作项目</p>
-              <h3><a class="card-link" href="projects/egohalo/">EgoHalo 设备与数据工程</a></h3>
-              <p>头戴四路鱼眼采集设备的整条数据链路：采集控制台与安卓 App、设备端直接写 MCAP、浏览器上传、云端手部三维处理。</p>
-              <dl class="card-metrics"><div><dt>采集控制台从零搭建，约 3.2 万行</dt><dd>339 / 368 次提交</dd></div><div><dt>设备端直接写 MCAP 相对 ROS 录制</dt><dd>−30% CPU</dd></div></dl>
-              
-            </div>
-          </li>
-          <li class="featured-item">
-            <img src="assets/project-media/hover-v2-poster.webp" width="1280" height="640" alt="仿真中两架四旋翼在同一阵风下悬停，左为串级 PID，右为 RMA 自适应策略" loading="lazy" decoding="async">
-            <div class="featured-copy">
-              <p class="tag">研究项目 · 2025–2026</p>
-              <h3><a class="card-link" href="projects/drone-hover-rl/">无人机抗风悬停：PID、LQR 与强化学习</a></h3>
-              <p>Isaac Lab 里对比串级 PID、LQR/LQI、扰动观测器、INDI 与 PPO、TD3、DQN、RMA 自适应策略，在理想和接近真实（电机滞后、延迟、噪声）两套仿真中按同一协议评估，并检验训练风力范围对强风表现的影响。</p>
-              <dl class="card-metrics"><div><dt>阵风峰值误差：RMA 自适应策略 vs PID</dt><dd>9.2 vs 21.0 cm</dd></div><div><dt>80% 机重强风下成功率：0–80% 风训练的 RMA vs PID</dt><dd>99.5% vs 93%</dd></div></dl>
-              <a class="repo-link" href="https://github.com/NUSNiuMu/Drone-Stable-Hover-RL" aria-label="GitHub 仓库：无人机抗风悬停：PID、LQR 与强化学习">GitHub 仓库</a>
-            </div>
-          </li>
-          <li class="featured-item">
-            <img src="assets/project-media/swarm-v2-poster.webp" width="1280" height="720" alt="城市街区中多架无人机按规划轨迹交叉飞行" loading="lazy" decoding="async">
-            <div class="featured-copy">
-              <p class="tag">实习项目 · 2025</p>
-              <h3><a class="card-link" href="projects/drone-swarm-planning/">无人机集群路径规划与协同避障</a></h3>
-              <p>中科院智能机械所实习项目。城市街区里的多无人机协同规划：时空 A* 冲突协调 + B 样条轨迹，扩到 50 架与 CBS、ECBS、ORCA 对比。</p>
-              <dl class="card-metrics"><div><dt>10 架交叉飞行的机间碰撞率</dt><dd>93% → 0</dd></div><div><dt>30 架叠加延迟和噪声，动作依赖图执行</dt><dd>720 次 / 0 碰撞</dd></div></dl>
-              <a class="repo-link" href="https://github.com/NUSNiuMu/UE5-Drone-Swarm" aria-label="GitHub 仓库：无人机集群路径规划与协同避障">GitHub 仓库</a>
-            </div>
-          </li>
-        </ul>
+      <section id="featured" aria-labelledby="featured-title">
+        <div class="shell">
+          <h2 id="featured-title" class="visually-hidden">代表作短片</h2>
+          <video class="film" controls playsinline preload="none" width="1280" height="720"
+            poster="assets/project-media/portfolio-film.webp" src="assets/project-media/portfolio-film.mp4"
+            aria-label="作品短片，包含 R1 仿真、手套测试、动作分段、机械臂叠杯和无人机悬停">
+            <a href="assets/project-media/portfolio-film.mp4">打开作品短片</a>
+          </video>
+          <p class="film-caption">作品短片　·　32 秒</p>
+          <div class="film-links">
+            <a href="projects/r1-motion/">人形机器人</a>
+            <a href="projects/insight-capture/#glove">手套追踪</a>
+            <a href="projects/ego-data-pipeline/">动作分段</a>
+            <a href="projects/so101-lerobot/">机械臂叠杯</a>
+            <a href="projects/drone-hover-rl/">抗风悬停</a>
+          </div>
+        </div>
       </section>
-<!-- /build:featured -->
+
 <!-- build:projects -->
-      <section id="projects" class="archive" aria-labelledby="archive-title">
+      <section id="projects" class="shell archive" aria-labelledby="archive-title">
         <div class="archive-heading">
-          <h2 id="archive-title">全部项目</h2>
+          <h2 id="archive-title">全部<span>项目</span></h2>
           <search class="project-filter" aria-label="筛选项目" hidden>
             <button type="button" data-filter="all" aria-controls="project-list" aria-pressed="true">全部</button>
             <button type="button" data-filter="data" aria-controls="project-list" aria-pressed="false">采集与数据</button>
             <button type="button" data-filter="navigation" aria-controls="project-list" aria-pressed="false">感知与导航</button>
-            <button type="button" data-filter="control" aria-controls="project-list" aria-pressed="false">控制、规划与学习</button>
-            <p class="visually-hidden project-count" role="status"></p>
+            <button type="button" data-filter="control" aria-controls="project-list" aria-pressed="false">控制与学习</button>
           </search>
+          <div class="preview-options">
+            <span class="project-count" role="status">13 个项目</span>
+            <button class="motion-toggle" hidden type="button" aria-label="暂停项目预览"></button>
+          </div>
         </div>
-        <p class="archive-note">筛选“全部”时只列代表作以外的 8 个项目；按类别筛选时包含代表作。</p>
         <ul class="project-list" id="project-list" role="list">
-          <li class="archive-item" data-category="data" data-featured="true" hidden>
-            <article>
-              <img class="archive-image kit-thumb" src="assets/project-media/insight-wearable-kit.webp" width="1200" height="676" alt="Insight 头部采集设备及两台腕部相机" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">工作项目</p>
-                <h3 lang="en"><a href="projects/insight-capture/">Insight Capture Dashboard</a></h3>
-                <p>头部加双腕三相机的同步采集系统：设备接入、对时、在线建图与腕部定位、手机采集、Qt 回放质检到离线部署，独立开发。</p>
-                <p class="card-metric"><strong>约 600 次提交</strong> 6 个月独立开发，约 3 万行代码、440 多个测试</p>
-                <a class="repo-link" href="https://github.com/NUSNiuMu/insight-capture-dashboard" aria-label="GitHub 仓库：Insight Capture Dashboard">GitHub 仓库</a>
-              </div>
-            </article></li>
-          <li class="archive-item" data-category="control" data-featured="true" hidden>
-            <article>
-              <img class="archive-image" src="assets/project-media/hover-v2-poster.webp" width="1280" height="640" alt="仿真中两架四旋翼在同一阵风下悬停，左为串级 PID，右为 RMA 自适应策略" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">研究项目 · 2025–2026</p>
-                <h3><a href="projects/drone-hover-rl/">无人机抗风悬停：PID、LQR 与强化学习</a></h3>
-                <p>Isaac Lab 里对比串级 PID、LQR/LQI、扰动观测器、INDI 与 PPO、TD3、DQN、RMA 自适应策略，在理想和接近真实（电机滞后、延迟、噪声）两套仿真中按同一协议评估，并检验训练风力范围对强风表现的影响。</p>
-                <p class="card-metric"><strong>9.2 vs 21.0 cm</strong> 阵风峰值误差：RMA 自适应策略 vs PID</p>
-                <a class="repo-link" href="https://github.com/NUSNiuMu/Drone-Stable-Hover-RL" aria-label="GitHub 仓库：无人机抗风悬停：PID、LQR 与强化学习">GitHub 仓库</a>
-              </div>
-            </article></li>
-          <li class="archive-item" data-category="control" data-featured="true" hidden>
-            <article>
-              <img class="archive-image" src="assets/project-media/swarm-v2-poster.webp" width="1280" height="720" alt="城市街区中多架无人机按规划轨迹交叉飞行" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">实习项目 · 2025</p>
-                <h3><a href="projects/drone-swarm-planning/">无人机集群路径规划与协同避障</a></h3>
-                <p>中科院智能机械所实习项目。城市街区里的多无人机协同规划：时空 A* 冲突协调 + B 样条轨迹，扩到 50 架与 CBS、ECBS、ORCA 对比。</p>
-                <p class="card-metric"><strong>93% → 0</strong> 10 架交叉飞行的机间碰撞率</p>
-                <a class="repo-link" href="https://github.com/NUSNiuMu/UE5-Drone-Swarm" aria-label="GitHub 仓库：无人机集群路径规划与协同避障">GitHub 仓库</a>
-              </div>
-            </article></li>
+          <li class="archive-item" data-category="control">
+            <a href="projects/r1-motion/">
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/r1-motion.webp" src="assets/previews/r1-motion.mp4"></video><span>仿真 · 视觉越障</span></div>
+              <h3>R1 动作模仿与视觉控制</h3>
+              <p>把人体动作映射到 R1，分别测试动作跟踪、越障和倒地起身。</p>
+            </a>
+            <div class="meta"><span>个人项目 · 2026</span></div>
+          </li>
           <li class="archive-item" data-category="data">
-            <article>
-              <img class="archive-image" src="assets/project-media/x5-sync-method-compare.webp" width="1440" height="704" alt="NTP 与共享蓝牙时钟两种对时方法的偏差对比图" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">工作项目</p>
-                <h3><a href="projects/multi-x5-time-sync/">多 X5 蓝牙配对与对时</a></h3>
-                <p>蓝牙让多块 X5 自动组网对时，板间偏差从毫秒级降到微秒级估计。</p>
-                <p class="card-metric"><strong>57.1 µs</strong> 共享蓝牙时钟方案的软件自估偏差 P95</p>
-              </div>
-            </article></li>
-          <li class="archive-item" data-category="control">
-            <article>
-              <img class="archive-image" src="assets/project-media/so101-cup-dual.webp" width="1078" height="480" alt="Codex 控制机械臂叠纸杯的双路画面" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">个人项目</p>
-                <h3><a href="projects/so101-lerobot/">大模型操控 SO101 机械臂</a></h3>
-                <p>让 Codex 自己看图、下发关节目标，在真机上闭环完成红块入箱和叠纸杯，再把成功轨迹交给 ACT 学习。</p>
-                <p class="card-metric"><strong>20 + 15 条</strong> 红块入箱、叠纸杯的真机成功记录</p>
-                <a class="repo-link" href="https://github.com/NUSNiuMu/so101-lerobot-closed-loop" aria-label="GitHub 仓库：大模型操控 SO101 机械臂">GitHub 仓库</a>
-              </div>
-            </article></li>
+            <a href="projects/insight-capture/">
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/insight-capture.webp" src="assets/previews/insight-capture.mp4"></video><span>手套追踪测试</span></div>
+              <h3>Insight 多相机采集</h3>
+              <p>对齐头部和双腕相机的时间与坐标，在手机上采集，在 Qt 里回放。</p>
+            </a>
+            <div class="meta"><span>工作项目</span><a class="repo-link" href="https://github.com/NUSNiuMu/insight-capture-dashboard" aria-label="Insight Capture Dashboard 的 GitHub 仓库">GitHub ↗</a></div>
+          </li>
           <li class="archive-item" data-category="navigation">
-            <article>
-              <img class="archive-image" src="assets/project-media/ir-viewer.webp" width="1120" height="700" alt="红外相机的实时三维位姿查看器" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">工作项目</p>
-                <h3><a href="projects/ir-led-tracker/">红外 LED 定位</a></h3>
-                <p>20 颗红外 LED 的六自由度定位，修复灯点可见却丢跟踪的问题。</p>
-                <p class="card-metric"><strong>0 → 60 帧</strong> 失锁片段的有效位姿输出</p>
-              </div>
-            </article></li>
-          <li class="archive-item" data-category="control">
-            <article>
-              <img class="archive-image" src="assets/project-media/muse-ui.webp" width="660" height="520" alt="Muse 触摸屏交互预览" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">个人项目</p>
-                <h3 lang="en"><a href="projects/muse/">Muse</a></h3>
-                <p>自己做的触摸屏语音终端，本地转写，确认后才提交给 Codex 会话。</p>
-                <p class="card-metric"><strong>116 ms</strong> 热机转写 3.97 秒语音（Whisper small，GPU）</p>
-              </div>
-            </article></li>
+            <a href="projects/ir-led-tracker/">
+              <div class="preview"><img src="assets/project-media/ir-viewer.webp" width="1120" height="700" alt="红外相机的实时三维位姿查看器" loading="lazy" decoding="async"><span>三维位姿</span></div>
+              <h3>红外 LED 定位</h3>
+              <p>从 20 灯标记物到 PICO 八灯双目追踪，处理遮挡、失锁和解码开销。</p>
+            </a>
+            <div class="meta"><span>工作项目</span></div>
+          </li>
           <li class="archive-item" data-category="data">
-            <article>
-              <img class="archive-image" src="assets/project-media/ego-action-review.webp" width="800" height="800" alt="录制画面与动作候选的对照" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">工作项目</p>
-                <h3 lang="en"><a href="projects/ego-data-pipeline/">Ego Data Pipeline</a></h3>
-                <p>无人值守的数据流水线：把 NAS 上的第一视角录制自动变成动作标注和手部三维数据。本地大模型给动作候选、GPT 审理，Viewer 发布查看。</p>
-                <p class="card-metric"><strong>22.4K 个 episode</strong> 已发布 207.8 小时第一视角数据</p>
-              </div>
-            </article></li>
-          <li class="archive-item" data-category="data" data-featured="true" hidden>
-            <article>
-              <img class="archive-image" src="assets/insight-v1/insight-egohalo-four-view.webp" width="1280" height="720" alt="EgoHalo 的四路实机相机与位姿" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">工作项目</p>
-                <h3><a href="projects/egohalo/">EgoHalo 设备与数据工程</a></h3>
-                <p>头戴四路鱼眼采集设备的整条数据链路：采集控制台与安卓 App、设备端直接写 MCAP、浏览器上传、云端手部三维处理。</p>
-                <p class="card-metric"><strong>339 / 368 次提交</strong> 采集控制台从零搭建，约 3.2 万行</p>
-              </div>
-            </article></li>
-          <li class="archive-item" data-category="navigation">
-            <article>
-              <img class="archive-image" src="assets/tinynav-map.webp" width="960" height="708" alt="TinyNav 上游地图示例" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">开源贡献</p>
-                <h3 lang="en"><a href="projects/tinynav/">TinyNav</a></h3>
-                <p>开源双目导航栈，我把它接到 LeKiwi 轮式底盘上，实机跑通。</p>
-                <p class="card-metric"><strong>0.2 → 0.05 m</strong> 相机前移量从 Go2 改到 LeKiwi</p>
-                <a class="repo-link" href="https://github.com/UniflexAI/tinynav" aria-label="GitHub 仓库：TinyNav">GitHub 仓库</a>
-              </div>
-            </article></li>
-          <li class="archive-item" data-category="navigation">
-            <article>
-              <img class="archive-image" src="assets/slam-robot.webp" width="1200" height="640" alt="实验桌上的移动机器人底盘和 Livox MID360 激光雷达" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">研究项目</p>
-                <h3 lang="en"><a href="projects/slam-navigation/">SLAM Navigation Benchmark</a></h3>
-                <p>同一台小车对比四种激光惯性 SLAM，发现点云接法决定避障表现。</p>
-                <p class="card-metric"><strong>3 倍</strong> 同一规划参数下到障碍的最小距离差（0.678 vs 0.200 m）</p>
-                <a class="repo-link" href="https://github.com/NUSNiuMu/slam-navigation-benchmark" aria-label="GitHub 仓库：SLAM Navigation Benchmark">GitHub 仓库</a>
-              </div>
-            </article></li>
+            <a href="projects/ego-data-pipeline/">
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/ego-data-pipeline.webp" src="assets/previews/ego-data-pipeline.mp4"></video><span>动作候选</span></div>
+              <h3>Ego Data Pipeline</h3>
+              <p>从第一视角录制中提取动作片段，复核边界，重建双手轨迹。</p>
+            </a>
+            <div class="meta"><span>工作项目</span></div>
+          </li>
           <li class="archive-item" data-category="control">
-            <article>
-              <img class="archive-image" src="assets/project-media/patrol-poster.webp" width="1280" height="720" alt="基线与改进策略的对抗巡逻仿真画面" loading="lazy" decoding="async">
-              <div class="archive-copy">
-                <p class="tag">研究项目 · 2025</p>
-                <h3><a href="projects/multi-robot-patrol/">多机器人协同巡逻</a></h3>
-                <p>均衡分区加截止期约束的随机巡逻，有安全性证明且不依赖通信；也如实对比了文献方法和机器人故障场景。</p>
-                <p class="card-metric"><strong>25% → 78%</strong> 有障碍环境下的防御率</p>
-              </div>
-            </article></li>
+            <a href="projects/so101-lerobot/">
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/so101-lerobot.webp" src="assets/previews/so101-lerobot.mp4"></video><span>真机 · Codex</span></div>
+              <h3>SO101 机械臂叠杯</h3>
+              <p>让 Codex 看桌面和腕部画面，分步控制夹爪，完成叠杯和红块入箱。</p>
+            </a>
+            <div class="meta"><span>个人项目</span><a class="repo-link" href="https://github.com/NUSNiuMu/so101-lerobot-closed-loop" aria-label="大模型操控 SO101 机械臂 的 GitHub 仓库">GitHub ↗</a></div>
+          </li>
+          <li class="archive-item" data-category="data">
+            <a href="projects/egohalo/">
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/egohalo.webp" src="assets/previews/egohalo.mp4"></video><span>团队演示</span></div>
+              <h3>EgoHalo 头戴采集设备</h3>
+              <p>同步录制四路鱼眼画面，从浏览器上传，再重建双手的三维轨迹。</p>
+            </a>
+            <div class="meta"><span>工作项目</span></div>
+          </li>
+          <li class="archive-item" data-category="control">
+            <a href="projects/drone-hover-rl/">
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/drone-hover-rl.webp" src="assets/previews/drone-hover-rl.mp4"></video><span>仿真 · PID 与 RMA</span></div>
+              <h3>无人机抗风悬停</h3>
+              <p>同一阵风下，比较不同控制器让无人机回到目标点的速度与误差。</p>
+            </a>
+            <div class="meta"><span>研究项目 · 2025–2026</span><a class="repo-link" href="https://github.com/NUSNiuMu/Drone-Stable-Hover-RL" aria-label="无人机抗风悬停：PID、LQR 与强化学习 的 GitHub 仓库">GitHub ↗</a></div>
+          </li>
+          <li class="archive-item" data-category="control">
+            <a href="projects/drone-swarm-planning/">
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/drone-swarm-planning.webp" src="assets/previews/drone-swarm-planning.mp4"></video><span>仿真 · 交叉飞行</span></div>
+              <h3>无人机集群路径规划</h3>
+              <p>让无人机在街区里交叉飞行，比较四种规划方法如何避开彼此。</p>
+            </a>
+            <div class="meta"><span>实习项目 · 2025</span><a class="repo-link" href="https://github.com/NUSNiuMu/UE5-Drone-Swarm" aria-label="无人机集群路径规划与协同避障 的 GitHub 仓库">GitHub ↗</a></div>
+          </li>
+          <li class="archive-item" data-category="data">
+            <a href="projects/multi-x5-time-sync/">
+              <div class="preview"><img src="assets/project-media/x5-sync-method-compare.webp" width="1440" height="704" alt="NTP 与共享蓝牙时钟两种对时方法的偏差对比图" loading="lazy" decoding="async"><span>实验对照</span></div>
+              <h3>多 X5 蓝牙配对与对时</h3>
+              <p>让多块 X5 自动组网，比较 NTP 和共享蓝牙时钟的板间偏差。</p>
+            </a>
+            <div class="meta"><span>工作项目</span></div>
+          </li>
+          <li class="archive-item" data-category="navigation">
+            <a href="projects/slam-navigation/">
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/slam-navigation.webp" src="assets/previews/slam-navigation.mp4"></video><span>RViz · 分次运行</span></div>
+              <h3>SLAM 导航评测</h3>
+              <p>用同一台小车测试四种激光惯性 SLAM，比较轨迹精度和实际避障表现。</p>
+            </a>
+            <div class="meta"><span>研究项目</span><a class="repo-link" href="https://github.com/NUSNiuMu/slam-navigation-benchmark" aria-label="SLAM Navigation Benchmark 的 GitHub 仓库">GitHub ↗</a></div>
+          </li>
+          <li class="archive-item" data-category="navigation">
+            <a href="projects/tinynav/">
+              <div class="preview"><img src="assets/tinynav-map.webp" width="960" height="708" alt="TinyNav 上游地图示例" loading="lazy" decoding="async"><span>上游地图示例</span></div>
+              <h3>TinyNav 双目导航</h3>
+              <p>把开源双目导航栈接到 LeKiwi 轮式底盘，适配相机位置、车身尺寸与速度控制。</p>
+            </a>
+            <div class="meta"><span>开源贡献</span><a class="repo-link" href="https://github.com/UniflexAI/tinynav" aria-label="TinyNav 的 GitHub 仓库">GitHub ↗</a></div>
+          </li>
+          <li class="archive-item" data-category="control">
+            <a href="projects/multi-robot-patrol/">
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/multi-robot-patrol.webp" src="assets/previews/multi-robot-patrol.mp4"></video><span>仿真 · 故障恢复</span></div>
+              <h3>多机器人协同巡逻</h3>
+              <p>模拟一台机器人失效，观察剩下的机器人如何重新分配巡逻区域。</p>
+            </a>
+            <div class="meta"><span>研究项目 · 2025</span></div>
+          </li>
+          <li class="archive-item" data-category="control">
+            <a href="projects/muse/">
+              <div class="preview"><img src="assets/project-media/muse-ui.webp" width="660" height="520" alt="Muse 触摸屏交互预览" loading="lazy" decoding="async"><span>界面示例</span></div>
+              <h3>Muse 触屏语音终端</h3>
+              <p>按住说话，松手查看本地转写，确认后把指令发给选定的 Codex 会话。</p>
+            </a>
+            <div class="meta"><span>个人项目</span></div>
+          </li>
         </ul>
       </section>
 <!-- /build:projects -->
 
-      <section id="about" class="archive" aria-labelledby="about-title">
-        <h2 id="about-title">关于</h2>
-        <p class="about-text">我在 ROBOCON 的电控组入门机器人：调电机、写 CAN、一遍遍整定 PID。后来做过仿真里的规划和强化学习，也做过激光 SLAM 的实车评测。现在主要做具身智能的数据采集设备，从相机、IMU 和固件，到同步、采集软件和数据处理，再拿机械臂和移动机器人验证这些数据。</p>
+      <section class="notes shell" aria-labelledby="updates">
+        <h2 id="updates">最近的<span>进展</span></h2>
+        <ul role="list">
+          <li><a href="projects/insight-capture/#clock-sync"><strong>Insight 多设备对时</strong><span>开机校准时钟后，再检查一次图像时间戳</span></a></li>
+          <li><a href="projects/ir-led-tracker/#pico-stereo"><strong>PICO 双目红外追踪</strong><span>X5 单独运行追踪时，回放的平均 CPU 占用从 3.81 核降至 1.84 核</span></a></li>
+          <li><a href="projects/ego-data-pipeline/#annotation-tools"><strong>开源数据标注工具</strong><span>从视频里找动作片段，再组织人工复核和批次验收</span></a></li>
+        </ul>
+      </section>
+
+      <section id="about" class="shell" aria-labelledby="about-title">
+        <div class="bio">
+          <img class="portrait" src="assets/niu-mu.webp" width="440" height="660" loading="lazy" alt="牛牧的照片">
+          <h2 id="about-title">牛牧 <span lang="en">Niu Mu</span></h2>
+          <p>机器人工程师</p>
+        </div>
+        <div>
+        <p class="about-text">我在 ROBOCON 电控组入门，调电机、写 CAN 通信，一遍遍整定 PID。后来做过无人机规划、强化学习和激光 SLAM 实车评测。现在，我最关心的是怎样把人做动作时看到的画面、手的位置和动作时序一起记录下来，让机器人也能学会这些动作。</p>
         <ol class="timeline" role="list">
           <li><span>现在</span>具身智能数据采集设备与数据工程</li>
           <li><span>2025–2026</span>新加坡国立大学 · 机器人硕士</li>
@@ -259,9 +227,10 @@
           <li><span>2023–2024</span>ROBOCON 电控组 · 全国二等奖</li>
           <li><span>2021–2025</span>南方科技大学 · 机器人工程本科，优秀毕业生</li>
         </ol>
+        </div>
       </section>
 
-      <section id="contact">
+      <section id="contact" class="shell">
         <h2>联系</h2>
         <dl class="contact-details">
           <dt>邮箱</dt>

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#e8e9e5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#181e21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="TinyNav 是团队维护的开源双目导航项目。我的部分是把它接到 LeKiwi 轮式底盘上：给规划器描述新底盘的外形和相机位置，并把速度指令可靠地交给底盘。">
     <meta property="og:type" content="article">
@@ -16,33 +16,37 @@
     <title>TinyNav · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/tinynav/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
-    <link rel="stylesheet" href="../../assets/site.css?v=b49bae4f">
-    <script src="../../assets/case.js?v=6579f5e5" defer></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=61b756da">
+    <script src="../../assets/case.js?v=28050778" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="shell masthead">
-      <a class="brand" href="../../" aria-label="牛牧首页"><span aria-hidden="true">牛</span></a>
+      <a class="brand" href="../../" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
-          <li><a href="../../#featured">代表作</a></li>
+          <li><a href="../../#featured">作品短片</a></li>
           <li><a href="../../#projects">全部项目</a></li>
-          <li><a href="../../#about">关于</a></li>
+          <li><a href="../../#about">关于我</a></li>
           <li><a href="../../#contact">联系</a></li>
-          <li><a href="https://github.com/NUSNiuMu">GitHub</a></li>
+          <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
     <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <h1 lang="en">TinyNav</h1>
-          <p class="lead">TinyNav 是团队维护的开源双目导航栈。我的部分是把它接到 LeKiwi 三轮全向底盘上：告诉规划器新底盘的外形和相机位置，并把速度指令带超时保护地交给底盘。</p>
+          <p class="kicker">双目导航　/　底盘适配</p>
+          <h1>TinyNav <em>× LeKiwi</em></h1>
+          <p class="lead">我把开源导航栈接到 LeKiwi 三轮底盘，按实际车身调整碰撞范围和相机位置，再把规划器给出的速度转换为底盘指令。</p>
           <div class="actions"><a class="button primary" href="#lekiwi">看 LeKiwi 适配</a><a class="button" href="https://github.com/UniflexAI/tinynav">上游仓库</a></div>
         </div>
         <figure class="case-media">
-          <a class="screenshot-link" href="../../assets/tinynav-map.webp" aria-label="打开原图 · TinyNav 地图"><img src="../../assets/tinynav-map.webp" width="960" height="708" fetchpriority="high" decoding="async" alt="在室内环境生成的 TinyNav 导航地图"></a>
-          <figcaption><strong class="insight-media-title">TinyNav 地图</strong>上游仓库的地图示例。<a href="https://github.com/UniflexAI/tinynav/blob/main/docs/map.png">上游原图</a></figcaption>
+          <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/tinynav-lekiwi.webp" width="1280" height="720" aria-label="LeKiwi 导航">
+            <source src="../../assets/project-media/tinynav-lekiwi.mp4" type="video/mp4">
+            <a href="../../assets/project-media/tinynav-lekiwi.mp4">打开视频 · LeKiwi 导航</a>
+          </video>
+          <figcaption><strong class="insight-media-title">LeKiwi 导航</strong>来自 TinyNav 上游团队，展示轮式平台的导航效果。我的底盘适配见下文。<a href="https://github.com/user-attachments/assets/c9b4b949-943b-4910-92f0-0337ef26d0b0">上游原片</a></figcaption>
         </figure>
       </header>
 
@@ -155,7 +159,7 @@
 
           <section class="chapter" id="demos" tabindex="-1">
             <h2>上游实机演示</h2>
-            <p>以下四段都是团队上游仓库的公开演示，不是我拍的：四足 Go2 与轮式 LeKiwi 的实机导航，以及 3DGS 地图和纯视觉建图。</p>
+            <p>下列地图与演示、页首的 LeKiwi 视频均由 TinyNav 上游团队提供。</p>
             <div class="insight-media-grid">
               <figure class="case-media">
                 <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/tinynav-go2.webp" width="1280" height="720" aria-label="Go2 四足导航">
@@ -165,11 +169,8 @@
                 <figcaption><strong class="insight-media-title">Go2 四足导航</strong>上游演示，四足平台。<a href="https://github.com/user-attachments/assets/f4ff4842-f0ca-4299-b3d5-5d097de1f2ba">上游原片</a></figcaption>
               </figure>
               <figure class="case-media">
-                <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/tinynav-lekiwi.webp" width="1280" height="720" aria-label="LeKiwi 导航">
-                  <source src="../../assets/project-media/tinynav-lekiwi.mp4" type="video/mp4">
-                  <a href="../../assets/project-media/tinynav-lekiwi.mp4">打开视频 · LeKiwi 导航</a>
-                </video>
-                <figcaption><strong class="insight-media-title">LeKiwi 导航</strong>上游演示，轮式平台。<a href="https://github.com/user-attachments/assets/c9b4b949-943b-4910-92f0-0337ef26d0b0">上游原片</a></figcaption>
+                <a class="screenshot-link" href="../../assets/tinynav-map.webp" aria-label="打开原图 · TinyNav 地图"><img src="../../assets/tinynav-map.webp" width="960" height="708" loading="lazy" decoding="async" alt="在室内环境生成的 TinyNav 导航地图"></a>
+                <figcaption><strong class="insight-media-title">TinyNav 地图</strong>上游仓库的地图示例。<a href="https://github.com/UniflexAI/tinynav/blob/main/docs/map.png">上游原图</a></figcaption>
               </figure>
               <figure class="case-media">
                 <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/tinynav-3dgs.webp" width="960" height="720" aria-label="3DGS 地图导航">
@@ -201,9 +202,9 @@
       </div>
 <!-- build:pager -->
       <nav class="case-pager" aria-label="其他项目">
-        <a rel="prev" href="../egohalo/"><span>上一个项目</span><strong>EgoHalo 设备与数据工程</strong></a>
+        <a rel="prev" href="../slam-navigation/"><span>上一个项目</span><strong lang="en">SLAM Navigation Benchmark</strong></a>
         <a class="case-pager-all" href="../../#projects"><span>返回</span><strong>全部项目</strong></a>
-        <a rel="next" href="../slam-navigation/"><span>下一个项目</span><strong lang="en">SLAM Navigation Benchmark</strong></a>
+        <a rel="next" href="../multi-robot-patrol/"><span>下一个项目</span><strong>多机器人协同巡逻</strong></a>
       </nav>
 <!-- /build:pager -->
     </main>
