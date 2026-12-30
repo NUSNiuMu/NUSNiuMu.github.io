@@ -8,16 +8,18 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="多无人机城市集群规划：时空 A* 冲突协调、B 样条轨迹和动作依赖图执行，10 架互换位置机间碰撞从 93% 降到 0；扩展到 50 架，与 CBS、ECBS、优先级规划、ORCA 对比，并测试动力学可行性和执行扰动。">
+    <meta name="description" content="一架无人机停了 5 秒，为什么另外 18 架也晚到？牛牧的集群协同避障仿真。比较错峰、爬升和侧绕，附 52 秒演示、四组交互回放与中英文论文。">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="无人机集群路径规划 · 牛牧">
-    <meta property="og:description" content="10–50 架无人机规划器对比、B 样条轨迹、动作依赖图执行。">
-    <meta property="og:image" content="https://nusniumu.github.io/assets/project-media/swarm-poster.webp">
-    <title>无人机集群路径规划 · 牛牧</title>
+    <meta property="og:title" content="无人机集群协同避障 · 牛牧">
+    <meta property="og:description" content="用集群规划和抗风控制比较错峰、爬升与侧绕，沿通行顺序追踪延误。附四组交互回放及中英文论文。">
+    <meta property="og:image" content="https://nusniumu.github.io/assets/project-media/swarm-city.webp">
+    <title>无人机集群协同避障 · 牛牧</title>
     <link rel="canonical" href="https://nusniumu.github.io/projects/drone-swarm-planning/">
     <link rel="icon" href="../../assets/mark.png" type="image/png">
     <link rel="stylesheet" href="../../assets/site.css?v=deef9639">
+    <link rel="stylesheet" href="../../assets/swarm.css?v=8c5d0a21">
     <script src="../../assets/case.js?v=2130cc9b" defer></script>
+    <script src="../../assets/motion.js?v=15fa03ff" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳到正文</a>
@@ -33,38 +35,46 @@
         </ul>
       </nav>
     </header>
-    <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case" tabindex="-1">
+    <main id="main" class="shell case-shell insight-case insight-v1 portfolio-case flight-page" tabindex="-1">
       <header class="insight-hero">
         <div class="case-title">
-          <p class="kicker">多机规划　/　仿真实验</p>
-          <h1>无人机集群<em>路径规划</em></h1>
-          <p class="lead">十架无人机在街区里交换位置，怎样避开迎面飞来的同伴？我把 UE5 里的规划器移到独立仿真中，比较不同规模下的避障与协同。</p>
-          <div class="actions"><a class="button primary" href="#methods">看方法对比</a><a class="button" href="https://github.com/NUSNiuMu/UE5-Drone-Swarm">UE5 基线仓库</a></div>
+          <p class="kicker">集群规划与飞行控制　/　仿真研究</p>
+          <h1>无人机集群<em>协同避障</em></h1>
+          <p class="lead">一架无人机爬升，避开了迎面的同伴，却挡住了上方的航路。我把集群规划和抗风控制接在一起，比较减速、爬升和侧绕分别会让全队多等多久。</p>
+          <div class="actions">
+            <a class="button primary" href="replay/">交互回放 <span aria-hidden="true">↗</span></a>
+            <a class="button" href="paper-zh.pdf" hreflang="zh-CN" type="application/pdf">中文论文 PDF</a>
+            <a class="button" href="paper-en.pdf" lang="en" hreflang="en" type="application/pdf">English PDF</a>
+          </div>
         </div>
-        <figure class="case-media">
-          <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/swarm-poster.webp" width="1280" height="640" aria-label="基线与本方案的集群飞行对比">
-            <source src="../../assets/project-media/swarm-demo.mp4" type="video/mp4">
-            <a href="../../assets/project-media/swarm-demo.mp4">打开视频 · 集群飞行对比</a>
+        <figure class="case-media study-film" id="demo" data-chapters>
+          <video class="sample-video" controls muted playsinline preload="none" width="1920" height="1080"
+            src="../../assets/project-media/swarm-coordination.mp4" poster="../../assets/project-media/swarm-coordination.webp"
+            data-mobile="../../assets/project-media/swarm-coordination-mobile.mp4" data-mobile-poster="../../assets/project-media/swarm-coordination-mobile.webp"
+            data-mobile-width="900" data-mobile-height="1080" aria-label="52 秒仿真演示，依次比较爬升与侧绕、延误传播、城市交会和强风下的净空">
+            <a href="../../assets/project-media/swarm-coordination.mp4">播放 52 秒演示</a>
           </video>
-          <figcaption><strong class="insight-media-title">同一场景，两套规划器</strong>10 架无人机穿过城市街区互换位置，场上有移动障碍。左：UE5 预约表基线，10 次机间碰撞；右：本方案，0 次。橙线是小于 100 cm 的近距离，红圈是碰撞。</figcaption>
+          <figcaption>
+            <span class="chapters" role="group" aria-label="跳到演示片段">
+              <a href="../../assets/project-media/swarm-coordination.mp4#t=0"><span>00:00</span>爬升与侧绕</a>
+              <a href="../../assets/project-media/swarm-coordination.mp4#t=13.6"><span>00:14</span>延误传播</a>
+              <a href="../../assets/project-media/swarm-coordination.mp4#t=21.6"><span>00:22</span>城市交会</a>
+              <a href="../../assets/project-media/swarm-coordination.mp4#t=36.8"><span>00:37</span>强风复盘</a>
+            </span>
+            <p>52 秒仿真演示　·　<a href="#queue">按需通信</a>　·　<a href="#methods">规划器对比</a>　·　<a href="https://github.com/NUSNiuMu/UE5-Drone-Swarm">UE5 基线代码 ↗</a></p>
+          </figcaption>
         </figure>
       </header>
 
 <!-- build:metrics -->
-      <dl class="key-metrics" aria-label="关键指标"><div><dt>10 架交叉飞行的机间碰撞率</dt><dd>93% → 0</dd></div><div><dt>10、20、30 架按动作依赖图执行时的机间碰撞</dt><dd>720 次 / 0 碰撞</dd></div><div><dt>与 CBS、ECBS、ORCA 的规模对比</dt><dd>50 架</dd></div></dl>
+      <dl class="key-metrics" aria-label="关键指标"><div><dt>90 组交会中，指定两机保持 1 米间距</dt><dd>44 → 79 组</dd></div><div><dt>五机交会时，每次决策的平均额外队列通信量</dt><dd>26 → 3.60 字节</dd></div><div><dt>可靠直连时，逐机到达时刻与集中执行一致</dt><dd>270 / 270</dd></div></dl>
 <!-- /build:metrics -->
-      <dl class="case-summary" aria-label="项目摘要">
-        <div><dt>问题</dt><dd>10–50 架无人机在有建筑的三维空间里同时飞向各自目标，互不相撞，轨迹满足速度和加速度上限</dd></div>
-        <div><dt>我做的</dt><dd>UE5 C++ 集群管理与预约表 A*（基线）；移植与碰撞分析、时空 A* / CBS / ECBS / 优先级规划、B 样条轨迹、动作依赖图执行、50 架规模评估</dd></div>
-        <div><dt>技术栈</dt><dd>UE5 C++ · 时空 A* · CBS / ECBS · 优先级规划 · ORCA · B 样条 · 动作依赖图 · Python</dd></div>
-        <div><dt>评估</dt><dd>6–50 架，每档 30 张随机城市地图，起终点对穿强制冲突；均值与 95% 置信区间</dd></div>
-        <div class="summary-key"><dt>结果</dt><dd>10 架交叉飞行时，发生机间碰撞的比例从 93% 降到 0。30 架叠加全部扰动时，按时刻执行的碰撞率为 97%，按动作依赖图执行为 0。</dd></div>
-        <div><dt>执行对比</dt><dd>10、20、30 架三组实验各设 8 种条件，每种条件测试 30 张地图。按动作依赖图执行的 720 次飞行中，机间碰撞为 0。</dd></div>
-      </dl>
-
       <div class="case-layout">
         <nav class="toc" aria-label="章节目录">
           <ul>
+            <li><a href="#queue">爬升与按需通信</a></li>
+            <li><a href="#propagation">延误怎样传播</a></li>
+            <li><a href="#maneuvers">三维绕行与错峰</a></li>
             <li><a href="#original">基线：UE5 预约表规划器</a></li>
             <li><a href="#review">基线为什么会撞</a></li>
             <li><a href="#methods">方法一览</a></li>
@@ -75,8 +85,65 @@
           </ul>
         </nav>
         <div class="case-text">
+          <section class="chapter" id="queue" tabindex="-1">
+            <h2>一次爬升，谁来等？</h2>
+            <p>蓝色的 A 要避开橙色的 B。上方有 C、D、E 三架机排队通过。A 能看到 C，却看不见后面的 D 和 E。只考虑 A、B、C，预计爬升比侧绕少用 78 毫秒。</p>
+            <div class="study-scenes">
+              <figure>
+                <a href="replay/?scene=five" aria-label="在五机回放里观察 A 爬升"><img src="../../assets/project-media/swarm-climb.webp" width="768" height="432" loading="lazy" decoding="async" alt="A 向上越过 B，进入 C 前方的航路，虚线标出另一种方案"></a>
+                <figcaption><strong>A 爬升，C 放慢速度</strong>累计用时 36.44 秒，末机 7.50 秒到达。</figcaption>
+              </figure>
+              <figure>
+                <a href="replay/?scene=five&amp;action=side" aria-label="在五机回放里观察 A 侧绕"><img src="../../assets/project-media/swarm-side.webp" width="768" height="432" loading="lazy" decoding="async" alt="A 在原高度绕向一侧，让 C、D、E 继续前进"></a>
+                <figcaption><strong>A 侧绕，让出上层航路</strong>累计用时 36.10 秒，末机 7.96 秒到达。</figcaption>
+              </figure>
+            </div>
+            <p>A 问 C，它和后一架机之间还剩多少时间。C 的回复是 144 毫秒。爬升预计会让 C 晚 384 毫秒，扣掉余量，D 还要多等 240 毫秒，足以抵消那 78 毫秒的优势。A 改为侧绕，自己晚了 0.46 秒，C、D、E 合计省了 0.80 秒。五架机的到达时间相加，侧绕少用 0.34 秒。</p>
+            <h3>什么时候可以停止询问？</h3>
+            <p>在顺序固定、所有动作共用同一组非负时间余量的队列里，我先算两种情况。一种是假定延误到此为止，另一种是假定余下每架机都承担同样的延误。如果两次选出的动作相同，就可以停下。只有选择可能改变时，才向后多问一段。</p>
+            <p>在 4,096 组五机仿真中，3,539 组无需询问，557 组问了第一段，其中 57 组又问了第二段。通信可靠时，按需询问和传完两段余量每次都选了同一动作。每次决策的额外队列消息从 26 字节降至平均 3.60 字节，不含共同广播。加入时延和 10% 丢包后，有 21 组选择发生变化。</p>
+            <p>换一个问题，哪种动作更容易飞完？如果只允许错峰，4,096 组都能全员到达且没有采样接触。允许按需询问后选择空间动作，有 17 组未通过。在两种方案都通过的 4,079 组中，后者平均节省了 0.434 秒的全队累计时间。</p>
+            <p class="study-links"><a href="replay/?scene=five">切换爬升与侧绕 ↗</a><a href="paper-zh.pdf#page=2">查看判据推导及算例 ↗</a></p>
+          </section>
+
+          <section class="chapter" id="propagation" tabindex="-1">
+            <h2>一架停 5 秒，为什么 19 架晚到？</h2>
+            <p>在 30 架无人机穿越街区的一次仿真里，3 号机收到停滞指令。它推迟了 2 号机的通行，影响接着传给 13、12、23 号机。最终，连同 3 号机在内，19 架晚到。最后一架只晚了 3.90 秒，全队到达时间之和却增加了 77.05 秒。</p>
+            <p>我先集中规划通行顺序。飞行中，每架机只把有变化的放行时刻发给依赖它的同伴。收到消息的飞机重新计算，再沿原路回传晚到架数和到达时间的变化量。多条路径传到同一架机时，前后修正能相互抵消，避免重复计数。</p>
+            <figure class="data-table tracking">
+              <table>
+                <caption><strong>同一组轨迹，缩短通信距离</strong>只改变消息能否送达，楼体会阻挡直线通信。表中数字是 3 号机收到的汇总。</caption>
+                <thead><tr><th scope="col">通信距离</th><th class="num" scope="col">晚到架数</th><th class="num" scope="col">累计延误</th><th class="num" scope="col">未送达更新</th></tr></thead>
+                <tbody>
+                  <tr><td>5 米</td><td class="num">19</td><td class="num">77.05 秒</td><td class="num">0</td></tr>
+                  <tr><td>3 米</td><td class="num">14</td><td class="num">54.55 秒</td><td class="num">10</td></tr>
+                </tbody>
+              </table>
+            </figure>
+            <p>缩到 3 米后，3 号机少收了 10 条更新。实际航迹没变，飞机也没有提早到达。只要有必要的消息无法送达，我就把这次结果标为不完整。</p>
+            <p>另取 90 张地图，分别让一架机停 2、5、8 秒。在已知时长、通行顺序固定、执行模型相同且依赖方可靠直连时，270 次分布式推算都复现了集中执行的逐机到达时刻。这个检验衡量的是计时精度，碰撞要另查空间轨迹。</p>
+            <p class="study-links"><a href="replay/?scene=city">比较 5 米和 3 米通信 ↗</a><a href="paper-zh.pdf#page=4">追查 13 号机在等谁 ↗</a></p>
+          </section>
+
+          <section class="chapter" id="maneuvers" tabindex="-1">
+            <h2>能换高度，为什么还要等？</h2>
+            <p>在这 90 张新地图上，我又加入风扰来测试城市交会。每张地图预先选定一对即将接近的无人机。规划器先比较谁来减速，再试算向上、向下和横向偏移 0.55 米或 0.90 米，也允许两机分担偏移量。空间方案还要对照楼体和 5 米内邻机公布的轨迹，检查是否有足够空间。</p>
+            <figure class="study-chart">
+              <figcaption><strong>决策后，指定两机始终相距至少 1 米的场景数</strong>两组使用相同的 90 张地图、机体参数和风场，均未加局部轨迹修正。</figcaption>
+              <dl class="study-bars">
+                <div style="--share:48.89%"><dt>只调时间</dt><dd>44 / 90</dd></div>
+                <div style="--share:87.78%"><dt>允许绕行</dt><dd>79 / 90</dd></div>
+              </dl>
+            </figure>
+            <p>68 次空间避让里，50 次用到了高度差。以 20 机的场景 2046 为例，13 号机减速会让全队合计多用 12.98 秒，换 10 号机减速要多用 7.92 秒。让 13 号机横移 0.90 米，两机最近相距 1.10 米，全队累计时间没有增加。</p>
+            <p>若检查全队，90 张地图里每张都出现过间距小于 1 米的机对。把全员到达、全程无采样接触也算进去，只调时间和允许绕行分别有 40 组、70 组通过。两种方案都加上<a href="../drone-hover-rl/#tracking">局部轨迹修正</a>后，分别有 43 组、77 组通过。</p>
+            <p>我在 Isaac Lab 中单独模拟每架飞机，再按同一时刻检查间距。以 50 Hz 采样，机心相距小于 0.40 米，或机心离建筑、地面小于 0.20 米，计作接触。仿真未加入下洗气流和碰撞反力。</p>
+            <p class="study-links"><a href="replay/?scene=arena">比较同一次交会的四种选择 ↗</a><a href="replay/?scene=failure">看强风下的屋顶净空 ↗</a></p>
+          </section>
+
           <section class="chapter" id="original" tabindex="-1">
             <h2>基线：UE5 预约表规划器</h2>
+            <p>我在 2025 年实习时开发了<a href="https://github.com/NUSNiuMu/UE5-Drone-Swarm">UE5 集群系统</a>。后来的规划器对照、延误传播和抗风控制实验在独立仿真里完成。公开仓库对应 UE5 基线。</p>
             <p>基线是我在 UE5 里写的 C++ 组件：三维栅格地图、每架无人机一个 A* 规划器、全局预约表记录别的无人机何时在哪，规划时避开预约冲突；规划出的折线经过迭代平滑，飞行中用多线射线扫描（ParallelFor 并行，16 线、10 Hz）检测移动障碍，必要时重规划。</p>
             <p>我把 UE5 工程 <code>Source/Drone/</code> 下的规划、预约、平滑和扫描逻辑逐函数移植到 Python，以随机生成的体素城市为场景，在 20 Hz 的质点运动学仿真中建立基线。</p>
             <ol class="insight-flow" role="list"><li><strong>规划</strong><span>A* + 预约表</span></li><li><strong>平滑</strong><span>迭代平滑 + 净空检查</span></li><li><strong>执行</strong><span>射线扫描、近距离急停、重规划</span></li></ol>
@@ -118,6 +185,13 @@
           <section class="chapter" id="v1" tabindex="-1">
             <h2>10 架互换：碰撞降到 0</h2>
             <p>规划换成时空 A* 加剪枝 CBS 协调，平滑换成管道约束平滑，用 ADG 取代急停规则，移动障碍用 VO 避让。场景 6 / 8 / 10 架，带移动障碍。</p>
+            <figure class="case-media">
+              <video class="sample-video" controls playsinline preload="none" poster="../../assets/project-media/swarm-poster.webp" width="1280" height="640" aria-label="基线与本方案的集群飞行对比">
+                <source src="../../assets/project-media/swarm-demo.mp4" type="video/mp4">
+                <a href="../../assets/project-media/swarm-demo.mp4">打开视频 · 集群飞行对比</a>
+              </video>
+              <figcaption><strong class="insight-media-title">同一场景，两套规划器</strong>10 架无人机穿过城市街区互换位置，场上有移动障碍。左：UE5 预约表基线，10 次机间碰撞；右：本方案，0 次。橙线是小于 100 cm 的近距离，红圈是碰撞。</figcaption>
+            </figure>
             <figure class="case-media bar-compare">
               <figcaption><strong class="insight-media-title">至少发生一次机间碰撞的飞行比例</strong>每档 30 张随机地图，越短越好。</figcaption>
               <dl>

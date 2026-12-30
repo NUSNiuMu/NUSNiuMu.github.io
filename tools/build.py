@@ -107,6 +107,7 @@ for p in PROJECTS:
     p["thumb_w"], p["thumb_h"] = w, h
 
 CSS_V = short_hash(ROOT / "assets/site.css")
+SWARM_CSS_V = short_hash(ROOT / "assets/swarm.css")
 MOTION_JS_V = short_hash(ROOT / "assets/motion.js")
 CASE_JS_V = short_hash(ROOT / "assets/case.js")
 HOME_JS_V = short_hash(ROOT / "assets/projects.js")
@@ -114,12 +115,13 @@ HOME_JS_V = short_hash(ROOT / "assets/projects.js")
 
 def masthead(prefix: str, home_links: bool) -> str:
     base = "" if home_links else prefix
+    study = '\n          <li class="research-link"><a href="#swarm">无人机<span>研究</span></a></li>' if home_links else ""
     return f"""<header class="shell masthead">
       <a class="brand" href="{prefix or '#top'}" aria-label="牛牧首页"><b lang="en">Niu<span>Mu</span></b></a>
       <nav aria-label="主导航">
         <ul class="nav-list">
           <li><a href="{base}#featured">作品短片</a></li>
-          <li><a href="{base}#projects">全部项目</a></li>
+          <li><a href="{base}#projects">全部项目</a></li>{study}
           <li><a href="{base}#about">关于我</a></li>
           <li><a href="{base}#contact">联系</a></li>
           <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
@@ -148,7 +150,8 @@ def projects_html() -> str:
     ]
     items = []
     for p in PROJECTS:
-        repo = (f'<a class="repo-link" href="{E(p["repo"])}" aria-label="{E(p["title"])} 的 GitHub 仓库">GitHub ↗</a>'
+        repo_label = E(p.get("repo_label", "GitHub"))
+        repo = (f'<a class="repo-link" href="{E(p["repo"])}" aria-label="{E(p["title"])} 的 {repo_label} 仓库">{repo_label} ↗</a>'
                 if p.get("repo") else "")
         if "preview" in p:
             clip = p["preview"]
@@ -186,6 +189,7 @@ def build_home() -> None:
     text = path.read_text(encoding="utf-8")
     text = re.sub(r'<header class="shell masthead">.*?</header>', lambda _: masthead("", True), text, count=1, flags=re.S)
     text = replace_block(text, "projects", projects_html())
+    text = re.sub(r'assets/swarm\.css\?v=\w+', f'assets/swarm.css?v={SWARM_CSS_V}', text)
     text = re.sub(r'assets/motion\.js\?v=\w+', f'assets/motion.js?v={MOTION_JS_V}', text)
     text = re.sub(r'assets/site\.css\?v=\w+', f'assets/site.css?v={CSS_V}', text)
     text = re.sub(r'assets/projects\.js\?v=\w+', f'assets/projects.js?v={HOME_JS_V}', text)
@@ -210,6 +214,7 @@ def build_page(i: int, p: dict) -> None:
     text = path.read_text(encoding="utf-8")
     text = re.sub(r'<header class="shell masthead">.*?</header>', lambda _: masthead("../../", False), text, count=1, flags=re.S)
     text = re.sub(r'<footer class="shell site-footer">.*?</footer>', FOOTER, text, count=1, flags=re.S)
+    text = re.sub(r'assets/swarm\.css\?v=\w+', f'assets/swarm.css?v={SWARM_CSS_V}', text)
     text = re.sub(r'assets/motion\.js\?v=\w+', f'assets/motion.js?v={MOTION_JS_V}', text)
     text = re.sub(r'assets/site\.css\?v=\w+', f'assets/site.css?v={CSS_V}', text)
     script = f'<script src="../../assets/case.js?v={CASE_JS_V}" defer></script>'

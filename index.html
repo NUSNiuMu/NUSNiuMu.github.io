@@ -8,18 +8,19 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: dark)">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="牛牧的机器人作品集。对照人物、仿真与真机的舞步，看八路相机记录双手、机械臂叠杯和人形机器人越障。">
+    <meta name="description" content="牛牧的机器人作品集。对照人和 R1 的舞步，看八路相机记录双手、机械臂叠杯，回放无人机集群如何协同避障。">
     <meta property="og:type" content="website">
     <meta property="og:title" content="牛牧 Niu Mu · 机器人工程师">
-    <meta property="og:description" content="牛牧的机器人作品集。对照人物、仿真与真机的舞步，看八路相机记录双手、机械臂叠杯和人形机器人越障。">
+    <meta property="og:description" content="从 R1 舞步模仿、八路相机采集到无人机集群协同避障。附仿真轨迹交互回放与中英文研究论文。">
     <meta property="og:image" content="https://nusniumu.github.io/assets/project-media/r1-dance.webp">
     <meta property="og:image:alt" content="人物、R1 仿真和真机的舞步对照">
     <title>牛牧 Niu Mu · 机器人工程师</title>
     <link rel="canonical" href="https://nusniumu.github.io/">
     <link rel="icon" href="assets/mark.png" type="image/png">
     <link rel="stylesheet" href="assets/site.css?v=deef9639">
-    <script src="assets/projects.js?v=1a7b7dcc" defer></script>
-    <script src="assets/motion.js?v=d6ac3e18" defer></script>
+    <link rel="stylesheet" href="assets/swarm.css?v=8c5d0a21">
+    <script src="assets/projects.js?v=b3783eb8" defer></script>
+    <script src="assets/motion.js?v=15fa03ff" defer></script>
   </head>
   <body id="top" class="home">
     <a class="skip-link" href="#main">跳到正文</a>
@@ -29,6 +30,7 @@
         <ul class="nav-list">
           <li><a href="#featured">作品短片</a></li>
           <li><a href="#projects">全部项目</a></li>
+          <li class="research-link"><a href="#swarm">无人机<span>研究</span></a></li>
           <li><a href="#about">关于我</a></li>
           <li><a href="#contact">联系</a></li>
           <li><a class="github" href="https://github.com/NUSNiuMu">GitHub <span aria-hidden="true">↗</span></a></li>
@@ -64,6 +66,33 @@
             <span class="dance-credit"><a href="projects/r1-motion/">MimicNow × R1 <span>· 四段舞步的实机对照</span> ↗</a><button class="motion-toggle" hidden type="button" aria-label="暂停三屏舞蹈"></button></span>
           </figcaption>
         </figure>
+      </section>
+
+      <section class="shell swarm-feature" id="swarm" aria-labelledby="swarm-title">
+        <div class="swarm-intro">
+          <a class="study-link" href="projects/drone-swarm-planning/">无人机集群协同避障 <span aria-hidden="true">↗</span></a>
+          <h2 id="swarm-title">一架停了 5 秒，<br><span>谁会跟着晚到？</span></h2>
+          <p>在这组 30 机仿真里，3 号机和另外 18 架无人机累计晚到 77.05 秒。拖动回放时间轴，看延误怎样从 3 号机传给更远的同伴。</p>
+        </div>
+        <figure class="swarm-scene">
+          <a href="projects/drone-swarm-planning/replay/?scene=city" aria-label="打开 30 机交互回放，比较 5 米与 3 米通信">
+            <video muted loop playsinline preload="none" width="1000" height="620" poster="assets/project-media/swarm-city.webp" src="assets/project-media/swarm-city.mp4" aria-label="30 架无人机的飞行轨迹，橙色为停下的 3 号机，蓝色为随后晚到的 18 架"></video>
+          </a>
+          <figcaption>
+            <span class="swarm-key"><span>3 号机</span><span>受影响的 18 架</span></span>
+            <button class="motion-toggle" hidden type="button" aria-label="暂停无人机轨迹"></button>
+          </figcaption>
+        </figure>
+        <div class="swarm-access">
+          <div class="actions">
+            <a class="button primary" href="projects/drone-swarm-planning/#demo"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.4c0-.8.9-1.2 1.5-.8L14 7.2a1 1 0 0 1 0 1.6l-9.5 5.6c-.6.4-1.5 0-1.5-.8Z"/></svg>看 52 秒演示</a>
+            <a class="button" href="projects/drone-swarm-planning/replay/?scene=city">交互回放 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="paper-links">
+            <a href="projects/drone-swarm-planning/paper-zh.pdf" type="application/pdf" hreflang="zh-CN">中文论文 PDF</a>
+            <a href="projects/drone-swarm-planning/paper-en.pdf" type="application/pdf" lang="en" hreflang="en">English PDF</a>
+          </div>
+        </div>
       </section>
 
       <section id="featured" aria-labelledby="featured-title">
@@ -155,17 +184,17 @@
             <a href="projects/drone-hover-rl/">
               <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/drone-hover-rl.webp" src="assets/previews/drone-hover-rl.mp4"></video><span>仿真 · PID 与 RMA</span></div>
               <h3>无人机抗风悬停</h3>
-              <p>同一阵风下，比较不同控制器让无人机回到目标点的速度与误差。</p>
+              <p>从同一阵风下的悬停对照，到跟着集群航线飞。跟踪误差变小，擦碰会更少吗？</p>
             </a>
-            <div class="meta"><span>研究项目 · 2025–2026</span><a class="repo-link" href="https://github.com/NUSNiuMu/Drone-Stable-Hover-RL" aria-label="无人机抗风悬停：PID、LQR 与强化学习 的 GitHub 仓库">GitHub ↗</a></div>
+            <div class="meta"><span>研究项目 · 2025–2026</span><a class="repo-link" href="https://github.com/NUSNiuMu/Drone-Stable-Hover-RL" aria-label="无人机抗风悬停：PID、LQR 与强化学习 的 悬停代码 仓库">悬停代码 ↗</a></div>
           </li>
           <li class="archive-item" data-category="control">
             <a href="projects/drone-swarm-planning/">
-              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/drone-swarm-planning.webp" src="assets/previews/drone-swarm-planning.mp4"></video><span>仿真 · 交叉飞行</span></div>
-              <h3>无人机集群路径规划</h3>
-              <p>让无人机在街区里交叉飞行，比较四种规划方法如何避开彼此。</p>
+              <div class="preview"><video muted loop playsinline preload="none" aria-hidden="true" poster="assets/previews/drone-swarm-planning.webp" src="assets/previews/drone-swarm-planning.mp4"></video><span>仿真 · 爬升与侧绕</span></div>
+              <h3>无人机集群协同避障</h3>
+              <p>比较错峰、爬升和侧绕，追踪一次避让会耽误谁。可交互回放四组仿真。</p>
             </a>
-            <div class="meta"><span>实习项目 · 2025</span><a class="repo-link" href="https://github.com/NUSNiuMu/UE5-Drone-Swarm" aria-label="无人机集群路径规划与协同避障 的 GitHub 仓库">GitHub ↗</a></div>
+            <div class="meta"><span>实习与个人研究 · 2025–2026</span><a class="repo-link" href="https://github.com/NUSNiuMu/UE5-Drone-Swarm" aria-label="无人机集群路径规划与协同避障 的 UE5 基线 仓库">UE5 基线 ↗</a></div>
           </li>
           <li class="archive-item" data-category="data">
             <a href="projects/multi-x5-time-sync/">

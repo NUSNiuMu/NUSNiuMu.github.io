@@ -180,7 +180,7 @@
       "category": "control",
       "thumb": "assets/project-media/hover-v2-poster.webp",
       "thumb_alt": "仿真中两架四旋翼在同一阵风下悬停，左为串级 PID，右为 RMA 自适应策略",
-      "summary": "同一阵风下，比较不同控制器让无人机回到目标点的速度与误差。",
+      "summary": "从同一阵风下的悬停对照，到跟着集群航线飞。跟踪误差变小，擦碰会更少吗？",
       "repo": "https://github.com/NUSNiuMu/Drone-Stable-Hover-RL",
       "metrics": [
         [
@@ -198,35 +198,37 @@
       ],
       "short": "无人机抗风悬停",
       "label": "仿真 · PID 与 RMA",
-      "preview": "assets/previews/drone-hover-rl.mp4"
+      "preview": "assets/previews/drone-hover-rl.mp4",
+      "repo_label": "悬停代码"
     },
     {
       "slug": "drone-swarm-planning",
       "title": "无人机集群路径规划与协同避障",
-      "kind": "实习项目",
-      "year": "2025",
+      "kind": "实习与个人研究",
+      "year": "2025–2026",
       "category": "control",
-      "thumb": "assets/project-media/swarm-v2-poster.webp",
-      "thumb_alt": "城市街区中多架无人机按规划轨迹交叉飞行",
-      "summary": "让无人机在街区里交叉飞行，比较四种规划方法如何避开彼此。",
+      "thumb": "assets/project-media/swarm-climb.webp",
+      "thumb_alt": "五机交会，蓝色 A 爬升避开 B，C、D、E 在上层航路飞行",
+      "summary": "比较错峰、爬升和侧绕，追踪一次避让会耽误谁。可交互回放四组仿真。",
       "repo": "https://github.com/NUSNiuMu/UE5-Drone-Swarm",
       "metrics": [
         [
-          "93% → 0",
-          "10 架交叉飞行的机间碰撞率"
+          "44 → 79 组",
+          "90 组交会中，指定两机保持 1 米间距"
         ],
         [
-          "720 次 / 0 碰撞",
-          "10、20、30 架按动作依赖图执行时的机间碰撞"
+          "26 → 3.60 字节",
+          "五机交会时，每次决策的平均额外队列通信量"
         ],
         [
-          "50 架",
-          "与 CBS、ECBS、ORCA 的规模对比"
+          "270 / 270",
+          "可靠直连时，逐机到达时刻与集中执行一致"
         ]
       ],
-      "short": "无人机集群路径规划",
-      "label": "仿真 · 交叉飞行",
-      "preview": "assets/previews/drone-swarm-planning.mp4"
+      "short": "无人机集群协同避障",
+      "label": "仿真 · 爬升与侧绕",
+      "preview": "assets/previews/drone-swarm-planning.mp4",
+      "repo_label": "UE5 基线"
     },
     {
       "slug": "multi-x5-time-sync",

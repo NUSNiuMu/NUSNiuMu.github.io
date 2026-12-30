@@ -1,16 +1,16 @@
-// Keep the three views in a single stream so that playback and seeking stay aligned.
-for (const figure of document.querySelectorAll('.dance-film')) {
-  const video = figure.querySelector('video');
+// Desktop and mobile edits share a timeline. Keep the playhead on rotation.
+for (const video of document.querySelectorAll('video[data-mobile]')) {
   const narrow = matchMedia('(max-width: 42rem)');
   const desktop = video.getAttribute('src');
+  const { width, height, poster } = video;
   function layout() {
     const source = narrow.matches ? video.dataset.mobile : desktop;
     if (video.getAttribute('src') === source) return;
     const playing = !video.paused;
     const elapsed = video.currentTime;
-    video.poster = narrow.matches ? video.dataset.mobilePoster : desktop.replace(/\.mp4$/, '.webp');
-    video.width = narrow.matches ? 884 : 1920;
-    video.height = narrow.matches ? 724 : 540;
+    video.poster = narrow.matches ? video.dataset.mobilePoster : poster;
+    video.width = narrow.matches ? Number(video.dataset.mobileWidth || 884) : width;
+    video.height = narrow.matches ? Number(video.dataset.mobileHeight || 724) : height;
     if (elapsed) video.preload = 'metadata';
     video.src = source;
     if (elapsed) video.currentTime = elapsed;

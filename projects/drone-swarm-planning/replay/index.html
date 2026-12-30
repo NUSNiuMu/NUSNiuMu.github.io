@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无人机集群 · 交互回放 · 牛牧</title>
+<meta name="description" content="用同一组仿真轨迹，比较爬升和侧绕、3 米和 5 米通信、双机和全队计时。拖动时间轴，复盘遇到阵风时的屋顶净空。">
+<link rel="icon" href="../../../assets/mark.png" type="image/png">
+<link rel="canonical" href="https://nusniumu.github.io/projects/drone-swarm-planning/replay/">
+<meta property="og:title" content="无人机集群 · 四组交互仿真 · 牛牧">
+<meta property="og:image" content="https://nusniumu.github.io/assets/project-media/swarm-city.webp">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#111c2b;--sub:#516377;--line:#dbe3eb;--blue:#144fe1;--pale:#edf3ff;--green:#08786a;--rust:#b04413;--gray:#7890ad;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;color:var(--ink);background:#fff;font:15px/1.58 Inter,"Helvetica Neue",Arial,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased}
+main{max-width:1430px;margin:auto;padding:0 clamp(22px,4.3vw,66px) 36px}
+header,.brand,nav,.line,.toggle,.clock,.metric,.buttons,.foot,.legend{display:flex;align-items:center}
+header{height:76px;justify-content:space-between;border-bottom:1px solid var(--line);gap:24px}
+.brand{font-weight:700;gap:10px;letter-spacing:.01em;white-space:nowrap}
+.brand svg{color:var(--blue)}
+nav{height:100%;gap:clamp(14px,3vw,42px)}
+button,select,input{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;accent-color:var(--blue)}
+button,select{background:none;border:0;padding:0}
+button:hover{color:var(--blue)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #83aeff;outline-offset:2px}
+nav button{height:100%;border-bottom:2px solid transparent;padding-top:3px;font-size:15px;color:var(--sub);white-space:nowrap}
+nav button span{font:12px var(--mono);margin-right:7px}
+nav button[aria-pressed=true]{color:var(--blue);border-color:currentColor;font-weight:700}
+.intro{margin:clamp(22px,3.8vh,40px) 0 25px}
+.overline{font:600 12px/1.6 var(--mono);letter-spacing:.065em;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,3.2vw,49px);line-height:1.32;letter-spacing:-.04em;margin:8px 0}
+#lead{color:var(--sub);font-size:16px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,28.6%);gap:clamp(25px,3.25vw,54px);align-items:start}
+.frame{overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#ecf2fb 0%,#f6f9fc 58%,#ecf2fa 100%);border:1px solid #e2eaf2;position:relative;isolation:isolate}
+#scene{height:clamp(385px,53vh,570px);position:relative;overflow:hidden;cursor:grab;touch-action:none}
+#scene:active{cursor:grabbing}
+#scene canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+#hud{pointer-events:none}
+.line{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top,.corner{position:absolute;left:17px;right:17px;z-index:2;pointer-events:none}
+.top{top:17px;align-items:flex-start}
+.corner{bottom:14px;color:var(--sub);font:12px var(--mono)}
+.toggle,.buttons{background:#fffffff0;padding:4px;border-radius:10px;gap:2px;box-shadow:0 1px 4px #1b315013;pointer-events:auto}
+.toggle button,.buttons button{font-size:13px;font-weight:600;padding:7px 12px;border-radius:7px;color:var(--sub)}
+.toggle button[aria-pressed=true]{color:#fff;background:var(--blue)}
+.buttons button[aria-pressed=true]{background:#e6edfa;color:#153570}
+#hudText{background:#ffffffed;border-radius:6px;padding:5px 9px;color:#213f68;font-weight:600}
+#interact{text-shadow:0 1px 0 white}
+.clock{gap:14px;padding:16px 0 11px;font:13px var(--mono)}
+#play{flex:0 0 40px;height:40px;border-radius:50%;background:var(--ink);color:white;display:grid;place-items:center}
+#play:hover{background:var(--blue)}
+#range{width:100%;margin:0;height:29px;min-width:10px}
+#time{white-space:nowrap}
+#rate{font:13px var(--mono);padding:7px 4px;border-radius:6px;background:#f3f6fa}
+.legend{flex-wrap:wrap;gap:6px 21px;min-height:24px;color:var(--sub);font-size:13px}
+.legend i{display:inline-block;vertical-align:middle;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.legend .dash{height:0;width:19px;border-radius:0;border-top:2px dashed}
+aside{min-width:0}
+h2{font-size:20px;line-height:1.45;letter-spacing:-.025em}
+.metric{margin:18px 0 16px;gap:16px;justify-content:space-between;align-items:start}
+.metric>div{width:50%}
+.metric small{display:block;color:var(--sub);line-height:1.4;font-size:13px;margin-bottom:6px}
+.metric b{font-size:clamp(26px,2.45vw,38px);letter-spacing:-.04em;line-height:1.15;font-weight:650}
+.metric em{font:14px Arial;margin-left:5px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.38;white-space:nowrap}
+th,td{text-align:right;border-bottom:1px solid #e4eaf0;padding:8px 4px 8px 0}
+th{font-size:12px;color:var(--sub);font-weight:500;background:#f6f8fb}
+th:first-child,td:first-child{text-align:left;padding-left:7px}
+td:not(:first-child){font-family:var(--mono);font-size:14px}
+tr.current td{background:var(--pale);font-weight:600}
+.active{color:var(--blue);font-weight:600}.warn{color:#ae4514}.good{color:#087566}
+#reason{font-size:14px;line-height:1.75;margin:17px 0 0;color:#2e425a}
+#events{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 0}
+#events button{padding:6px 8px;font:13px var(--mono);color:var(--blue);background:var(--pale);border-radius:6px}
+#events button[aria-pressed=true]{background:var(--blue);color:#fff}
+#events button b{display:block;font:10px/1.6 var(--mono)}
+#events:empty{display:none}
+.note{border-top:1px solid var(--line);margin-top:24px;padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.note p{font-size:14px;color:var(--sub);line-height:1.8}
+h3{font-size:15px;margin-bottom:6px}
+.foot{margin-top:22px;justify-content:space-between;color:var(--sub);font-size:12px;flex-wrap:wrap;gap:5px}
+#fallback{display:none}
+@media(max-width:1000px){
+main{padding:0 24px 24px}.workspace{grid-template-columns:minmax(0,1fr) 286px;gap:24px}
+.toggle button,.buttons button{padding:7px 9px}
+.top{left:10px;right:10px;top:10px;gap:6px}
+.corner{left:10px;right:10px}
+#interact{display:none}
+}
+@media(max-width:850px){
+.workspace{grid-template-columns:1fr;gap:23px}
+#scene{height:clamp(338px,70vw,485px)}
+aside{border-top:1px solid var(--line);padding-top:19px}
+.metric b{font-size:32px}.metric{max-width:410px}
+header{height:66px}
+.brand{font-size:14px}
+nav button{font-size:14px}nav button span{font-size:11px;margin-right:4px}
+.note{gap:24px}#lead{font-size:15px}
+}
+@media(max-width:610px){
+main{padding:0 16px 22px}
+header{height:auto;align-items:start;flex-direction:column;gap:1px}
+.brand{padding-top:13px}
+nav{height:47px;justify-content:space-between;width:100%;gap:4px}nav button span{display:none}
+nav button{min-height:44px;font-size:14px}
+h1{font-size:clamp(25px,6.1vw,33px);margin:6px 0 7px}
+.intro{margin:17px 0 16px}
+.overline{font-size:11px}
+#lead{font-size:14px}
+#scene{height:clamp(338px,93vw,460px)}
+.frame{border-radius:12px}
+.top{top:9px;left:9px;right:9px}
+.toggle button,.buttons button{padding:9px 8px;font-size:12px}
+.toggle,.buttons{padding:3px;gap:1px}
+.buttons{position:absolute;right:0;top:calc(100% + 5px)}
+.buttons button{padding:6px 8px}
+.corner{bottom:10px}
+#hudText{font-size:11px}
+.clock{font-size:11px;gap:7px;padding:12px 0 7px}
+#rate{font-size:12px}
+.legend{gap:6px 12px;font-size:12px}
+.note{grid-template-columns:1fr;gap:15px;margin-top:18px}
+.workspace{gap:16px}.metric{margin:12px 0}
+}
+a{color:var(--blue);text-underline-offset:.26em;text-decoration:none}
+a:hover{text-decoration:underline}
+a.brand{color:var(--ink)}
+a.brand::before{content:'‹';font:26px/1 Arial;color:var(--sub)}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:20px;display:flex;gap:10px 24px;flex-wrap:wrap;font-size:14px}
+footer a:first-child{margin-right:auto}
+@media(max-width:610px){.brand{padding-top:10px}}
+@media(max-width:365px){footer{gap:12px;font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="brand" href="../" aria-label="回到无人机集群协同避障项目"><svg width="25" height="25" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 24L13 12L26 7M13 12L25 24"/><circle cx="6" cy="24" r="3" fill="#fff"/><circle cx="13" cy="12" r="3" fill="#fff"/><circle cx="26" cy="7" r="3" fill="#fff"/><circle cx="25" cy="24" r="3" fill="#fff"/></svg>无人机协同实验</a>
+<nav id="nav" aria-label="选择实验"></nav>
+</header>
+<div class="intro">
+<div class="overline" id="case"></div>
+<h1 id="heading"></h1>
+<p id="lead"></p>
+</div>
+<noscript>交互回放需要 JavaScript。也可以<a href="../../../assets/project-media/swarm-coordination.mp4">看 52 秒演示</a>或<a href="../">阅读项目介绍</a>。</noscript>
+<div class="workspace">
+<section aria-label="轨迹回放">
+<div class="frame">
+<div class="top line">
+<div class="toggle" role="group" id="selector" aria-label="切换实验条件"></div>
+<div class="buttons" role="group" aria-label="观察角度"><button id="orbit" aria-pressed="true">立体</button><button id="map" aria-pressed="false">俯视</button></div>
+</div>
+<div id="scene"><canvas id="hud" aria-label="试验飞行轨迹"></canvas></div>
+<div class="corner line"><span id="hudText"></span><span id="interact">拖动旋转 · 滚轮缩放</span></div>
+</div>
+<div class="clock"><button type="button" id="play" aria-label="开始播放"></button>
+<input id="range" type="range" min="0" step="0.01" value="0" aria-label="飞行时间">
+<span id="time"></span>
+<select id="rate" aria-label="播放速度"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+<div class="legend" id="legend"></div>
+</section>
+<aside aria-label="实验读数" aria-live="polite">
+<h2 id="caption"></h2><div id="metric" class="metric"></div>
+<div id="results"></div>
+<p id="reason"></p>
+<div id="events"></div>
+</aside></div>
+<section class="note" id="note"></section>
+<div class="foot"><span>2026.12.29　仿真研究记录</span><span id="fallback">当前设备使用平面投影</span><span id="source"></span></div>
+<footer>
+  <a href="../">← 返回项目</a>
+  <a href="../paper-zh.pdf" type="application/pdf" hreflang="zh-CN">中文论文 PDF</a>
+  <a href="../paper-en.pdf" type="application/pdf" lang="en" hreflang="en">English PDF</a>
+</footer>
+</main>
+<script id="source-data" type="application/json"></script>
+<script src="player.js"></script>
+<script>
+  // Keep scene-specific URLs shareable while using one history entry for the viewer.
+  const scenes = ['five', 'city', 'arena', 'failure'];
+  const actions = [
+    ['climb', 'side'], ['5m', '3m'],
+    ['plan', 'pair', 'fleet', 'spatial'], ['side', 'wait']
+  ];
+  const tabs = document.getElementById('nav');
+  const options = document.getElementById('selector');
+  const url = new URL(location.href);
+  const scene = scenes.indexOf(url.searchParams.get('scene'));
+  if (scene >= 0) {
+    tabs.children[scene]?.click();
+    const choice = actions[scene].indexOf(url.searchParams.get('action'));
+    if (choice >= 0) options.children[choice]?.click();
+  }
+  const current = group => Array.from(group.children).findIndex(b => b.getAttribute('aria-pressed') === 'true');
+  function shareSelection() {
+    const i = current(tabs);
+    if (i < 0) return;
+    url.searchParams.set('scene', scenes[i]);
+    if (this === options) url.searchParams.set('action', actions[i][current(options)]);
+    else url.searchParams.delete('action');
+    history.replaceState(null, '', url);
+  }
+  tabs.addEventListener('click', shareSelection);
+  options.addEventListener('click', shareSelection);
+</script>
+</body>
+</html>

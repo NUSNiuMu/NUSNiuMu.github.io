@@ -1,0 +1,157 @@
+/* Flight study. Keep the two media layouts independent of the R1 stage. */
+.swarm-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: 1.6rem clamp(2rem, 4.25vw, 4rem);
+  align-items: end;
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(3.6rem, 7vw, 6rem);
+}
+.swarm-intro .study-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font-weight: 650;
+  font-size: .96rem;
+  text-decoration: none;
+}
+.study-link { color: var(--accent); text-decoration: none; font-weight: 580; }
+.study-link:hover, .swarm-intro .study-link:hover, .paper-links a:hover { text-decoration: underline; }
+.swarm-intro h2 {
+  font-size: clamp(2.2rem, 4.1vw, 3.3rem);
+  font-weight: 790;
+  line-height: 1.2;
+  margin-block: .75rem 1.2rem;
+  text-wrap: nowrap;
+}
+.swarm-intro p { max-width: 24em; font-size: clamp(1rem, 1.35vw, 1.12rem); line-height: 1.78; color: var(--muted); text-wrap: pretty; }
+.swarm-access { align-self: start; }
+.swarm-access .actions { margin-top: 0; justify-content: start; }
+.swarm-access .button { padding-inline: 1.15rem; }
+.paper-links { display: flex; align-items: center; gap: 1.4rem; margin-top: 1.2rem; font-size: .93rem; }
+.paper-links a { display: inline-flex; align-items: center; text-decoration: none; color: var(--muted); min-height: 1.85rem; }
+.paper-links a:hover { color: var(--accent); }
+.swarm-scene {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  position: relative;
+  overflow: hidden;
+  align-self: center;
+  background: #eef5fc;
+  border-radius: clamp(.85rem, 1.55vw, 1.4rem);
+}
+.swarm-scene a { display: block; }
+.swarm-scene a:focus-visible { outline-offset: -4px; border-radius: inherit; }
+.swarm-scene video { width: 100%; }
+.swarm-scene figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: .64rem .92rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #28344b;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgb(244 249 255 / 85%));
+}
+.swarm-key { display: flex; gap: 1rem; align-items: center; font-size: .83rem; font-weight: 550; }
+.swarm-key > span { display: inline-flex; align-items: center; gap: .38rem; }
+.swarm-key > span::before { content: ""; width: .57rem; height: .57rem; border-radius: 50%; background: #da5317; }
+.swarm-key > span + span::before { background: #1553ed; }
+.swarm-scene .motion-toggle { pointer-events: auto; background: rgb(255 255 255 / 92%); color: #111d36; }
+.swarm-scene .motion-toggle:hover { color: #1650d1; }
+
+.study-film video { margin-inline: auto; }
+.study-film .chapters {
+  display: flex;
+  gap: clamp(.4rem, 3vw, 2.6rem);
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.study-film .chapters a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .55rem;
+  padding-block: .3rem .55rem;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  font-size: clamp(.94rem, 1.2vw, 1.04rem);
+  font-weight: 600;
+  text-decoration: none;
+}
+.study-film .chapters a:is([aria-current], :hover) { color: var(--accent); border-color: currentColor; }
+.study-film .chapters span { font: 500 .83em/1.25 ui-monospace, monospace; }
+.study-film figcaption p { margin-top: .9rem; font-size: .9rem; }
+.flight-page .key-metrics { padding-bottom: .75rem; margin-top: 1rem; }
+.flight-page .key-metrics dt { max-width: 20em; margin-inline: auto; }
+.flight-page .study-scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.5rem 1rem; }
+.study-scenes img { display: block; width: 100%; border-radius: .9rem; background: #eff4fc; }
+.study-scenes figcaption { text-wrap: balance; font-size: .95rem; margin-top: .65rem; color: var(--muted); }
+.study-scenes strong { display: block; color: var(--ink); font-size: 1.02rem; margin-bottom: .1rem; }
+.flight-page .study-chart { margin: 1.7rem 0 1.25rem; }
+.study-chart figcaption { margin-bottom: .75rem; font-size: .9rem; color: var(--muted); }
+.study-chart strong { display: block; color: var(--ink); font-size: 1.06rem; }
+.study-bars { font-variant-numeric: tabular-nums; margin: 0; }
+.study-bars div { display: grid; grid-template-columns: 6em 1fr; align-items: center; gap: 1.2rem; padding: .5rem 0; }
+.study-bars dd { margin: 0; display: grid; grid-template-columns: 1fr 5em; align-items: center; text-align: right; font-weight: 650; }
+.study-bars dd::before {
+  content: "";
+  background: linear-gradient(to right, var(--color) var(--share), var(--line) var(--share));
+  height: .9rem;
+  border-radius: .3rem;
+}
+.study-bars div:first-child { --color: color-mix(in srgb, var(--ink) 55%, var(--muted)); }
+.study-bars div:last-child { color: var(--accent); --color: var(--accent); }
+.flight-page .chapter .study-links { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin-top: 1.05rem; }
+.flight-page .chapter .study-links a { text-decoration: none; font-weight: 580; }
+.flight-page .chapter .study-links a:hover { text-decoration: underline; }
+.flight-page .data-table.tracking th, .flight-page .data-table.tracking td { padding-inline: .68rem; }
+.flight-page .study-links a, .flight-page .chapter .study-link { min-height: 1.5rem; }
+
+@media (max-width: 65rem) {
+  .swarm-feature { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: 1.2rem 2rem; }
+  .swarm-access .button { font-size: .91rem; min-height: 2.6rem; }
+  .swarm-intro h2 { margin-block: .5rem .85rem; }
+  .swarm-intro p { font-size: .98rem; }
+}
+@media (max-width: 51rem) {
+  .swarm-feature { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; padding-block: 3rem; }
+  .swarm-intro h2 { font-size: clamp(2.2rem, 9.9vw, 3rem); }
+  .swarm-intro p { max-width: 28em; margin-inline: auto; text-wrap: balance; }
+  .swarm-scene { grid-area: auto; width: min(100%, 36rem); }
+  .swarm-access .actions, .swarm-access .paper-links { justify-content: center; }
+  .paper-links { margin-top: .6rem; }
+  .home .nav-list { gap: 1rem; }
+}
+@media (max-width: 42rem) {
+  .home .nav-list .research-link { display: list-item; }
+  .home .nav-list { gap: clamp(.65rem,3.3vw,1rem); }
+  .home .nav-list .github { padding-inline: .78rem; }
+  .swarm-feature { padding-block: 2.7rem; gap: 1.35rem; }
+  .swarm-scene figcaption { padding: .45rem .58rem; }
+  .swarm-key { font-size: .75rem; gap: .75rem; }
+  .swarm-intro .study-link { font-size: .9rem; }
+  .swarm-access .button { padding-inline: .96rem; }
+  .swarm-intro p { font-size: .96rem; line-height: 1.7; }
+  .study-film video { max-width: 25rem; }
+  .study-film .chapters { gap: .35rem; justify-content: space-around; }
+  .study-film .chapters a { flex-direction: column; align-items: center; gap: .18rem; font-size: clamp(.78rem, 3.6vw, .98rem); }
+  .study-film figcaption p { font-size: .8rem; text-wrap: balance; }
+  .flight-page .insight-hero .actions { gap: .42rem; }
+  .flight-page .insight-hero .button { padding-inline: .78rem; min-height: 2.62rem; }
+  .flight-page .key-metrics dt { max-width: none; }
+  .flight-page .study-scenes { grid-template-columns: 1fr; gap: 1.35rem; }
+  .flight-page h1 em { display: inline-block; }
+  .flight-page .study-bars div { font-size: .91rem; grid-template-columns: 5em 1fr; gap: .5rem; }
+  .flight-page .data-table.tracking th, .flight-page .data-table.tracking td { padding-inline: .45rem; font-size: .8rem; }
+}
+@media (max-width: 23.75rem) {
+  .home .research-link span { display: none; }
+  .home .nav-list a { font-size: .83rem; }
+  .flight-page .insight-hero .button { padding-inline: .6rem; font-size: .8rem; }
+  .swarm-access .button { padding-inline: .8rem; font-size: .86rem; }
+}
+@media (max-width: 21.5rem) {
+  .flight-page .insight-hero .actions { gap: .3rem; }
+  .flight-page .insight-hero .button { padding-inline: .35rem; }
+}
